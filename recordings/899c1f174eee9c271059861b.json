@@ -1,0 +1,18 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-27",
+  "ms": 3329,
+  "prompt": "1. A Class 7 section has 40 students. For the sports day relay race, 35% of the students in the section were chosen to run. How many students were chosen to run? Give your answer in number of students.\n2. During training, a student's time for the 100 m sprint dropped from 12.5 seconds to 11.25 seconds. By what percentage did the time decrease? Give your answer in percent (without the % sign).\n3. A sports shop is giving a 15% discount on a cricket bat that is marked at Rs 1,200. What is the price of the bat after the discount? Give your answer in rupees.\n4. On sports day, 840 visitors came to watch the events. Of these visitors, 12.5% came from the neighbouring village. How many visitors came from the neighbouring village? Give your answer in number of visitors.\n5. Riya scored 60% in a test marked out of 300. How many marks did they get?\n6. A club had 360 members and grew by 20%. How many members does it have now?\n7. Last year, 200 students joined the school athletics club. This year, 230 students joined. By what percentage did the number of students joining the club increase? Give your answer in percent (without the % sign).\n8. A football was sold during the sports day sale at a 20% discount, and the sale price paid was Rs 480. What was the original marked price of the football before the discount? Give your answer in rupees.",
+  "output": {
+    "expressions": [
+      "40 * 35 / 100",
+      "(12.5 - 11.25) / 12.5 * 100",
+      "1200 * (100 - 15) / 100",
+      "840 * 12.5 / 100",
+      "300 * 60 / 100",
+      "360 * (100 + 20) / 100",
+      "(230 - 200) / 200 * 100",
+      "480 / ((100 - 20) / 100)"
+    ]
+  }
+}

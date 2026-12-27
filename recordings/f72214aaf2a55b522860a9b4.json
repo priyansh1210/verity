@@ -1,0 +1,9 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-27",
+  "ms": 2692,
+  "prompt": "1. At a flower market, a vendor has 360 strands of jasmine (mogra). In the morning, he sells 35% of these strands. How many strands does he sell in the morning? Give your answer in number of strands.\nAnswer: 126\n2. During the wedding season, the price of 1 kilogram of roses rose from ₹80 to ₹92. Find the percentage increase in the price of roses. Give your answer as a percentage (without the % sign).\nAnswer: 15\n3. A flower seller marks a bundle of lotus flowers at ₹250. He offers a 12% discount to a regular customer. What is the selling price of the bundle after the discount? Give your answer in rupees (₹).\nAnswer: 220\n4. Meera buys a basket of marigold flowers for ₹1,200 from the wholesale market. She sells the entire basket for ₹1,410. Find her profit percentage. Give your answer as a percentage (without the % sign).\nAnswer: 17.5\n5. A girl sells some flowers from her basket. After selling 45% of her flowers, she has 110 flowers left. How many flowers did she have at the beginning? Give your answer in number of flowers.\nAnswer: 200",
+  "output": {
+    "impossible": []
+  }
+}

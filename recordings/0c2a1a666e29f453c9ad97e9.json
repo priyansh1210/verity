@@ -1,0 +1,17 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2964,
+  "prompt": "1. Meera plays for her school cricket team. In six matches she scored 42, 35, 58, 27, 64 and 50 runs. What is her average score per match, in runs?\n2. The average age of the 11 players in a cricket team is 14 years. When the coach's age is included, the average age of all 12 people becomes 15 years. What is the coach's age, in years?\n3. Arjun has an average of 36 runs over his first 8 innings for his cricket team. How many runs must he score in his 9th innings to raise his average for all 9 innings to 40 runs?\n4. In a match, a cricket team scored at an average of 4.5 runs per over for the first 12 overs and 7 runs per over for the next 8 overs. What was the team's average score over all 20 overs, in runs per over?\n5. A cricket team has 11 players. When a player weighing 48 kg is replaced by a new player, the average weight of the 11 players increases by 0.5 kg. What is the weight of the new player, in kilograms?\n6. Kabir scored 50, 90 and 90 in three quizzes. What is the average score, to two decimals?\n7. The average weight of 3 parcels is 20 kg. What is their total weight in kg?",
+  "output": {
+    "expressions": [
+      "(42+35+58+27+64+50)/6",
+      "15*12-14*11",
+      "40*9-36*8",
+      "(4.5*12+7*8)/20",
+      "48+11*0.5",
+      "(50+90+90)/3",
+      "3*20"
+    ]
+  }
+}

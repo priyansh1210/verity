@@ -1,0 +1,9 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-27",
+  "ms": 3021,
+  "prompt": "1. A cycling club has 80 members. 35% of the members are girls. How many boys are in the club? Give your answer in members.\nAnswer: 52\n2. Riya cycled 45 km on Monday. On Tuesday she cycled 30% more than she did on Monday. How many kilometres did she cycle on Tuesday? Give your answer in km.\nAnswer: 58.5\n3. A bicycle is priced at Rs 4800 in a shop. During a sale, the shop gives a discount of 12.5% on the price. What is the sale price of the bicycle? Give your answer in rupees.\nAnswer: 4200\n4. For a training ride, Arjun planned to cycle 24 km. He actually cycled 18 km. What percentage of the planned distance did he complete? Give your answer in percent.\nAnswer: 75\n5. In a cycling race, 250 riders started the race. 8% of the riders did not finish. How many riders finished the race? Give your answer in riders.\nAnswer: 230",
+  "output": {
+    "impossible": []
+  }
+}

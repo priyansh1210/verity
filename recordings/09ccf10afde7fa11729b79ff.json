@@ -1,0 +1,15 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-27",
+  "ms": 2879,
+  "prompt": "1. At a village fair, a stall sells sweets in which the ratio of the number of laddoos to the number of jalebis is 5 : 3. If the stall has 120 laddoos, how many jalebis does it have? Give your answer as a number of jalebis.\n2. 4 notebooks cost ₹48. How many rupees do 12 notebooks cost at the same rate?\n3. Meena and Ravi run a toy stall at the village fair. They share the day's profit of ₹1,800 in the ratio 4 : 5. How much money does Ravi get? Give your answer in rupees.\n4. A juice seller at the village fair mixes mango pulp and water in the ratio 2 : 7 by volume. He makes 22.5 litres of this drink using only mango pulp and water. He then adds 2.5 litres more mango pulp to it. How many litres of mango pulp are now in the drink? Give your answer in litres.\n5. 2 notebooks cost ₹36. How many rupees do 6 notebooks cost at the same rate?",
+  "output": {
+    "expressions": [
+      "120 / 5 * 3",
+      "48 / 4 * 12",
+      "1800 * 5 / (4 + 5)",
+      "22.5 * 2 / (2 + 7) + 2.5",
+      "36 / 2 * 6"
+    ]
+  }
+}

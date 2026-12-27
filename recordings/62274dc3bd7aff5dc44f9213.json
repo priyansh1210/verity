@@ -1,0 +1,22 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 4019,
+  "prompt": "Topic: percentages\nTheme: a village fair\nNumber of problems: 3",
+  "output": {
+    "questions": [
+      {
+        "text": "At the village fair, Meena's sweet stall made 250 laddoos in the morning. By evening, she had sold 68% of them. How many laddoos were left unsold? Give your answer as a number of laddoos.",
+        "answer": 80
+      },
+      {
+        "text": "Ravi bought a clay pot from a potter at the village fair. The marked price of the pot was ₹180, and the potter gave him a discount of 15%. How much did Ravi pay for the pot? Give your answer in rupees.",
+        "answer": 153
+      },
+      {
+        "text": "Entry tickets sold at the village fair rose from 640 on Saturday to 816 on Sunday. By what percentage did the number of tickets sold increase from Saturday to Sunday? Give your answer as a number of per cent.",
+        "answer": 27.5
+      }
+    ]
+  }
+}

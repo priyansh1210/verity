@@ -1,0 +1,13 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2638,
+  "prompt": "1. Arjun scored 70% in a test marked out of 300. How many marks did they get?\n2. A drink mixes syrup and water in the ratio 2:7. How many cups of water go with 8 cups of syrup?\n3. Riya scored 30, 20 and 30 in three quizzes. What is the average score, to two decimals?",
+  "output": {
+    "expressions": [
+      "300*70/100",
+      "8*7/2",
+      "(30+20+30)/3"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-27",
+  "ms": 2149,
+  "prompt": "1. A train has 1,386 passengers on board. 35% of these passengers are travelling for work. How many passengers are travelling for work? Give your answer in number of passengers.\n2. A general coach on a train has 864 seats. On a festival weekend, the number of passengers who boarded the coach was 13.5% more than the number of seats. How many passengers boarded the coach? Give your answer in number of passengers.\n3. A train journey covers a total distance of 376 km. After the train has covered 62.5% of the total distance, how many kilometres of the journey are still left? Give your answer in km.",
+  "output": {
+    "expressions": [
+      "1386 * 35 / 100",
+      "864 * (1 + 13.5 / 100)",
+      "376 * (1 - 62.5 / 100)"
+    ]
+  }
+}

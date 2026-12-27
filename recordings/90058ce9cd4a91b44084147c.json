@@ -1,0 +1,15 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-27",
+  "ms": 3033,
+  "prompt": "1. Kabir scored 80% in a test marked out of 500. How many marks did they get?\n2. At a school book fair, a storybook has a marked price of ₹240. The stall offers a discount of 15% on it. How much money, in rupees, does Meera pay for the storybook?\n3. A bag priced at ₹360 is sold at a 25% discount. What is the sale price in rupees?\n4. On Saturday, a book fair stall had 650 books. By evening, 273 of them had been sold. What percentage of the books were left unsold? Give your answer as a number of per cent.\n5. The number of visitors to a city book fair on Sunday was 20% more than the number on Saturday. If 1,500 people visited on Sunday, how many people visited on Saturday? Give your answer as a number of people.",
+  "output": {
+    "expressions": [
+      "500 * 80 / 100",
+      "240 * (100 - 15) / 100",
+      "360 * (100 - 25) / 100",
+      "(650 - 273) / 650 * 100",
+      "1500 / (1 + 20 / 100)"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2722,
+  "prompt": "1. A cricket stadium has 48,650 seats. For a Ranji Trophy match, 37% of the seats were filled. How many seats were empty? Give your answer in number of seats.\n2. Dev scored 90% in a test marked out of 400. How many marks did they get?\n3. At a cricket practice session, 1,842 visitors came to the stadium. Of them, 36% were children. How many visitors were children? Give your answer in number of people.\n4. A cricket academy had 264 students last season. This season, the number of students increased by 17.5%. How many students does the academy have this season? Give your answer in number of students.\n5. A bag priced at ₹200 is sold at a 20% discount. What is the sale price in rupees?\n6. A batter faced 185 balls during an innings. On 28% of the balls, no run was scored (dot balls). How many of the balls faced were not dot balls? Give your answer in number of balls.\n7. A stadium merchandise stall started the day with 740 cricket caps. In the first hour, 13.5% of the caps were sold. How many caps were left unsold after the first hour? Give your answer in number of caps.\n8. Gate B of a stadium let in 2,350 spectators before a match. Gate A let in 12% more spectators than Gate B. How many spectators entered through Gate A? Give your answer in number of spectators.",
+  "output": {
+    "expressions": [
+      "48650*(100-37)/100",
+      "400*90/100",
+      "1842*36/100",
+      "264*(100+17.5)/100",
+      "200*(100-20)/100",
+      "185*(100-28)/100",
+      "740*(100-13.5)/100",
+      "2350*(100+12)/100"
+    ]
+  }
+}

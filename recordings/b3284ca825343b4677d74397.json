@@ -1,0 +1,22 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-27",
+  "ms": 6269,
+  "prompt": "Topic: averages\nTheme: a school canteen\nNumber of problems: 3",
+  "output": {
+    "questions": [
+      {
+        "text": "The school canteen recorded the number of samosas sold each day from Monday to Friday: 42, 38, 45, 50 and 36. What is the average number of samosas sold per day? Give your answer in samosas.",
+        "answer": 42.2
+      },
+      {
+        "text": "Riya bought 6 snacks from the school canteen and spent a total of ₹285. On average, how much did each snack cost? Give your answer in rupees (₹).",
+        "answer": 47.5
+      },
+      {
+        "text": "In the first 3 days of a week, the canteen sold an average of 33 bottles of water per day. Over all 4 days (the first 3 days plus Thursday), the average was 36 bottles per day. How many bottles of water were sold on Thursday? Give your answer in bottles.",
+        "answer": 45
+      }
+    ]
+  }
+}

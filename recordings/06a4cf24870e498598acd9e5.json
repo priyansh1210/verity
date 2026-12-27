@@ -1,0 +1,17 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2861,
+  "prompt": "1. Ishaan scored 60, 40 and 80 in three quizzes. What is the average score, to two decimals?\n2. Ravi scored 34, 58, 12, 77 and 40 runs in five innings of a school cricket tournament. What is his average number of runs per innings? Give your answer in runs.\n3. A batter's average score over 4 innings is 50 runs. In three of those innings, she scored 42, 65 and 38 runs. How many runs did she score in the fourth innings? Give your answer in runs.\n4. In a practice match, 6 batters have an average score of 30 runs each, and 4 other batters have an average score of 40 runs each. What is the average score of all 10 batters together? Give your answer in runs.\n5. In a T20 innings, a team scored 186 runs in 20 overs. What was the team's average number of runs scored per over? Give your answer in runs per over.\n6. A young cricketer practised batting in four sessions lasting 25 minutes, 40 minutes, 35 minutes and 50 minutes. What was the average length of a practice session? Give your answer in minutes.\n7. The average of 5 numbers is 60. One more number, 66, is added. What is the total of all 6 numbers?",
+  "output": {
+    "expressions": [
+      "(60+40+80)/3",
+      "(34+58+12+77+40)/5",
+      "50*4-(42+65+38)",
+      "(6*30+4*40)/(6+4)",
+      "186/20",
+      "(25+40+35+50)/4",
+      "5*60+66"
+    ]
+  }
+}

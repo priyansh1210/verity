@@ -1,0 +1,9 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-27",
+  "ms": 2844,
+  "prompt": "1. Ravi scored 34, 58, 12, 77 and 40 runs in five innings of a school cricket tournament. What is his average number of runs per innings? Give your answer in runs.\nAnswer: 44.2\n2. A batter's average score over 4 innings is 50 runs. In three of those innings, she scored 42, 65 and 38 runs. How many runs did she score in the fourth innings? Give your answer in runs.\nAnswer: 55\n3. In a practice match, 6 batters have an average score of 30 runs each, and 4 other batters have an average score of 40 runs each. What is the average score of all 10 batters together? Give your answer in runs.\nAnswer: 34\n4. In a T20 innings, a team scored 186 runs in 20 overs. What was the team's average number of runs scored per over? Give your answer in runs per over.\nAnswer: 9.3",
+  "output": {
+    "impossible": []
+  }
+}

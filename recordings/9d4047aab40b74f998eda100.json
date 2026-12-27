@@ -1,0 +1,13 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2707,
+  "prompt": "1. Ishaan scored 60% in a test marked out of 600. How many marks did they get?\n2. A drink mixes syrup and water in the ratio 2:7. How many cups of water go with 12 cups of syrup?\n3. The average of 4 numbers is 70. One more number, 76, is added. What is the total of all 5 numbers?",
+  "output": {
+    "expressions": [
+      "600*60/100",
+      "12*7/2",
+      "4*70+76"
+    ]
+  }
+}

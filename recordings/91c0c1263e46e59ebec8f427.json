@@ -1,0 +1,13 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2439,
+  "prompt": "1. A club had 180 members and grew by 50%. How many members does it have now?\n2. 6 notebooks cost ₹72. How many rupees do 18 notebooks cost at the same rate?\n3. Ishaan scored 30, 50 and 20 in three quizzes. What is the average score, to two decimals?",
+  "output": {
+    "expressions": [
+      "180*(1+50/100)",
+      "72/6*18",
+      "(30+50+20)/3"
+    ]
+  }
+}

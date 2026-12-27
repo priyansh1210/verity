@@ -1,0 +1,11 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2876,
+  "prompt": "I need 6 questions where children find the average, themed on cricket scores.",
+  "output": {
+    "topic": "averages",
+    "count": 6,
+    "theme": "cricket scores"
+  }
+}

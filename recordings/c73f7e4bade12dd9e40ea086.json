@@ -1,0 +1,15 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-27",
+  "ms": 2929,
+  "prompt": "1. Riya scored 70, 50 and 20 in three quizzes. What is the average score, to two decimals?\n2. The school canteen recorded the number of samosas sold each day from Monday to Friday: 42, 38, 45, 50 and 36. What is the average number of samosas sold per day? Give your answer in samosas.\n3. Riya bought 6 snacks from the school canteen and spent a total of ₹285. On average, how much did each snack cost? Give your answer in rupees (₹).\n4. In the first 3 days of a week, the canteen sold an average of 33 bottles of water per day. Over all 4 days (the first 3 days plus Thursday), the average was 36 bottles per day. How many bottles of water were sold on Thursday? Give your answer in bottles.\n5. The average of 5 numbers is 60. One more number, 72, is added. What is the total of all 6 numbers?",
+  "output": {
+    "expressions": [
+      "(70 + 50 + 20) / 3",
+      "(42 + 38 + 45 + 50 + 36) / 5",
+      "285 / 6",
+      "4 * 36 - 3 * 33",
+      "5 * 60 + 72"
+    ]
+  }
+}

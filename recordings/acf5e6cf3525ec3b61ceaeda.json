@@ -1,0 +1,13 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-27",
+  "ms": 2452,
+  "prompt": "1. A school canteen sold 150 vegetable sandwiches on Monday. On Tuesday, it sold 20% more sandwiches than it did on Monday. How many sandwiches did the canteen sell on Tuesday? Give your answer as a number of sandwiches.\n2. A thali at the school canteen normally costs Rs 60. During a special week, the canteen offers a 15% discount on every thali. What is the discounted price of one thali in rupees? Give your answer in rupees (Rs), as a number only.\n3. The school canteen raised the price of a vegetable puff from Rs 24 to Rs 27. By what percentage did the price of a vegetable puff increase? Give your answer as a percent, as a number only (without the % sign).",
+  "output": {
+    "expressions": [
+      "150 * (1 + 20 / 100)",
+      "60 * (1 - 15 / 100)",
+      "(27 - 24) / 24 * 100"
+    ]
+  }
+}

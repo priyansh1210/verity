@@ -1,0 +1,15 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-27",
+  "ms": 2322,
+  "prompt": "1. A cricket stadium has 48,650 seats. For a Ranji Trophy match, 37% of the seats were filled. How many seats were empty? Give your answer in number of seats.\n2. A club had 220 eggs on Monday and used 12% of them by Friday. How many eggs is that?\n3. A shop had 140 litres on Monday and used 35% of them by Friday. How many litres is that?\n4. A school had 260 kilograms on Monday and used 12% of them by Friday. How many kilograms is that?\n5. A club had 180 balls on Monday and used 12% of them by Friday. How many balls is that?",
+  "output": {
+    "whole": [
+      true,
+      true,
+      false,
+      false,
+      true
+    ]
+  }
+}

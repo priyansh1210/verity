@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2826,
+  "prompt": "Topic: percentages\nTheme: book sale\n1. At a school book sale, a storybook has a marked price of ₹240. It is sold at a discount of 15%. What is the selling price of the storybook, in rupees?\n2. A stall at a book sale had 350 books in the morning. By evening, 62% of them had been sold. How many books were left unsold? Give your answer as a number of books.\n3. Meera bought an atlas at a book sale for ₹273 after getting a discount of 35% on its marked price. What was the marked price of the atlas, in rupees?\n4. A bookseller bought a set of comics for ₹160 and sold it at a book sale for ₹188. Find the profit percentage. Give your answer as a number of per cent.\n5. At a book sale, a dictionary marked at ₹500 is first given a discount of 20%. A further discount of 5% is then given on the reduced price to students. How much does a student pay for the dictionary, in rupees?",
+  "output": {
+    "good": true,
+    "comment": "All five questions are about percentages, set in a book sale context, and suit Class 7 students."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 3031,
+  "prompt": "1. Anika scored 40% in a test marked out of 400. How many marks did they get?\n2. At the village fair, Meena's sweet stall made 250 laddoos in the morning. By evening, she had sold 68% of them. How many laddoos were left unsold? Give your answer as a number of laddoos.\n3. Ravi bought a clay pot from a potter at the village fair. The marked price of the pot was ₹180, and the potter gave him a discount of 15%. How much did Ravi pay for the pot? Give your answer in rupees.\n4. Entry tickets sold at the village fair rose from 640 on Saturday to 816 on Sunday. By what percentage did the number of tickets sold increase from Saturday to Sunday? Give your answer as a number of per cent.\n5. Zoya scored 20% in a test marked out of 900. How many marks did they get?",
+  "output": {
+    "expressions": [
+      "400*40/100",
+      "250*(100-68)/100",
+      "180*(100-15)/100",
+      "(816-640)/640*100",
+      "900*20/100"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 6459,
+  "prompt": "Topic: percentages\nTheme: flower market\nNumber of problems: 6",
+  "output": {
+    "questions": [
+      {
+        "text": "Meena bought 80 kg of marigolds at the flower market. By evening, 15% of them had wilted. How many kilograms of marigolds were still fresh? Give your answer in kg.",
+        "answer": 68
+      },
+      {
+        "text": "The price of a bunch of roses at the flower market rose from ₹40 before the festival to ₹46 during the festival. By what percentage did the price increase? Give your answer in per cent.",
+        "answer": 15
+      },
+      {
+        "text": "Ravi bought jasmine flowers for ₹250 per kg and sold them at a profit of 12%. What was his selling price for 1 kg of jasmine? Give your answer in rupees.",
+        "answer": 280
+      },
+      {
+        "text": "Near closing time, a flower seller gave a 20% discount on the marked price of a garland. Farida paid ₹96 for it. What was the marked price of the garland? Give your answer in rupees.",
+        "answer": 120
+      },
+      {
+        "text": "Tuberoses cost ₹200 per kg on Monday. On Tuesday the price went up by 25%, and on Wednesday it came down by 10% from Tuesday's price. What was the price per kg on Wednesday? Give your answer in rupees.",
+        "answer": 225
+      },
+      {
+        "text": "A flower stall has only roses, sunflowers and lilies. Of all the flowers, 35% are roses, 45% are sunflowers and the remaining 60 flowers are lilies. How many flowers are there in the stall altogether? Give your answer as a number of flowers.",
+        "answer": 300
+      }
+    ]
+  }
+}

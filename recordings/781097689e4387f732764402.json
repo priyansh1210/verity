@@ -1,0 +1,13 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-27",
+  "ms": 2530,
+  "prompt": "1. At a village fair, a sweet stall sold 250 laddoos on the first day. On the second day, it sold 20% more laddoos than on the first day. How many laddoos did the stall sell on the second day? Give the answer in number of laddoos.\n2. A toy seller at a village fair bought a wooden toy for ₹150 and sold it for ₹172.50. What was the profit percentage on the toy? Give the answer as a percentage (%), written as a plain number.\n3. The entry ticket to a village fair costs ₹250. During the last hour of the fair, the ticket price was reduced by 15%. What was the reduced ticket price in rupees? Give the answer in rupees (₹), written as a plain number.",
+  "output": {
+    "expressions": [
+      "250 * (1 + 20 / 100)",
+      "(172.50 - 150) / 150 * 100",
+      "250 * (1 - 15 / 100)"
+    ]
+  }
+}

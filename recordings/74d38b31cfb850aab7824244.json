@@ -1,0 +1,22 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 4078,
+  "prompt": "Topic: percentages\nTheme: a school canteen\nNumber of problems: 3",
+  "output": {
+    "questions": [
+      {
+        "text": "On Monday, a school canteen prepared 240 samosas and sold 85% of them. How many samosas were left unsold? Give your answer as a number of samosas.",
+        "answer": 36
+      },
+      {
+        "text": "The school canteen raised the price of a plate of idli from ₹25 to ₹29. By what percentage did the price increase? Give your answer as a percentage.",
+        "answer": 16
+      },
+      {
+        "text": "During one lunch break, 45% of the students who bought a drink at the school canteen chose lemonade, 35% chose buttermilk and the remaining students chose milk. Each student bought exactly one drink. If 54 students chose milk, how many students bought a drink altogether? Give your answer as a number of students.",
+        "answer": 270
+      }
+    ]
+  }
+}

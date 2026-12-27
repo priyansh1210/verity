@@ -1,0 +1,15 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-27",
+  "ms": 2658,
+  "prompt": "1. A bag priced at ₹320 is sold at a 50% discount. What is the sale price in rupees?\n2. Ishaan scored 80% in a test marked out of 400. How many marks did they get?\n3. Sharma Public School has 1,842 students. A canteen survey found that 36% of these students eat lunch at the school canteen every day. How many students eat lunch at the canteen each day? Give your answer as an exact decimal, in number of students.\n4. On Monday, the school canteen sold 480 samosas during the lunch break. On Tuesday, sales fell by 13.5% compared with Monday. How many samosas did the canteen sell on Tuesday? Give your answer as an exact decimal, in number of samosas.\n5. The school canteen had 226 bottles of packaged drinking water in stock. Before the summer exam week, the canteen increased its stock by 42.5%. How many bottles of drinking water does the canteen have now? Give your answer as an exact decimal, in number of bottles.",
+  "output": {
+    "expressions": [
+      "320 * (1 - 50 / 100)",
+      "400 * 80 / 100",
+      "1842 * 36 / 100",
+      "480 * (1 - 13.5 / 100)",
+      "226 * (1 + 42.5 / 100)"
+    ]
+  }
+}

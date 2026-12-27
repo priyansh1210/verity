@@ -1,0 +1,15 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2937,
+  "prompt": "1. Kabir scored 30, 40 and 30 in three quizzes. What is the average score, to two decimals?\n2. The average weight of 4 parcels is 90 kg. What is their total weight in kg?\n3. At a village fair, a toy stall earned ₹450, ₹620, ₹575, ₹710 and ₹540 on the five days of the fair. What were the stall's average daily earnings, in rupees?\n4. In the vegetable contest at a village fair, the average weight of 6 pumpkins was 4.5 kg. When a seventh pumpkin was added, the average weight of all 7 pumpkins became 5 kg. What was the weight of the seventh pumpkin, in kilograms?\n5. At a village fair, one group of 8 children riding the giant wheel had an average age of 11.5 years. A second group of 12 children on the same ride had an average age of 14 years. What was the average age of all the children in the two groups together, in years?",
+  "output": {
+    "expressions": [
+      "(30+40+30)/3",
+      "4*90",
+      "(450+620+575+710+540)/5",
+      "7*5-6*4.5",
+      "(8*11.5+12*14)/(8+12)"
+    ]
+  }
+}

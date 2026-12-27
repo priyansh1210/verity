@@ -1,0 +1,11 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2762,
+  "prompt": "Please make 4 percentage questions for Class 7 about a book sale.",
+  "output": {
+    "topic": "percentages",
+    "count": 4,
+    "theme": "book sale"
+  }
+}

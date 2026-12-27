@@ -1,0 +1,9 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-27",
+  "ms": 3333,
+  "prompt": "1. There are 1,200 passengers waiting at a railway station. If 35% of them are on Platform 1, how many passengers are not on Platform 1? Give your answer as a number of passengers.\nAnswer: 780\n2. A train ticket cost ₹250 last year. This year its price has increased by 12%. What is the price of the ticket now, in rupees?\nAnswer: 280\n3. On Sunday, 80 trains arrived at a railway station. Of these, 68 were on time and the rest were late. What percentage of the trains were late? Give your answer in per cent.\nAnswer: 15\n4. A tea stall on a platform sold 270 cups of tea by noon. This was 45% of all the cups of tea it sold that day. How many cups of tea did it sell in the whole day?\nAnswer: 600\n5. A book stall at a railway station sells a puzzle book with a marked price of ₹160. It gives a discount of 15% on each book. How much will Meena pay for 3 such books, in rupees?\nAnswer: 408\n6. A railway station had 4,500 visitors on Monday and 5,220 visitors on Tuesday. By what percentage did the number of visitors increase from Monday to Tuesday? Give your answer in per cent.\nAnswer: 16",
+  "output": {
+    "impossible": []
+  }
+}

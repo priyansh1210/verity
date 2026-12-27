@@ -1,0 +1,15 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-27",
+  "ms": 2221,
+  "prompt": "1. A bookseller buys a textbook for ₹400 and sells it for ₹480. Find the profit as a percentage of the cost price. Give your answer in percent (do not write the % sign).\n2. A storybook is marked at ₹250. During a book sale, the shop gives a discount of 15% on the marked price. Find the selling price of the book in rupees.\n3. In a book sale, 36 out of 80 books were sold. What percentage of the books were sold? Give your answer in percent (do not write the % sign).\n4. The price of a storybook rose from ₹320 to ₹360. Find the percentage increase in the price. Give your answer in percent (do not write the % sign).\n5. A library held a book sale and sold 450 books in total. If 18% of the books sold were storybooks, how many storybooks were sold? Give your answer as a number of books.",
+  "output": {
+    "expressions": [
+      "(480-400)/400*100",
+      "250*(1-15/100)",
+      "36/80*100",
+      "(360-320)/320*100",
+      "450*18/100"
+    ]
+  }
+}

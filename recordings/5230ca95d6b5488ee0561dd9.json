@@ -1,0 +1,17 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2935,
+  "prompt": "1. At a school book sale, a storybook has a marked price of ₹240. It is sold at a discount of 15%. What is the selling price of the storybook, in rupees?\n2. A stall at a book sale had 350 books in the morning. By evening, 62% of them had been sold. How many books were left unsold? Give your answer as a number of books.\n3. Meera bought an atlas at a book sale for ₹273 after getting a discount of 35% on its marked price. What was the marked price of the atlas, in rupees?\n4. A club had 240 members and grew by 20%. How many members does it have now?\n5. A bookseller bought a set of comics for ₹160 and sold it at a book sale for ₹188. Find the profit percentage. Give your answer as a number of per cent.\n6. At a book sale, a dictionary marked at ₹500 is first given a discount of 20%. A further discount of 5% is then given on the reduced price to students. How much does a student pay for the dictionary, in rupees?\n7. A club had 300 members and grew by 25%. How many members does it have now?",
+  "output": {
+    "expressions": [
+      "240*(100-15)/100",
+      "350*(100-62)/100",
+      "273/(1-35/100)",
+      "240*(1+20/100)",
+      "(188-160)/160*100",
+      "500*(1-20/100)*(1-5/100)",
+      "300*(1+25/100)"
+    ]
+  }
+}

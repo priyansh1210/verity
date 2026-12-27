@@ -1,0 +1,15 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-27",
+  "ms": 2464,
+  "prompt": "1. A zoo has 240 animals in total. 35% of these animals are birds. How many birds does the zoo have? Give your answer as a number of birds.\n2. A zoo ticket normally costs ₹400. During a festival sale, the ticket price is reduced by 15%. What is the sale price of one ticket? Give your answer in rupees.\n3. In May, a zoo had 1,200 visitors. In June, it had 1,440 visitors. By what percentage did the number of visitors increase from May to June? Give your answer in percent.\n4. A zoo keeper gives the monkeys 3.6 kg of food every day. 25% of this food is bananas. How many kilograms of bananas are given to the monkeys each day? Give your answer in kilograms.\n5. On a Sunday, 300 people visited the zoo. Of these visitors, 18% bought a snack from the food stall. How many visitors bought a snack? Give your answer as a number of people.",
+  "output": {
+    "expressions": [
+      "240 * 35 / 100",
+      "400 * (1 - 15 / 100)",
+      "(1440 - 1200) / 1200 * 100",
+      "3.6 * 25 / 100",
+      "300 * 18 / 100"
+    ]
+  }
+}

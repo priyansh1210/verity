@@ -1,0 +1,13 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2380,
+  "prompt": "1. A bag priced at ₹360 is sold at a 25% discount. What is the sale price in rupees?\n2. 7 notebooks cost ₹84. How many rupees do 28 notebooks cost at the same rate?\n3. The average weight of 5 parcels is 30 kg. What is their total weight in kg?",
+  "output": {
+    "expressions": [
+      "360*(100-25)/100",
+      "84/7*28",
+      "5*30"
+    ]
+  }
+}

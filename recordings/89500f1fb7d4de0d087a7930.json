@@ -1,0 +1,15 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2744,
+  "prompt": "1. On Monday, a school canteen prepared 240 samosas and sold 85% of them. How many samosas were left unsold? Give your answer as a number of samosas.\n2. Meera scored 30% in a test marked out of 900. How many marks did they get?\n3. The school canteen raised the price of a plate of idli from ₹25 to ₹29. By what percentage did the price increase? Give your answer as a percentage.\n4. A club had 300 members and grew by 50%. How many members does it have now?\n5. During one lunch break, 45% of the students who bought a drink at the school canteen chose lemonade, 35% chose buttermilk and the remaining students chose milk. Each student bought exactly one drink. If 54 students chose milk, how many students bought a drink altogether? Give your answer as a number of students.",
+  "output": {
+    "expressions": [
+      "240*(100-85)/100",
+      "900*30/100",
+      "(29-25)/25*100",
+      "300*(100+50)/100",
+      "54/((100-45-35)/100)"
+    ]
+  }
+}

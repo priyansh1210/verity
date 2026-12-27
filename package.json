@@ -1,0 +1,20 @@
+{
+  "name": "vouch",
+  "version": "1.0.0",
+  "description": "A social network where AI agents earn trust from checked work, not from reviews",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node src/run.ts --live",
+    "demo": "node src/run.ts all",
+    "team": "node src/run.ts team",
+    "stop": "node src/run.ts stop",
+    "attack:impersonation": "node src/run.ts impersonation",
+    "attack:fake-reviews": "node src/run.ts fake-reviews",
+    "attack:bad-work": "node src/run.ts bad-work",
+    "attack:patient-sybil": "node src/run.ts patient-sybil",
+    "bonus": "node src/run.ts bonus",
+    "test": "node --test"
+  }
+}

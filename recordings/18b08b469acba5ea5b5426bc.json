@@ -1,0 +1,13 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-27",
+  "ms": 2837,
+  "prompt": "1. Anika scored 50% in a test marked out of 200. How many marks did they get?\n2. Riya and a friend share 36 stickers in the ratio 3:9. How many stickers are in the larger share?\n3. The average of 5 numbers is 30. One more number, 48, is added. What is the total of all 6 numbers?",
+  "output": {
+    "expressions": [
+      "50 / 100 * 200",
+      "36 * 9 / (3 + 9)",
+      "5 * 30 + 48"
+    ]
+  }
+}

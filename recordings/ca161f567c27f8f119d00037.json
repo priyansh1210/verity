@@ -1,0 +1,11 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2512,
+  "prompt": "We need 5 percentage questions for Class 7 about a cricket stadium.",
+  "output": {
+    "topic": "percentages",
+    "count": 5,
+    "theme": "cricket stadium"
+  }
+}

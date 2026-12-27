@@ -1,0 +1,13 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2888,
+  "prompt": "1. A bag priced at ₹160 is sold at a 50% discount. What is the sale price in rupees?\n2. Arjun and a friend share 28 stickers in the ratio 2:5. How many stickers are in the larger share?\n3. Meera scored 20, 20 and 90 in three quizzes. What is the average score, to two decimals?",
+  "output": {
+    "expressions": [
+      "160*(1-50/100)",
+      "28*5/(2+5)",
+      "(20+20+90)/3"
+    ]
+  }
+}
