@@ -1,0 +1,14 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-27",
+  "ms": 2941,
+  "prompt": "1. The school canteen sold lemon sodas on five days last week: 36, 41, 38, 45 and 50 bottles. What was the average number of bottles sold per day? Give your answer in bottles.\n2. Four students spent Rs 45, Rs 60, Rs 52 and Rs 38 at the canteen on Monday. What was the average amount spent per student? Give your answer in rupees.\n3. The average price of 6 different snacks sold in the school canteen is Rs 25. The prices of five of these snacks are Rs 20, Rs 30, Rs 15, Rs 35 and Rs 28. What is the price of the sixth snack? Give your answer in rupees.",
+  "output": {
+    "expressions": [
+      "(36+41+38+45+50)/5",
+      "(45+60+52+38)/4",
+      "25*6-(20+30+15+35+28)"
+    ],
+    "note": "All three questions were straightforward averages and a missing-value problem, and I gave an expression for each."
+  }
+}

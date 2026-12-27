@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2598,
+  "prompt": "Subject: The planets of our solar system\n1. A sheet of 200 stickers has 25% stars. How many stars are there?",
+  "output": {
+    "good": false,
+    "comment": "The question is a percentage problem about stickers, not about the planets of our solar system, even though its difficulty suits class 7."
+  }
+}

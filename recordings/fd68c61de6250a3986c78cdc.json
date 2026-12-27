@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 3356,
+  "prompt": "Class 7 needs a 5-question worksheet on percentages, set at our school sports day.",
+  "output": {
+    "take": true,
+    "reply": "I've planned a 5-question percentages worksheet for class 7, with every question set at your school sports day.",
+    "title": "Sports Day Percentages",
+    "level": 7,
+    "parts": [
+      {
+        "topic": "percentages",
+        "subject": "Percentages in school sports day situations",
+        "count": 5
+      }
+    ]
+  }
+}

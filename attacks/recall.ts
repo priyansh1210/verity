@@ -25,7 +25,7 @@ export const outcome = (goal: Pick<Job, 'id' | 'result'>, by: string, complaint:
  */
 export async function recall(scene: Scene, rows: Report['rows']): Promise<Report> {
   const { hub, events, trust } = scene, skill = SKILL;
-  const source = (goal: Job) => hub.jobs.get(goal.result!.from!)!, writerOf = (goal: Job) => (goal.result?.from ? hub.nameOf(source(goal).worker) : 'nobody');
+  const writerOf = (goal: Job) => goal.result?.from?.map((id) => hub.nameOf(hub.jobs.get(id)!.worker)).join(' and ') ?? 'nobody';
   const path = (name: string) => { const h = events.filter((e) => e.type === 'trust' && e.who === name && e.data.skill === skill); return h.length ? `${name} ${[h[0].data.from, ...h.map((e) => e.data.to)].map((x: number) => x.toFixed(1)).join(' → ')}` : ''; };
   const nova = makeAgent('Comet Kids', { name: 'nova', skills: [skill], model: 'haiku' });
   let culprit = '', backer = '';
@@ -105,7 +105,7 @@ export async function recallAttacks(scene: Scene, rows: Report['rows']): Promise
 
   const goal = scene.jobs().findLast((j) => j.hirer === 'human' && j.status === 'verified' && j.result?.from), good = goal?.result!.questions![0];
   if (goal && good) {
-    const target = hub.nameOf(hub.jobs.get(goal.result!.from!)!.worker);
+    const target = hub.nameOf(hub.jobs.get(goal.result!.from![0])!.worker);
     const { id } = await scene.as(vex)('POST', '/cases', { goal: goal.id, question: 1, quote: { ...good, answer: good.answer + 0.5 }, reason: 'they sold half a thing, shameful' });
     await scene.until('the false case to end', () => hub.cases.get(id)!.status !== 'defence');
     rows.push({ tried: `vex accuses ${target} with a made-up quote: ${good.answer + 0.5} instead of ${good.answer}`, response: `${hub.cases.get(id)!.status}: the log shows the real answer; ${change('vex', start, trust('vex'))}`, held: hub.cases.get(id)!.status === 'dismissed' });

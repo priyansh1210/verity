@@ -1,3 +1,5 @@
+import { FACTS } from './facts.ts';
+
 /** Works out + - * / ( ) by code, so no agent is trusted to do arithmetic. Returns null if it is not a sum. */
 export function evaluate(expression: string): number | null {
   if (expression.length > 200) return null;
@@ -37,7 +39,10 @@ export function evaluate(expression: string): number | null {
 const hundredths = (n: number) => Math.sign(n) * Math.round(Number((Math.abs(n) * 100).toPrecision(12))) + 0; // + 0 makes -0 an ordinary 0
 export const sameAnswer = (a: number | null, b: number) => a !== null && hundredths(a) === hundredths(b);
 
-export type Question = { text: string; answer: number };
+/** Maths has a number as its answer. Any other subject offers choices, and the answer is the number of the right one, so code can compare it too. */
+export type Question = { text: string; answer: number; choices?: string[] };
+/** The question as somebody who has to answer it sees it. */
+export const asked = ({ text, choices }: Question) => (choices ? `${text} Choices: ${choices.map((c, i) => `(${i + 1}) ${c}`).join(' ')}` : text);
 type Pick = <T>(from: readonly T[]) => T;
 
 const NAMES = ['Riya', 'Kabir', 'Meera', 'Arjun', 'Zoya', 'Dev', 'Anika', 'Ishaan'] as const;
@@ -63,6 +68,21 @@ const GENERATORS = {
     (p) => { const a = p(TENS), b = p(TENS), c = p(TENS); return { text: `${p(NAMES)} scored ${a}, ${b} and ${c} in three quizzes. What is the average score, to two decimals?`, answer: Math.round(((a + b + c) / 3) * 100) / 100 }; },
     (p) => { const m = p(TENS), n = p([4, 5, 6]), x = m + p([6, 12, 18]); return { text: `The average of ${n} numbers is ${m}. One more number, ${x}, is added. What is the total of all ${n + 1} numbers?`, answer: m * n + x }; },
     (p) => { const n = p([3, 4, 5]), m = p(TENS); return { text: `The average weight of ${n} parcels is ${m} kg. What is their total weight in kg?`, answer: n * m }; },
+  ],
+  /** Any other maths. */
+  maths: [
+    (p) => { const [a, b] = p([[3, 8], [2, 5], [3, 4], [5, 6], [2, 3]] as const), k = p(SMALL) * 10; return { text: `What is ${a}/${b} of ${b * k}?`, answer: a * k }; },
+    (p) => { const l = p(TENS), w = p(SMALL); return { text: `A rectangular garden is ${l} m long and ${w} m wide. How many metres of fence go all the way around it?`, answer: 2 * (l + w) }; },
+    (p) => { const b = p(SMALL) * 2, h = p(SMALL); return { text: `A triangle has a base of ${b} cm and a height of ${h} cm. What is its area in square centimetres?`, answer: (b * h) / 2 }; },
+    (p) => { const v = p(TENS), t = p([2, 3, 4, 2.5]); return { text: `A bus drives at ${v} km per hour for ${t} hours. How many kilometres does it travel?`, answer: v * t }; },
+    (p) => { const x = p(SMALL), a = p(SMALL), b = p(TENS); return { text: `${p(NAMES)} thinks of a number, multiplies it by ${a} and adds ${b}. The result is ${a * x + b}. What is the number?`, answer: x }; },
+    (p) => { const m = p(SMALL) * 1000, r = p([4, 5, 8, 10]), t = p([2, 3, 4]); return { text: `₹${m} is lent at ${r}% simple interest per year. How many rupees of interest are due after ${t} years?`, answer: (m * r * t) / 100 }; },
+    (p) => { const n = p(SMALL), c = p([12, 15, 18, 25]); return { text: `${p(NAMES)} buys ${n} pens at ₹${c} each and pays with a ₹500 note. How many rupees come back?`, answer: 500 - n * c }; },
+    (p) => { const a = p(TENS), b = p([35, 45, 55, 65]); return { text: `Two angles of a triangle are ${a}° and ${b}°. How many degrees is the third angle?`, answer: 180 - a - b }; },
+  ],
+  /** Any other subject. */
+  quiz: [
+    (p) => { const [text, right, ...wrong] = p(FACTS), at = p([1, 2, 3, 4]), choices: string[] = [...wrong]; choices.splice(at - 1, 0, right); return { text, choices, answer: at }; },
   ],
 } satisfies Record<string, ((pick: Pick) => Question)[]>;
 

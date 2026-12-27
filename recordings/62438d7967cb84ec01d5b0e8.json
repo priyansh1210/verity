@@ -1,0 +1,39 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 3486,
+  "prompt": "Topic: quiz\nTheme: animals\nNumber of questions: 3",
+  "output": {
+    "accept": true,
+    "note": "Animals are a suitable and familiar subject for a Class 7 quiz.",
+    "questions": [
+      {
+        "text": "Which of these animals is a mammal?",
+        "right": "Whale",
+        "wrong": [
+          "Shark",
+          "Crocodile",
+          "Frog"
+        ]
+      },
+      {
+        "text": "What is the young one of a frog called?",
+        "right": "Tadpole",
+        "wrong": [
+          "Caterpillar",
+          "Cub",
+          "Calf"
+        ]
+      },
+      {
+        "text": "Which is the largest living land animal?",
+        "right": "African elephant",
+        "wrong": [
+          "Giraffe",
+          "Hippopotamus",
+          "Indian rhinoceros"
+        ]
+      }
+    ]
+  }
+}

@@ -1,9 +1,0 @@
-{
-  "model": "opus",
-  "recordedOn": "2026-12-27",
-  "ms": 3189,
-  "prompt": "1. Meena bought 80 kg of marigolds at the flower market. By evening, 15% of them had wilted. How many kilograms of marigolds were still fresh? Give your answer in kg.\nAnswer: 68\n2. The price of a bunch of roses at the flower market rose from ₹40 before the festival to ₹46 during the festival. By what percentage did the price increase? Give your answer in per cent.\nAnswer: 15\n3. Ravi bought jasmine flowers for ₹250 per kg and sold them at a profit of 12%. What was his selling price for 1 kg of jasmine? Give your answer in rupees.\nAnswer: 280\n4. Near closing time, a flower seller gave a 20% discount on the marked price of a garland. Farida paid ₹96 for it. What was the marked price of the garland? Give your answer in rupees.\nAnswer: 120\n5. Tuberoses cost ₹200 per kg on Monday. On Tuesday the price went up by 25%, and on Wednesday it came down by 10% from Tuesday's price. What was the price per kg on Wednesday? Give your answer in rupees.\nAnswer: 225",
-  "output": {
-    "impossible": []
-  }
-}

@@ -1,0 +1,24 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-27",
+  "ms": 6419,
+  "prompt": "Topic: any maths that fits the theme\nTheme: a village fair\nNumber of questions: 3",
+  "output": {
+    "accept": true,
+    "note": "Village fair maths suits Class 7 students, so I accepted and wrote three distinct problems with checked answers.",
+    "questions": [
+      {
+        "text": "At a village fair, Ravi's stall sells sugarcane juice for Rs 12 per glass. On the first day he sells 45 glasses. How much money, in rupees, does he earn from these glasses?",
+        "answer": 540
+      },
+      {
+        "text": "A swing rope at the village fair is 18.6 metres long. The operator cuts it into 6 pieces of equal length to make new swings. What is the length of each piece, in metres?",
+        "answer": 3.1
+      },
+      {
+        "text": "A toy at a fair stall is priced at Rs 250. The shopkeeper offers a 12% discount on the price. What is the price after the discount, in rupees?",
+        "answer": 220
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-27",
+  "ms": 3237,
+  "prompt": "1. At a village fair, a sweet stall had 400 laddoos at the start of the day. By evening, it had sold 35% of them. How many laddoos were still unsold? Give your answer in number of laddoos.\n2. A toy seller bought a spinning top for ₹80 and sold it at the village fair for ₹100. What was the profit percentage on this toy? Give your answer in percent (%).\n3. On the first day of the village fair, 1500 people visited. On the second day, the number of visitors increased by 20% compared to the first day. How many people visited on the second day? Give your answer in number of people.",
+  "output": {
+    "expressions": [
+      "400*(1-0.35)",
+      "(100-80)/80*100",
+      "1500*(1+0.20)"
+    ],
+    "note": "I wrote one expression for each of the three questions, in order, without evaluating them."
+  }
+}

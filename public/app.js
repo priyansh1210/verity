@@ -29,7 +29,7 @@ async function human(path, body) {
 }
 
 const THRESHOLD = 40;
-const skillName = (skill) => (skill.startsWith('write:') ? `writes ${skill.slice(6)}` : { plan: 'plans worksheets', solve: 'solves blind' }[skill]);
+const skillName = (skill) => ({ plan: 'plans worksheets', solve: 'solves blind', 'write:maths': 'writes any maths', 'write:quiz': 'writes quizzes on any subject' }[skill] ?? `writes ${skill.slice(6)}`);
 
 /** The animal is drawn from the name, which the hub keeps unique, and what it holds shows its job. It is decoration: the keys are the proof. */
 const ANIMALS = ['badger', 'dog', 'owl', 'fox', 'cat', 'bear', 'rabbit', 'penguin', 'raccoon', 'panda', 'koala', 'tiger'];
@@ -73,11 +73,12 @@ function agentCard(agent) {
     stop);
 }
 
-const PROGRESS = { offered: 'Waiting for a planner', accepted: 'Agents are working', verified: 'Finished and checked', cancelled: 'Not completed', failed: 'Not completed', recalled: 'Recalled: do not use, an answer on it cannot be true' };
+const PROGRESS = { offered: 'A planner is reading it', accepted: 'Agents are working', verified: 'Finished and checked', cancelled: 'Not completed', failed: 'Not completed', recalled: 'Recalled: do not use, an answer on it cannot be true' };
 const CREW = { offered: 'asked to write', accepted: 'writing now', checking: 'being checked', verified: 'wrote it', failed: 'failed the check', unresolved: 'could not be settled', cancelled: 'did not finish', recalled: 'work recalled' };
 const member = (name, did) => el('li', {}, face(name), el('div', {}, el('strong', { textContent: name }), el('span', { textContent: did })));
 function goalCard(job) {
-  const questions = (job.result?.questions ?? []).map((q) => el('li', {}, q.text, el('span', { className: 'answer', textContent: `Answer: ${q.answer}` })));
+  const questions = (job.result?.questions ?? []).map((q) => el('li', {}, q.text,
+    q.choices ? el('ul', { className: 'choices' }, ...q.choices.map((c, i) => el('li', { textContent: `(${i + 1}) ${c}` }))) : null, el('span', { className: 'answer', textContent: `Answer: ${q.choices ? `(${q.answer}) ${q.choices[q.answer - 1]}` : q.answer}` })));
   const review = job.status === 'verified' && !job.reviewed ? el('div', { className: 'row' },
     el('button', { textContent: 'Good, credit the planner', onclick: () => human(`review/${job.id}`, { good: true, comment: 'approved on the dashboard' }) }),
     el('button', { textContent: 'Not what I wanted', onclick: () => human(`review/${job.id}`, { good: false, comment: 'turned down on the dashboard' }) })) : null;
@@ -124,7 +125,7 @@ const SAYS = {
   verdict: (d) => `ruled ${d.job} by ${d.worker} ${d.status}`, reviewed: (d) => `gave ${d.of} a ${d.good ? 'good' : 'bad'} review for ${d.job}`,
   trust: (d) => `${d.to < d.from ? 'lost' : 'gained'} trust: ${skillName(d.skill)} ${d.from.toFixed(1)} → ${d.to.toFixed(1)}`,
   blocked: () => 'was blocked', stopped: (d) => `stopped ${d.name}`, resumed: (d) => `resumed ${d.name}`, approved: (d) => `approved ${d.name} as a checker`, paused: () => 'stopped all agents',
-  vouched: (d) => `vouched for ${d.name} with ${d.stake} points`, 'vouch-ended': (d) => `ended ${d.backer}'s vouch: stake ${d.status}`, accused: (d) => `accused ${d.name}: ${d.id}, about question ${d.question} of ${d.goal}`,
+  vouched: (d) => `vouched for ${d.name} with ${d.stake} points`, 'not-backed': (d) => `decided not to vouch for ${d.name}`, 'vouch-ended': (d) => `ended ${d.backer}'s vouch: stake ${d.status}`, accused: (d) => `accused ${d.name}: ${d.id}, about question ${d.question} of ${d.goal}`,
   defended: (d) => `answered ${d.case} with a receipt: log line ${d.line}`, 'jury-called': (d) => `called a jury for ${d.case}`, 'juror-drawn': (d) => `seated a juror for ${d.case}`, 'juror-late': (d) => `gave up on a juror for ${d.case}`,
   voted: (d) => `voted in ${d.case}: ${d.status === 'void' ? 'got a known question wrong, so this vote is ignored' : d.vote ? 'must be a whole number' : 'may be a fraction'}`, ruled: (d) => `ruled ${d.case} by ${d.accuser} against ${d.accused}: ${d.status}`,
   recalled: (d) => `recalled ${d.jobs.join(', ')}`, overruled: (d) => `overruled ${d.case}`, 'test-proposed': (d) => `proposed test ${d.id}: ${d.verdict}`, 'test-published': (d) => `published test ${d.id}`, 'test-turned-down': (d) => `turned down test ${d.id}`, audited: (d) => `read worksheet ${d.goal} and found nothing wrong`, learned: (d) => `learned ${d.tests.join(', ')} from ${d.from.join(', ')}`,
@@ -171,7 +172,7 @@ function draw(state) {
   $('stop-all').textContent = paused ? 'Resume all agents' : 'Stop all agents';
   $('stop-all').classList.toggle('danger', !paused);
   $('goal-row').hidden = state.mode === 'recorded';
-  $('goal-hint').textContent = state.mode === 'recorded' ? 'This run replays recorded AI answers. To ask for your own worksheet, stop it and run: npm start' : 'Topics: percentages, ratios, averages. 2 to 10 questions.';
+  $('goal-hint').textContent = state.mode === 'recorded' ? 'This run replays recorded AI answers. To ask for your own worksheet, stop it and run: npm start' : 'Any subject that has right answers, from fractions to film history. Up to 100 questions. What you leave out, the planner decides.';
 
   const agents = state.agents.map((a, i) => ({ ...a, number: i + 1 }));
   for (const { card } of agents) roles.set(card.name, roleOf(card));

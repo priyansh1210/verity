@@ -1,0 +1,32 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 5952,
+  "prompt": "Topic: percentages\nTheme: A book sale: discounts, prices and books sold\nNumber of questions: 5",
+  "output": {
+    "accept": true,
+    "note": "I'm taking this on because a book sale is a child-friendly, everyday setting for practising percentages.",
+    "questions": [
+      {
+        "text": "At a book sale, a storybook has a marked price of ₹250. The shop gives a discount of 12% on the marked price. How much does Meena pay for the book, in rupees?",
+        "answer": 220
+      },
+      {
+        "text": "A stall had 480 books at the start of a book sale. It sold 35% of them on the first day. How many books were left unsold at the end of the first day? Give your answer as a number of books.",
+        "answer": 312
+      },
+      {
+        "text": "During a book sale, Arjun paid ₹272 for an atlas after getting a discount of 15% on its marked price. What was the marked price of the atlas, in rupees?",
+        "answer": 320
+      },
+      {
+        "text": "A bookshop sold 120 books on Saturday and 150 books on Sunday. By what percentage did the number of books sold increase from Saturday to Sunday? Give your answer in per cent.",
+        "answer": 25
+      },
+      {
+        "text": "A dictionary has a marked price of ₹500. At a book sale, it is first given a discount of 20%, and then a further discount of 10% is given on the reduced price. What is the final selling price of the dictionary, in rupees?",
+        "answer": 360
+      }
+    ]
+  }
+}

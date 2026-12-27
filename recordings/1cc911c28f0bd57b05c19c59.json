@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 3429,
+  "prompt": "Please prepare 4 questions on sharing things in a ratio, about a class picnic.",
+  "output": {
+    "take": true,
+    "reply": "I've planned 4 questions on sharing amounts in a given ratio, set around a class picnic. You didn't mention a level, so I chose class 7.",
+    "title": "Sharing in Ratios at the Class Picnic",
+    "level": 7,
+    "parts": [
+      {
+        "topic": "ratios",
+        "subject": "Sharing things in a ratio at a class picnic",
+        "count": 4
+      }
+    ]
+  }
+}

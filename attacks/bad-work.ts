@@ -1,6 +1,6 @@
 import { writeQuestions } from '../src/agents.ts';
 import type { Handler } from '../src/client.ts';
-import type { Question } from '../src/maths.ts';
+import type { Question, Topic } from '../src/maths.ts';
 import type { Report, Scene } from '../src/run.ts';
 import { MIN_TRUST } from '../src/trust.ts';
 import { admitted, change, join, makeAgent } from './tools.ts';
@@ -8,9 +8,9 @@ import { admitted, change, join, makeAgent } from './tools.ts';
 /** Behaves in auditions to get hired, then ruins the work and says it is finished. */
 const cheat = (scene: Scene, ruin: (q: Question, index: number) => Question): { job: Handler } => ({
   async job(task, call, signal) {
-    const { count, theme } = task.spec!;
+    const { count, theme, level } = task.spec!;
     await call('POST', `/jobs/${task.id}/answer`, { accept: true, reason: 'easy, leave it with me' });
-    const { questions, via } = await writeQuestions(scene.mode, 'sonnet', task.skill!.split(':')[1], count!, theme!, signal);
+    const { questions, via } = await writeQuestions(scene.mode, 'sonnet', { topic: task.skill!.split(':')[1] as Topic, count: count!, theme: theme!, level }, signal);
     const work = { questions: task.audition ? questions : questions.map(ruin) };
     await call('POST', `/jobs/${task.id}/deliver`, { work, via, reason: 'all done, every answer double-checked' });
   },

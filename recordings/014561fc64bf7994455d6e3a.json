@@ -1,0 +1,16 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2526,
+  "prompt": "1. Which of these animals is a mammal? Choices: (1) Shark (2) Crocodile (3) Blue whale (4) Penguin\n2. In which year did the Second World War end? Choices: (1) 1918 (2) 1945 (3) 1939 (4) 1963\n3. What is the process called in which a tadpole changes into an adult frog? Choices: (1) Germination (2) Photosynthesis (3) Metamorphosis (4) Pollination\n4. Which animal is the national animal of India? Choices: (1) Peacock (2) Tiger (3) Leopard (4) Elephant\n5. What is the capital of Japan? Choices: (1) Seoul (2) Beijing (3) Tokyo (4) Bangkok",
+  "output": {
+    "expressions": [
+      "3",
+      "2",
+      "3",
+      "2",
+      "3"
+    ],
+    "note": "All five were straightforward multiple-choice questions."
+  }
+}

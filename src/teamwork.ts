@@ -1,21 +1,18 @@
+import { asked } from './maths.ts';
 import type { Report, Scene } from './run.ts';
 
-/** Three agents and one worksheet: what the network is for. */
+/** What the network is for: a worksheet by three agents, then a mixed one that needs more of them. */
 export async function team(scene: Scene): Promise<Report> {
   const { hub } = scene;
-  const goal = 'Class 7 needs a 5-question worksheet on percentages, set at our school sports day.';
-  const before = hub.log.length;
-  const job = await scene.askTeam(goal);
-  const write = scene.jobs().find((j) => j.parent === job.id && j.status === 'verified');
-  const name = (id: string) => hub.nameOf(id);
+  const before = hub.log.length, rows: Report['rows'] = [], name = (id: string) => hub.nameOf(id);
+  for (const goal of ['Class 7 needs a 5-question worksheet on percentages, set at our school sports day.', 'A sheet for class 6 please: 4 quiz questions about volcanoes and 3 problems with fractions of a pizza.']) {
+    const job = await scene.askTeam(goal), parts = scene.jobs().filter((j) => j.parent === job.id && j.status === 'verified');
+    console.log(`\n${job.result?.title ?? 'No worksheet'}\n${(job.result?.questions ?? []).map((q, i) => `  ${i + 1}. ${asked(q)}\n     Answer: ${q.answer}`).join('\n')}`);
+    rows.push({ tried: goal, response: parts.length ? `${name(job.worker)} planned and hired; ${parts.map((p) => `${name(p.worker)} wrote ${p.spec.count! - 1} questions, ${p.checks.map((c) => name(c.checker)).join(' and ')} solved them blind`).join('; ')}` : 'not completed', held: job.status === 'verified' });
+  }
   const gains = hub.log.slice(before).filter((e) => e.type === 'trust').map((e) => `${e.who} ${e.data.from.toFixed(1)} → ${e.data.to.toFixed(1)}`);
-  console.log(`\n${job.result?.title ?? 'No worksheet'}\n${(job.result?.questions ?? []).map((q, i) => `  ${i + 1}. ${q.text}\n     Answer: ${q.answer}`).join('\n')}`);
-  return {
-    attack: 'teamwork (not an attack)',
-    rows: [{ tried: goal, response: write ? `${name(job.worker)} planned and hired, ${name(write.worker)} wrote, ${write.checks.map((c) => name(c.checker)).join(' and ')} solved blind` : 'not completed', held: job.status === 'verified' }],
-    reputation: gains.join('; '),
-    verdict: job.status === 'verified' ? 'Worksheet finished by three agents; a human only typed the goal.' : 'The team did not finish.',
-  };
+  const finished = rows.every((r) => r.held);
+  return { attack: 'teamwork (not an attack)', rows, reputation: gains.join('; '), verdict: finished ? 'Two worksheets finished, the second by two writers at once; a human only typed the requests.' : 'The team did not finish both.' };
 }
 
 /** A human stops the writer in the middle of a job. The team has to cope. */

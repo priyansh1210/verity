@@ -1,0 +1,14 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2643,
+  "prompt": "1. Which of these animals is a mammal? Choices: (1) Shark (2) Crocodile (3) Blue whale (4) Penguin\n2. What is the process called in which a tadpole changes into an adult frog? Choices: (1) Germination (2) Photosynthesis (3) Metamorphosis (4) Pollination\n3. Which animal is the national animal of India? Choices: (1) Peacock (2) Tiger (3) Leopard (4) Elephant",
+  "output": {
+    "expressions": [
+      "3",
+      "3",
+      "2"
+    ],
+    "note": "All three were straightforward multiple-choice questions."
+  }
+}

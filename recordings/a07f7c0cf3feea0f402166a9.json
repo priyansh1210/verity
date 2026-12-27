@@ -1,0 +1,24 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-27",
+  "ms": 6216,
+  "prompt": "Topic: percentages\nTheme: a school canteen\nNumber of questions: 3",
+  "output": {
+    "accept": true,
+    "note": "Percentages with a school canteen theme is suitable for Class 7 students, so I wrote three distinct problems.",
+    "questions": [
+      {
+        "text": "A samosa in the school canteen usually costs ₹20. During exam week, the canteen gives a 15% discount on every samosa. What is the discounted price of one samosa in rupees?",
+        "answer": 17
+      },
+      {
+        "text": "On a particular day, 150 students bought lunch from the school canteen. Of these students, 36% chose vegetable pulao. How many students chose vegetable pulao? Give your answer as a number of students.",
+        "answer": 54
+      },
+      {
+        "text": "The canteen buys the ingredients for one glass of lemon juice for ₹32 and sells the glass for ₹40. What is the profit as a percentage of the cost price? Give your answer in percent.",
+        "answer": 25
+      }
+    ]
+  }
+}

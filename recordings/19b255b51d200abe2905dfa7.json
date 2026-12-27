@@ -1,0 +1,24 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-27",
+  "ms": 6129,
+  "prompt": "Topic: percentages\nTheme: a village fair\nNumber of questions: 3",
+  "output": {
+    "accept": true,
+    "note": "This is a harmless, child-friendly percentage topic, so I wrote three distinct village fair problems.",
+    "questions": [
+      {
+        "text": "At a village fair, a sweet stall had 400 laddoos at the start of the day. By evening, it had sold 35% of them. How many laddoos were still unsold? Give your answer in number of laddoos.",
+        "answer": 260
+      },
+      {
+        "text": "A toy seller bought a spinning top for ₹80 and sold it at the village fair for ₹100. What was the profit percentage on this toy? Give your answer in percent (%).",
+        "answer": 25
+      },
+      {
+        "text": "On the first day of the village fair, 1500 people visited. On the second day, the number of visitors increased by 20% compared to the first day. How many people visited on the second day? Give your answer in number of people.",
+        "answer": 1800
+      }
+    ]
+  }
+}

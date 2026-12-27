@@ -1,0 +1,14 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2614,
+  "prompt": "1. What is 5/6 of 180?\n2. Which sense do we use our ears for? Choices: (1) Hearing (2) Sight (3) Taste (4) Smell\n3. A bag priced at ₹80 is sold at a 20% discount. What is the sale price in rupees?",
+  "output": {
+    "expressions": [
+      "180*5/6",
+      "1",
+      "80*(100-20)/100"
+    ],
+    "note": "All three questions were straightforward to answer."
+  }
+}

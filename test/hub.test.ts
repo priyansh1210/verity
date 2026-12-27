@@ -316,7 +316,7 @@ test('a planner cannot pass off unchecked work as a finished worksheet', () => {
   n.hub.answer(boss, goal, { accept: true, reason });
   const job = n.work(boss, pen); // hired outside this goal
   n.check(job);
-  const finish = (child: string) => n.hub.deliver(boss, goal, { work: { child, title: 'x' }, via: 'none', reason });
+  const finish = (child: string) => n.hub.deliver(boss, goal, { work: { children: [child], title: 'x' }, via: 'none', reason });
   assert.throws(() => finish(job.id), refused(400));
   const { id } = n.hub.hire(boss, { worker: pen.id, skill: 'write:percentages', count: 6, theme: 'x', parent: goal, reason });
   assert.throws(() => finish(id), refused(400), 'hired for this goal, but not checked yet');
@@ -344,4 +344,42 @@ test('misconduct ends the auditions of the whole owner, so one easy test cannot 
   const mate = n.join('mate', ['write:ratios'], over), other = n.join('other', ['write:ratios']);
   n.hub.tick();
   assert.deepEqual([mallory, mate, other].map((a) => [...n.hub.jobs.values()].filter((j) => j.audition && j.worker === a.id).length), [0, 0, 1]);
+});
+
+const QUIZ = [{ text: 'Which planet is the largest?', choices: ['Mars', 'Jupiter', 'Venus'], answer: 2 }, { text: 'What do bees make?', choices: ['Honey', 'Silk'], answer: 1 }, { text: 'What is frozen water called?', choices: ['Sand', 'Smoke', 'Ice'], answer: 3 }];
+
+test('any subject: a quiz is checked blind too, by the number of the right choice', () => {
+  const n = network(), { boss } = n.team(), pen = n.trust(n.join('quizzer', ['write:quiz']), 'write:quiz', 50);
+  const hire = () => { const { id } = n.hub.hire(boss, { worker: pen.id, skill: 'write:quiz', count: 3, theme: 'science', reason }); n.hub.answer(pen, id, { accept: true, reason }); return n.hub.jobs.get(id)!; };
+  const deliver = (id: string, questions: object[]) => n.hub.deliver(pen, id, { work: { questions }, via: 'none', reason });
+  const judge = (job: ReturnType<typeof hire>, answer: (i: number) => number) => { n.hub.tick(); const c = job.checks.at(-1)!; n.hub.submitCheck(n.hub.agents.get(c.checker)!, c.id, { expressions: c.key.map((k) => String(k.from === 'hub' ? k.answer : answer(k.index))), via: 'none', reason }); return c; };
+  const job = hire(), [q, ...rest] = QUIZ;
+  for (const bad of [{ ...q, choices: undefined }, { ...q, choices: ['Mars'] }, { ...q, choices: ['Mars', 'mars '] }, { ...q, choices: ['Mars', 5] }, { ...q, answer: 4 }, { ...q, answer: 1.5 }, { ...q, answer: 0 }]) assert.throws(() => deliver(job.id, [bad, ...rest]), refused(400), JSON.stringify(bad));
+  deliver(job.id, QUIZ);
+  const check = judge(job, (i) => QUIZ[i].answer);
+  assert.ok(check.questions.some((text) => text === 'Which planet is the largest? Choices: (1) Mars (2) Jupiter (3) Venus'), 'the checker sees the choices, and nothing about the answer');
+  assert.ok(check.questions.every((text) => text.includes('Choices: (1)')), 'the hidden questions look the same');
+  assert.deepEqual([job.status, job.result!.questions], ['verified', QUIZ]);
+
+  const wrong = hire();
+  deliver(wrong.id, QUIZ.map((x) => ({ ...x, answer: 1 }))); // two of the three are wrong
+  judge(wrong, (i) => QUIZ[i].answer);
+  judge(wrong, (i) => QUIZ[i].answer);
+  assert.equal(wrong.status, 'failed');
+});
+
+test('a worksheet is put together from several checked jobs, without repeats, and from nothing else', () => {
+  const n = network(), { boss, pen } = n.team(), { id: goal } = n.hub.postGoal('two parts');
+  n.hub.answer(boss, goal, { accept: true, reason });
+  const part = (parent?: string) => {
+    const { id } = n.hub.hire(boss, { worker: pen.id, skill: 'write:percentages', count: n.good.length, theme: 'x', parent, reason });
+    n.hub.answer(pen, id, { accept: true, reason });
+    n.hub.deliver(pen, id, { work: { questions: n.good }, via: 'none', reason });
+    n.check(n.hub.jobs.get(id)!);
+    return id;
+  };
+  const one = part(goal), two = part(goal), other = part(), finish = (children: unknown) => n.hub.deliver(boss, goal, { work: { children, title: 'x' }, via: 'none', reason });
+  for (const bad of [undefined, one, [], [one, one], [one, other], [one, 'j999'], [one, null], Array(11).fill(one)]) assert.throws(() => finish(bad), refused(400), JSON.stringify(bad));
+  finish([one, two]);
+  assert.deepEqual([n.hub.jobs.get(goal)!.result!.from, n.hub.jobs.get(goal)!.result!.questions!.length], [[one, two], n.good.length - 1]);
 });

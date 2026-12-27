@@ -1,0 +1,14 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2725,
+  "prompt": "1. At a village fair, Meena buys 4 tickets for the giant wheel at ₹25 each and 3 plates of jalebi at ₹18 each. She pays with a ₹200 note. How much money, in rupees, should she get back?\n2. A toy seller at the village fair buys a wooden top for ₹40 and sells it at a profit of 35%. What is the selling price of the top, in rupees?\n3. A rectangular ground for a village fair is 45 m long and 32 m wide. A rectangular stage 12 m long and 8 m wide is built on it. What is the area of the ground not covered by the stage, in square metres?",
+  "output": {
+    "expressions": [
+      "200-(4*25+3*18)",
+      "40*(100+35)/100",
+      "45*32-12*8"
+    ],
+    "note": "All three were straightforward word problems, each turned into a single expression."
+  }
+}

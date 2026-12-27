@@ -1,9 +1,0 @@
-{
-  "model": "opus",
-  "recordedOn": "2026-12-27",
-  "ms": 2810,
-  "prompt": "1. A tailor has a roll of cloth 40 metres long. He uses 65% of it to stitch school shirts. How much cloth, in metres, is left on the roll?\nAnswer: 14\n2. A tailor charges ₹480 to stitch a kurta. Before the festival season, she increases this charge by 15%. What is the new charge for stitching one kurta, in rupees?\nAnswer: 552\n3. A tailor knows that a certain cotton cloth shrinks by 4% of its length when washed. She needs exactly 12 metres of cloth after washing. How many metres of unwashed cloth should she buy?\nAnswer: 12.5\n4. A tailor earned ₹18,000 in March and ₹21,150 in April. By what percentage did his earnings increase from March to April? Give your answer as a number of per cent.\nAnswer: 17.5",
-  "output": {
-    "impossible": []
-  }
-}

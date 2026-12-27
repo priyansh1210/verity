@@ -1,0 +1,24 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 5522,
+  "prompt": "Topic: percentages\nTheme: a school canteen\nNumber of questions: 3",
+  "output": {
+    "accept": true,
+    "note": "I'm happy to write these, as a school canteen is a familiar, child-friendly setting for practising percentages.",
+    "questions": [
+      {
+        "text": "A school canteen sold 240 plates of food on Monday. Of these plates, 35% were plates of idli. How many plates of idli did the canteen sell on Monday? Give your answer as a number of plates.",
+        "answer": 84
+      },
+      {
+        "text": "The price of a samosa at a school canteen went up from ₹12 to ₹15. By what percentage did the price increase? Give your answer in per cent.",
+        "answer": 25
+      },
+      {
+        "text": "On Friday, a school canteen sold 126 glasses of lemonade, which was 70% of all the glasses of lemonade it had prepared. How many glasses of lemonade were left unsold? Give your answer as a number of glasses.",
+        "answer": 54
+      }
+    ]
+  }
+}

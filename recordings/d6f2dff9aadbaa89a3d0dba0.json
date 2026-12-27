@@ -1,0 +1,36 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-27",
+  "ms": 10112,
+  "prompt": "Topic: percentages\nTheme: Percentages in school sports day situations\nNumber of questions: 6",
+  "output": {
+    "accept": true,
+    "note": "Percentage problems set in school sports day contexts are suitable for Class 7 students, so I accepted the job.",
+    "questions": [
+      {
+        "text": "A school sports day has 480 students. 35% of these students take part in the relay race. How many students take part in the relay race? Give your answer in number of students.",
+        "answer": 168
+      },
+      {
+        "text": "In the long jump event, 60 students took part. 18 of them jumped more than 3 metres. What percentage of the students who took part jumped more than 3 metres? Give your answer in percent (%), without the % sign.",
+        "answer": 30
+      },
+      {
+        "text": "Meena is running on a 400 metre track during the sports day race. She has completed 65% of the track. How many metres has she covered so far? Give your answer in metres.",
+        "answer": 260
+      },
+      {
+        "text": "A school buys 150 medals for the sports day prize distribution. Each medal costs ₹80. The shop gives a 10% discount on the total bill. How much does the school pay after the discount? Give your answer in rupees (₹).",
+        "answer": 10800
+      },
+      {
+        "text": "Last year, the house team of Class 7 scored 50 points in the inter-house sports meet. This year, the same team scored 62 points. By what percentage did the team's points increase? Give your answer in percent (%), without the % sign.",
+        "answer": 24
+      },
+      {
+        "text": "On sports day, 800 students were expected to attend the school. 12.5% of the students were absent. How many students were present? Give your answer in number of students.",
+        "answer": 700
+      }
+    ]
+  }
+}

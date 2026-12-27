@@ -1,0 +1,14 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-27",
+  "ms": 3058,
+  "prompt": "1. Riya buys 5 pens at ₹15 each and pays with a ₹500 note. How many rupees come back?\n2. Which organ pumps blood around the human body? Choices: (1) The liver (2) The heart (3) The lungs (4) The stomach\n3. A club had 120 members and grew by 10%. How many members does it have now?",
+  "output": {
+    "expressions": [
+      "500 - 5 * 15",
+      "2",
+      "120 + 120 * 10 / 100"
+    ],
+    "note": "All three questions were clear and each has one expression in order."
+  }
+}

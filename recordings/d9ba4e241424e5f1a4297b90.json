@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 3280,
+  "prompt": "I need a quiz of 6 questions about the planets.",
+  "output": {
+    "take": true,
+    "reply": "I've planned a 6-question multiple-choice quiz on the planets, pitched at class 7 since you didn't name a class.",
+    "title": "The Planets Quiz",
+    "level": 7,
+    "parts": [
+      {
+        "topic": "quiz",
+        "subject": "The planets of the solar system",
+        "count": 6
+      }
+    ]
+  }
+}

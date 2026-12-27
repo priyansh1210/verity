@@ -1,0 +1,24 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 5676,
+  "prompt": "Topic: percentages\nTheme: a school fair\nNumber of questions: 3",
+  "output": {
+    "accept": true,
+    "note": "I'm taking this on because percentages at a school fair is a child-friendly topic that suits Class 7 well.",
+    "questions": [
+      {
+        "text": "At a school fair, 240 tickets were printed for the puppet show, and 35% of them were sold in the morning. How many tickets were sold in the morning? Give your answer as a number of tickets.",
+        "answer": 89
+      },
+      {
+        "text": "A game of ring toss at the school fair usually costs ₹40. In the last hour, the price is reduced by 15%. What is the price of one game in the last hour, in rupees?",
+        "answer": 34
+      },
+      {
+        "text": "Meena's class spent ₹800 on ingredients for a lemonade stall at the school fair and earned ₹1,000 by selling all the lemonade. There were no other costs. What was the profit as a percentage of the amount spent? Give your answer in per cent.",
+        "answer": 25
+      }
+    ]
+  }
+}

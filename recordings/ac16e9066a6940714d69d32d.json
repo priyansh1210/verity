@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 4523,
+  "prompt": "The newcomer passed 2 of the 2 tests it took and has 44 trust. You have 52 trust, and need 40 to be hired.",
+  "output": {
+    "reason": "I'll back it: it passed both tests it took, and even if I lose the 10 points I'd still have 42, above the 40 I need to be hired, though two tests are thin evidence and the odds on points alone are modest.",
+    "back": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 3714,
+  "prompt": "1. trust 50, 1 jobs done\n2. trust 44, 0 jobs done",
+  "output": {
+    "why": "I chose it because it has the higher trust and has already done a job in this skill, so it is less likely to cost time on a redo.",
+    "choice": 1
+  }
+}

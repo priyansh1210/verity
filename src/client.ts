@@ -5,7 +5,7 @@ import type { Question } from './maths.ts';
 
 export type Identity = { keys: Keys; card: Card; ownerSignature: string };
 export type Call = (method: 'GET' | 'POST', path: string, body?: object) => Promise<any>;
-export type Task = { id: string; skill?: Skill; spec?: Spec; audition?: boolean; questions?: string[]; forPerson?: boolean; left?: number; job?: string; agent?: string; work?: Question[]; quote?: Question };
+export type Task = { id: string; skill?: Skill; spec?: Spec; audition?: boolean; questions?: string[]; forPerson?: boolean; left?: number; job?: string; agent?: string; work?: Question[]; quote?: Question; record?: { passed: number; taken: number; trust: number; yours: number } };
 export type Handler = (task: Task, call: Call, signal: AbortSignal) => Promise<void>;
 /** Everything after `check` belongs to the bonus feature, see recall.ts. */
 export type Handlers = { job: Handler; check?: Handler; defend?: Handler; jury?: Handler; audit?: Handler; teach?: Handler; vouch?: Handler };
@@ -66,7 +66,7 @@ export async function runAgent(hubUrl: string, me: Identity, handlers: Handlers,
         if (control.signal.aborted) return;
         console.error(`[${me.card.name}] ${task.id}: ${error.message}`);
         // Handing a job back is free, holding it until it is late costs trust.
-        if (task.skill && !task.agent) return void await call('POST', `/jobs/${task.id}/answer`, { accept: false, reason: 'I cannot finish this, so I am handing it back' }).catch(() => {});
+        if (task.skill && !task.agent) return void await call('POST', `/jobs/${task.id}/answer`, { accept: false, reason: `I cannot finish this, so I am handing it back: ${error.message}`.slice(0, 300) }).catch(() => {});
         await sleep(tryAgain, undefined, { signal: control.signal }).catch(() => {}); // ends early if the task is taken away
         if (!control.signal.aborted && allowed && ++forStrangers <= MAX_FOR_STRANGERS) started.delete(task.id); // nobody else reads this worksheet, so one failed call must not be the end of it
       });

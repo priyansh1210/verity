@@ -1,0 +1,14 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-27",
+  "ms": 2926,
+  "prompt": "1. Kabir scored 30% in a test marked out of 600. How many marks did they get?\n2. Dev and a friend share 22 stickers in the ratio 4:7. How many stickers are in the larger share?\n3. The average weight of 3 parcels is 50 kg. What is their total weight in kg?",
+  "output": {
+    "expressions": [
+      "600 * 30 / 100",
+      "22 * 7 / (4 + 7)",
+      "3 * 50"
+    ],
+    "note": "All three questions were clear and each converted directly into a single expression."
+  }
+}

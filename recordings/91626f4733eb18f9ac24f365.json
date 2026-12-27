@@ -1,0 +1,32 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-27",
+  "ms": 6199,
+  "prompt": "Topic: percentages\nTheme: A book sale: discounts, prices and books sold\nNumber of questions: 5",
+  "output": {
+    "accept": true,
+    "note": "This is a suitable, child-friendly percentages topic, so I wrote five distinct book-sale problems with clean numeric answers.",
+    "questions": [
+      {
+        "text": "A bookshop offers a 20% discount on a storybook whose price is ₹250. What is the price of the storybook after the discount? Give your answer in rupees (₹).",
+        "answer": 200
+      },
+      {
+        "text": "At a book sale, 600 books were kept for sale and 480 of them were sold on the first day. What percentage of the books were sold? Give your answer as a percentage (%).",
+        "answer": 80
+      },
+      {
+        "text": "Priya bought a science book during a sale and paid ₹360 after a 10% discount on its marked price. What was the marked price of the book? Give your answer in rupees (₹).",
+        "answer": 400
+      },
+      {
+        "text": "A school library bought 1200 new books for a book sale display. On the first day of the sale, 15% of these books were sold. How many books were sold on the first day? Give your answer as a number of books.",
+        "answer": 180
+      },
+      {
+        "text": "A publisher raised the price of a book from ₹240 to ₹276. By what percentage was the price increased? Give your answer as a percentage (%).",
+        "answer": 15
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-27",
+  "ms": 7415,
+  "prompt": "Topic: averages\nTheme: a school canteen\nNumber of questions: 3",
+  "output": {
+    "accept": true,
+    "note": "Averages with a school canteen theme suit Class 7 students, so I accepted the job.",
+    "questions": [
+      {
+        "text": "The school canteen sold lemon sodas on five days last week: 36, 41, 38, 45 and 50 bottles. What was the average number of bottles sold per day? Give your answer in bottles.",
+        "answer": 42
+      },
+      {
+        "text": "Four students spent Rs 45, Rs 60, Rs 52 and Rs 38 at the canteen on Monday. What was the average amount spent per student? Give your answer in rupees.",
+        "answer": 48.75
+      },
+      {
+        "text": "The average price of 6 different snacks sold in the school canteen is Rs 25. The prices of five of these snacks are Rs 20, Rs 30, Rs 15, Rs 35 and Rs 28. What is the price of the sixth snack? Give your answer in rupees.",
+        "answer": 22
+      }
+    ]
+  }
+}

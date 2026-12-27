@@ -1,0 +1,24 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 5906,
+  "prompt": "Topic: ratios\nTheme: a school canteen\nNumber of questions: 3",
+  "output": {
+    "accept": true,
+    "note": "I'm happy to take this on, as a school canteen is a child-friendly, everyday setting for practising ratios.",
+    "questions": [
+      {
+        "text": "On Monday, a school canteen sold samosas and idlis in the ratio 5 : 3. If it sold 120 samosas, how many idlis did it sell? Give your answer as a number of idlis.",
+        "answer": 72
+      },
+      {
+        "text": "The canteen makes lemonade by mixing lemon syrup and water in the ratio 2 : 7. How many litres of water are there in 4.5 litres of this lemonade? Give your answer in litres.",
+        "answer": 3.5
+      },
+      {
+        "text": "At a school canteen, the prices of a sandwich and a glass of juice are in the ratio 5 : 3. A sandwich costs 16 rupees more than a glass of juice. What is the price of one sandwich? Give your answer in rupees.",
+        "answer": 40
+      }
+    ]
+  }
+}

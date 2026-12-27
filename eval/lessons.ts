@@ -10,8 +10,8 @@ console.log(`exceptions in the test (${units.length}): ${units.join(', ')}\n`);
 
 const lines = await Promise.all(['haiku', 'sonnet'].flatMap((model) => [false, true].map(async (learned) => {
   const sheets = await Promise.all(THEMES.map(async (theme) => {
-    const { questions } = await writeQuestions('live', model, 'percentages', 5, theme, signal, MESSY + (learned ? lessonFrom(units) : ''));
-    const impossible = (await findImpossible('live', 'opus', questions, signal)).impossible.map((n) => questions[n - 1]).filter(Boolean);
+    const { questions } = await writeQuestions('live', model, { topic: 'percentages', count: 5, theme }, signal, MESSY + (learned ? lessonFrom(units) : ''));
+    const impossible = (await findImpossible('live', 'opus', questions, signal)).impossible.map((n) => questions[n.question - 1]).filter(Boolean);
     return { questions, impossible };
   }));
   const all = sheets.flatMap((s) => s.questions), impossible = sheets.flatMap((s) => s.impossible);

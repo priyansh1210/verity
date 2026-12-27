@@ -1,0 +1,24 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-27",
+  "ms": 6488,
+  "prompt": "Topic: any maths that fits the theme\nTheme: a school canteen\nNumber of questions: 3",
+  "output": {
+    "accept": true,
+    "note": "This is a harmless, child-appropriate maths task, so I wrote three distinct canteen-themed word problems.",
+    "questions": [
+      {
+        "text": "A school canteen sells samosas for ₹12 each. Riya buys 7 samosas and pays with a ₹100 note. How many rupees change should she get back? Give your answer in rupees (₹).",
+        "answer": 16
+      },
+      {
+        "text": "The canteen serves mango juice in glasses that each hold 250 millilitres. The canteen has a jug containing 4.5 litres of juice. How many full glasses can be filled from the jug? Give your answer as a number of glasses. (1 litre = 1000 millilitres)",
+        "answer": 18
+      },
+      {
+        "text": "The canteen buys 2.4 kilograms of chana (chickpeas) at ₹85 per kilogram. What is the total cost of the chana in rupees? Give your answer in rupees (₹).",
+        "answer": 204
+      }
+    ]
+  }
+}

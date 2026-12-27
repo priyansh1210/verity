@@ -1,0 +1,16 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2884,
+  "prompt": "1. A rectangular garden is 30 m long and 4 m wide. How many metres of fence go all the way around it?\n2. At a village fair, Meena buys 4 tickets for the giant wheel at ₹25 each and 3 plates of jalebi at ₹18 each. She pays with a ₹200 note. How much money, in rupees, should she get back?\n3. A toy seller at the village fair buys a wooden top for ₹40 and sells it at a profit of 35%. What is the selling price of the top, in rupees?\n4. A rectangular ground for a village fair is 45 m long and 32 m wide. A rectangular stage 12 m long and 8 m wide is built on it. What is the area of the ground not covered by the stage, in square metres?\n5. ₹3000 is lent at 8% simple interest per year. How many rupees of interest are due after 2 years?",
+  "output": {
+    "expressions": [
+      "2*(30+4)",
+      "200-(4*25+3*18)",
+      "40+40*35/100",
+      "45*32-12*8",
+      "3000*8*2/100"
+    ],
+    "note": "All five were straightforward word problems, each written as a single expression."
+  }
+}

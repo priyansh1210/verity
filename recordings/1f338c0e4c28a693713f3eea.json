@@ -1,0 +1,13 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 3406,
+  "prompt": "asdfghjkl",
+  "output": {
+    "take": false,
+    "reply": "That looks like random typing, so I couldn't make a question sheet from it. Try something like \"10 questions on percentages for class 7\" or \"a quiz about the solar system\".",
+    "title": "No sheet planned",
+    "level": 7,
+    "parts": []
+  }
+}

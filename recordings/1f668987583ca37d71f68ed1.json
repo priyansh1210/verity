@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 3060,
+  "prompt": "Please make 4 percentage questions for Class 7 about a book sale.",
+  "output": {
+    "take": true,
+    "reply": "I've planned 4 percentage questions for Class 7, all set around a book sale.",
+    "title": "Book Sale Percentages",
+    "level": 7,
+    "parts": [
+      {
+        "topic": "percentages",
+        "subject": "A book sale: discounts, prices and books sold",
+        "count": 4
+      }
+    ]
+  }
+}

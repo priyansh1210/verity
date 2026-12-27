@@ -1,13 +1,13 @@
 import { randomBytes } from 'node:crypto';
 import { appendFileSync, existsSync, readFileSync, truncateSync, writeFileSync } from 'node:fs';
 import { canonical, idOf, isSignedBy, sha256 } from './crypto.ts';
-import { evaluate, knownAnswerQuestion, sameAnswer, TOPICS, type Question, type Topic } from './maths.ts';
+import { asked, evaluate, knownAnswerQuestion, sameAnswer, TOPICS, type Question, type Topic } from './maths.ts';
 import { FULL_WEIGHT, MAX_AUDITIONS, MIN_TRUST, replay, reviewWeight, take, type Change, type Step } from './trust.ts';
 
 export type Skill = 'plan' | 'solve' | `write:${Topic}`;
 export type Power = 'hire' | 'work' | 'check';
 export type Card = { name: string; owner: string; ownerKey: string; key: string; skills: Skill[]; may: Power[]; maxJobs: number; model: string };
-export type Spec = { text?: string; count?: number; theme?: string; questions?: string[] };
+export type Spec = { text?: string; count?: number; theme?: string; level?: number; questions?: string[] };
 export type Agent = { id: string; card: Card; stopped: boolean; approvedToCheck: boolean; trust: Partial<Record<Skill, number>>; history: (Change & { why: string })[] };
 
 /** What each question in a check really is: one of the writer's, or a hidden one the hub knows the answer to. */
@@ -16,7 +16,7 @@ type Check = { id: string; job: string; checker: string; questions: string[]; ke
 type JobStatus = 'offered' | 'accepted' | 'checking' | 'verified' | 'failed' | 'unresolved' | 'cancelled' | 'recalled';
 export type Job = {
   id: string; hirer: string; worker: string; skill: Skill; spec: Spec; parent?: string; audition: boolean;
-  status: JobStatus; due: number; reviewed: boolean; haltedByHuman?: boolean; recalledBy: string[]; replaces?: string; replacedBy?: string; checks: Check[]; work?: Question[]; repeat?: number; result?: { title?: string; questions?: Question[]; from?: string };
+  status: JobStatus; due: number; reviewed: boolean; haltedByHuman?: boolean; recalledBy: string[]; replaces?: string; replacedBy?: string; checks: Check[]; work?: Question[]; repeat?: number; result?: { title?: string; questions?: Question[]; from?: string[] };
 };
 export type Entry = { n: number; at: number; type: string; who: string; why: string; data: any; secret?: any; prev: string; hash: string };
 
@@ -40,15 +40,16 @@ const MAX_DISPUTED = 1; // the writer supplies one spare question, so one slip i
 const MAX_AGENTS_PER_OWNER = 5;
 const MAX_AGENTS = 100; // shortcut: strangers can fill the network, let the human remove agents before running it for real
 const PER_MINUTE = { joins: 30, blocked: 30, writes: 120 };
-const WAIT = { offer: 20_000, work: 180_000, check: 90_000 };
+const MAX_PARTS = 10; // a worksheet is put together from at most this many jobs
+const WAIT = { offer: 60_000, work: 180_000, check: 90_000 };
 
 const PLAN_AUDITIONS = [
   { text: 'Please prepare 4 questions on sharing things in a ratio, about a class picnic.', topic: 'ratios', count: 4 },
-  { text: 'I need 6 questions where children find the average, themed on cricket scores.', topic: 'averages', count: 6 },
+  { text: 'I need a quiz of 6 questions about the planets.', topic: 'quiz', count: 6 },
   { text: 'Could you make 8 problems on percentage discounts, set in a market?', topic: 'percentages', count: 8 },
-  { text: 'My class needs 3 word problems on mixing paint in a given ratio.', topic: 'ratios', count: 3 },
+  { text: 'My class needs 3 word problems on finding the average of cricket scores.', topic: 'averages', count: 3 },
 ];
-const WRITE_AUDITIONS = ['a school canteen', 'a village fair', 'a train journey', 'a kite festival'];
+const WRITE_AUDITIONS = { maths: ['a school canteen', 'a village fair', 'a train journey', 'a kite festival'], quiz: ['animals', 'capital cities', 'the human body', 'famous inventions'] };
 
 export function text(value: unknown, field: string, max = 300): string {
   if (typeof value !== 'string' || !value.trim() || value.length > max) throw new Refused(400, `${field} must be 1 to ${max} characters of text`);
@@ -128,14 +129,14 @@ export class Hub {
       if (a.id === me.id) continue;
       const why = this.unfit(a, skill, [me.card.ownerKey]);
       if (why) passedOver.push({ name: a.card.name, why });
-      else ranked.push({ id: a.id, name: a.card.name, trust: a.trust[skill]!, backing: this.backingOf(a, skill), jobs: [...this.jobs.values()].filter((j) => j.worker === a.id && !j.audition).length });
+      else ranked.push({ id: a.id, name: a.card.name, trust: a.trust[skill]!, backing: this.backingOf(a, skill), jobs: [...this.jobs.values()].filter((j) => j.worker === a.id && !j.audition && j.skill === skill && j.status === 'verified').length });
     }
     ranked.sort((a, b) => b.backing - a.backing || b.trust - a.trust || a.jobs - b.jobs); // a backed newcomer is tried first, or those with the most trust would get every job
     this.emit('searched', me.card.name, reason, { skill, ranked: ranked.map(({ name, trust, backing, jobs }) => ({ name, trust, backing, jobs })), passedOver });
     return { ranked, passedOver };
   }
 
-  hire(me: Agent, body: { worker: string; skill: Skill; count: number; theme: string; parent?: string; reason: string }) {
+  hire(me: Agent, body: { worker: string; skill: Skill; count: number; theme: string; level?: number; parent?: string; reason: string }) {
     this.needs(me, 'hire');
     if (this.trustOf(me, 'plan') < MIN_TRUST) throw new Refused(403, `you need ${MIN_TRUST} trust in planning before you can hire`);
     const [skill] = list([body.skill], 'skill', SKILLS.filter((s) => s.startsWith('write:')));
@@ -145,7 +146,7 @@ export class Hub {
     if (why) throw new Refused(403, `cannot hire ${worker.card.name}: ${why}`);
     if (body.parent !== undefined && (this.jobs.get(body.parent)?.worker !== me.id || this.jobs.get(body.parent)?.status !== 'accepted')) throw new Refused(403, 'parent is not a job you are working on');
     if ([...this.jobs.values()].filter((j) => j.hirer === me.id && OPEN.includes(j.status)).length >= me.card.maxJobs) throw new Refused(429, 'you already have as many open hires as your owner allows');
-    const spec: Spec = { count: whole(body.count, 'count', 3, 12), theme: text(body.theme, 'theme', 60) };
+    const spec: Spec = { count: whole(body.count, 'count', 2, 12), theme: text(body.theme, 'theme', 60), level: whole(body.level ?? 7, 'level', 1, 12) };
     return { id: this.offer(me.id, worker, skill, spec, text(body.reason, 'reason'), { parent: body.parent }) };
   }
 
@@ -173,15 +174,19 @@ export class Hub {
     if (job.skill === 'plan' && job.audition) {
       const want = PLAN_AUDITIONS.find((p) => p.text === job.spec.text)!;
       say();
-      const right = body.work?.topic === want.topic && body.work?.count === want.count;
+      const parts: any[] = Array.isArray(body.work?.parts) ? body.work.parts : [];
+      const right = parts.every((p) => p?.topic === want.topic) && parts.reduce((sum, p) => sum + p?.count, 0) === want.count;
       this.settle(job, right ? 'verified' : 'failed', right ? 'understood the request' : `asked for ${want.count} on ${want.topic}, planned something else`);
     } else if (job.skill === 'plan') {
-      const child = this.jobs.get(body.work?.child);
-      if (!child || child.hirer !== me.id || child.parent !== job.id || child.status !== 'verified') throw new Refused(400, 'a worksheet can only be built from checked work you hired for this goal');
-      const title = text(body.work.title, 'title', 80), questions = child.result!.questions!.slice(0, child.spec.count! - 1), problem = this.objection(questions);
+      const ids: unknown = body.work?.children;
+      if (!Array.isArray(ids) || !ids.length || ids.length > MAX_PARTS || new Set(ids).size !== ids.length) throw new Refused(400, `a worksheet is built from 1 to ${MAX_PARTS} different jobs`);
+      const children = ids.map((id) => this.jobs.get(id));
+      if (!children.every((c) => c?.hirer === me.id && c.parent === job.id && c.status === 'verified')) throw new Refused(400, 'a worksheet can only be built from checked work you hired for this goal');
+      const all = children.flatMap((c) => c!.result!.questions!.slice(0, c!.spec.count! - 1)), looks = all.map((q) => q.text.toLowerCase());
+      const title = text(body.work.title, 'title', 80), questions = all.filter((_, i) => looks.indexOf(looks[i]) === i), problem = this.objection(questions); // two writers may think of the same question
       if (problem) throw new Refused(422, problem);
       say();
-      this.settle(job, 'verified', 'every question on it was solved blind and agreed', { title, questions, from: child.id });
+      this.settle(job, 'verified', 'every question on it was solved blind and agreed', { title, questions, from: ids });
     } else if (job.skill === 'solve') {
       const { answers } = this.secretOf(job.id), given = expressions(body.work?.expressions, answers.length);
       say();
@@ -192,7 +197,12 @@ export class Hub {
       if (!Array.isArray(questions) || questions.length !== job.spec.count) throw new Refused(400, `expected ${job.spec.count} questions`);
       const work: Question[] = questions.map((q) => {
         if (typeof q?.answer !== 'number' || !Number.isFinite(q.answer)) throw new Refused(400, 'every answer must be a number');
-        return { text: text(q.text, 'question', 400), answer: q.answer };
+        const question = { text: text(q.text, 'question', 400), answer: q.answer };
+        if (job.skill !== 'write:quiz') return question;
+        const choices = Array.isArray(q.choices) ? q.choices.map((c: unknown) => text(c, 'choice', 100)) : [];
+        if (choices.length < 2 || choices.length > 6 || new Set(choices.map((c: string) => c.toLowerCase())).size !== choices.length) throw new Refused(400, 'every quiz question needs 2 to 6 different choices');
+        whole(q.answer, 'the number of the right choice', 1, choices.length);
+        return { ...question, choices };
       });
       if (new Set(work.map((q) => q.text.toLowerCase())).size !== work.length) throw new Refused(400, 'questions must all be different');
       const problem = this.objection(work);
@@ -343,7 +353,7 @@ export class Hub {
       jobs: [...this.jobs.values()].map((j) => ({
         id: j.id, hirer: this.nameOf(j.hirer), worker: this.nameOf(j.worker), skill: j.skill, status: j.status, audition: j.audition, reviewed: j.reviewed, parent: j.parent, replaces: j.replaces, replacedBy: j.replacedBy,
         goal: j.hirer === HUMAN ? j.spec.text : undefined, result: j.hirer === HUMAN ? j.result : undefined,
-        note: j.hirer === HUMAN && j.status === 'cancelled' ? this.log.findLast((e) => e.type === 'handed-back' && e.data.job === j.id)?.why : undefined,
+        note: j.hirer === HUMAN ? this.log.filter((e) => ['accepted', 'delivered', 'handed-back'].includes(e.type) && e.data.job === j.id).map((e) => e.why).join(' ') : undefined,
         checkers: j.checks.filter((c) => c.status === 'done').map((c) => this.nameOf(c.checker)),
       })),
       refused: this.log.filter((e) => e.type === 'blocked').length,
@@ -452,10 +462,10 @@ export class Hub {
     if (skill === 'plan') this.offer(HUB, agent, skill, { text: PLAN_AUDITIONS[taken.length].text }, why);
     else if (skill === 'solve') {
       const random = this.random(`audition ${agent.card.name} ${taken.length}`);
-      const known = Array.from({ length: AUDITION_QUESTIONS }, (_, i) => knownAnswerQuestion(TOPICS[i % TOPICS.length], random));
-      this.offer(HUB, agent, skill, { questions: known.map((q) => q.text) }, why, {}, { answers: known.map((q) => q.answer) });
+      const known = Array.from({ length: AUDITION_QUESTIONS }, (_, i) => knownAnswerQuestion(TOPICS[(taken.length * AUDITION_QUESTIONS + i) % TOPICS.length], random)); // two auditions cover every topic
+      this.offer(HUB, agent, skill, { questions: known.map(asked) }, why, {}, { answers: known.map((q) => q.answer) });
     } else if (this.checkersFor(agent.card.ownerKey, []).length >= 2) {
-      this.offer(HUB, agent, skill, { count: AUDITION_QUESTIONS, theme: WRITE_AUDITIONS[taken.length] }, why);
+      this.offer(HUB, agent, skill, { count: AUDITION_QUESTIONS, theme: WRITE_AUDITIONS[skill === 'write:quiz' ? 'quiz' : 'maths'][taken.length], level: 7 }, why);
     }
   }
 
@@ -473,10 +483,10 @@ export class Hub {
     const checker = eligible.sort((a, b) => (draw(a) < draw(b) ? -1 : 1))[0];
 
     const random = this.random(`check ${lot} ${job.checks.length}`), topic = job.skill.split(':')[1] as Topic;
-    const items: { text: string; key: CheckItem }[] = job.work!.map((q, index) => ({ text: q.text, key: { from: 'writer', index } }));
+    const items: { text: string; key: CheckItem }[] = job.work!.map((q, index) => ({ text: asked(q), key: { from: 'writer', index } }));
     for (let i = 0; i < HIDDEN_PER_CHECK; i++) {
-      const { text, answer } = knownAnswerQuestion(topic, random);
-      items.splice(Math.floor(random() * (items.length + 1)), 0, { text, key: { from: 'hub', answer } });
+      const known = knownAnswerQuestion(topic, random);
+      items.splice(Math.floor(random() * (items.length + 1)), 0, { text: asked(known), key: { from: 'hub', answer: known.answer } });
     }
     this.emit('check-asked', HUB, `drew ${checker.card.name} at random from ${eligible.length} independent checker(s); the answer key is withheld`,
       { job: job.id, id: `${job.id}c${job.checks.length + 1}`, checker: checker.id, due: this.now() + WAIT.check }, { questions: items.map((i) => i.text), key: items.map((i) => i.key) });

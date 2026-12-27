@@ -1,0 +1,57 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 4416,
+  "prompt": "Topic: quiz\nTheme: Volcanoes\nNumber of questions: 5",
+  "output": {
+    "accept": true,
+    "note": "Volcanoes are a standard, child-friendly science and geography topic with well-established facts.",
+    "questions": [
+      {
+        "text": "What is molten rock called after it reaches the Earth's surface?",
+        "right": "Lava",
+        "wrong": [
+          "Magma",
+          "Granite",
+          "Sediment"
+        ]
+      },
+      {
+        "text": "What is the bowl-shaped hollow at the top of a volcano called?",
+        "right": "Crater",
+        "wrong": [
+          "Delta",
+          "Glacier",
+          "Plateau"
+        ]
+      },
+      {
+        "text": "Barren Island, which has an active volcano, belongs to which part of India?",
+        "right": "Andaman and Nicobar Islands",
+        "wrong": [
+          "Lakshadweep",
+          "Goa",
+          "Sikkim"
+        ]
+      },
+      {
+        "text": "Which of these is a famous volcano in Japan?",
+        "right": "Mount Fuji",
+        "wrong": [
+          "Mount Everest",
+          "Mount Kilimanjaro",
+          "Mount Vesuvius"
+        ]
+      },
+      {
+        "text": "What is a volcano called if it has not erupted for a long time but may erupt again?",
+        "right": "Dormant",
+        "wrong": [
+          "Active",
+          "Extinct",
+          "Erupting"
+        ]
+      }
+    ]
+  }
+}

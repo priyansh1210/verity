@@ -1,0 +1,10 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-27",
+  "ms": 3750,
+  "prompt": "1. A school sports day has 480 students. 35% of these students take part in the relay race. How many students take part in the relay race? Give your answer in number of students.\nAnswer: 168\n2. In the long jump event, 60 students took part. 18 of them jumped more than 3 metres. What percentage of the students who took part jumped more than 3 metres? Give your answer in percent (%), without the % sign.\nAnswer: 30\n3. Meena is running on a 400 metre track during the sports day race. She has completed 65% of the track. How many metres has she covered so far? Give your answer in metres.\nAnswer: 260\n4. A school buys 150 medals for the sports day prize distribution. Each medal costs ₹80. The shop gives a 10% discount on the total bill. How much does the school pay after the discount? Give your answer in rupees (₹).\nAnswer: 10800\n5. Last year, the house team of Class 7 scored 50 points in the inter-house sports meet. This year, the same team scored 62 points. By what percentage did the team's points increase? Give your answer in percent (%), without the % sign.\nAnswer: 24",
+  "output": {
+    "impossible": [],
+    "note": "A clear, consistent sports day percentages sheet whose answers are all believable in real life."
+  }
+}

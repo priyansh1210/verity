@@ -1,0 +1,14 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2872,
+  "prompt": "1. A bag priced at ₹120 is sold at a 20% discount. What is the sale price in rupees?\n2. A drink mixes syrup and water in the ratio 3:7. How many cups of water go with 12 cups of syrup?\n3. The average weight of 3 parcels is 60 kg. What is their total weight in kg?",
+  "output": {
+    "expressions": [
+      "120*(100-20)/100",
+      "12*7/3",
+      "3*60"
+    ],
+    "note": "All three were straightforward to set up as expressions."
+  }
+}

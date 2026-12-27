@@ -1,0 +1,14 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2610,
+  "prompt": "1. What is the capital of Japan? Choices: (1) Kyoto (2) Tokyo (3) Osaka (4) Hiroshima\n2. Which city is the capital of Australia? Choices: (1) Perth (2) Sydney (3) Canberra (4) Melbourne\n3. What is the capital of the Indian state of Rajasthan? Choices: (1) Jaipur (2) Udaipur (3) Kota (4) Jodhpur",
+  "output": {
+    "expressions": [
+      "2",
+      "3",
+      "1"
+    ],
+    "note": "All three were straightforward capital-city questions."
+  }
+}

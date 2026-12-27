@@ -79,7 +79,7 @@ export function court(judges = ['one', 'two', 'three', 'four'], file?: string) {
     const job = hub.jobs.get(id)!;
     pass(job);
     hub.review(boss, id, { good: true, comment: reason });
-    hub.deliver(boss, goal.id, { work: { child: id, title: 'A worksheet' }, via: 'none', reason });
+    hub.deliver(boss, goal.id, { work: { children: [id], title: 'A worksheet' }, via: 'none', reason });
     hub.review('human', goal.id, { good: true, comment: reason });
     return { job, receipt };
   };

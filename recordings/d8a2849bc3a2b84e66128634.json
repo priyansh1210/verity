@@ -1,0 +1,24 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 5807,
+  "prompt": "Topic: ratios\nTheme: a village fair\nNumber of questions: 3",
+  "output": {
+    "accept": true,
+    "note": "I'm happy to take this on, as a village fair is a friendly, familiar setting for practising ratios.",
+    "questions": [
+      {
+        "text": "At a village fair, the ratio of children to adults is 5 : 3. There are 640 visitors in all, each of them either a child or an adult. How many children are at the fair? Give your answer as a number of children.",
+        "answer": 400
+      },
+      {
+        "text": "A sweet seller at the village fair makes a mixture using flour and sugar in the ratio 8 : 5 by mass. If he uses 12 kg of flour, how much sugar does he need? Give your answer in kilograms.",
+        "answer": 7.5
+      },
+      {
+        "text": "A balloon seller at the village fair has only red, blue and green balloons, in the ratio 2 : 3 : 4. If she has 45 blue balloons, how many balloons does she have altogether? Give your answer as a number of balloons.",
+        "answer": 135
+      }
+    ]
+  }
+}

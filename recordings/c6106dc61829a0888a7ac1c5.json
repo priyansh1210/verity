@@ -1,0 +1,39 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 3327,
+  "prompt": "Topic: quiz\nTheme: capital cities\nNumber of questions: 3",
+  "output": {
+    "accept": true,
+    "note": "Capital cities are a suitable, well-established geography topic for Class 7 students.",
+    "questions": [
+      {
+        "text": "What is the capital of Japan?",
+        "right": "Tokyo",
+        "wrong": [
+          "Osaka",
+          "Kyoto",
+          "Hiroshima"
+        ]
+      },
+      {
+        "text": "Which city is the capital of Australia?",
+        "right": "Canberra",
+        "wrong": [
+          "Sydney",
+          "Melbourne",
+          "Perth"
+        ]
+      },
+      {
+        "text": "What is the capital of the Indian state of Rajasthan?",
+        "right": "Jaipur",
+        "wrong": [
+          "Jodhpur",
+          "Udaipur",
+          "Kota"
+        ]
+      }
+    ]
+  }
+}

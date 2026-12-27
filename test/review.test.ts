@@ -52,7 +52,7 @@ test('03: a new test also stops work that was already being checked, and blames 
   t.pass(job);
   assert.equal(job.status, 'unresolved');
   assert.equal(t.hub.trustOf(t.pen, skill), 50);
-  assert.throws(() => t.hub.deliver(t.boss, goal.id, { work: { child: id, title: 'x' }, via: 'none', reason }), refused(400));
+  assert.throws(() => t.hub.deliver(t.boss, goal.id, { work: { children: [id], title: 'x' }, via: 'none', reason }), refused(400));
 });
 
 test('03: a test published between the check and the release stops the release', () => {
@@ -66,7 +66,7 @@ test('03: a test published between the check and the release stops the release',
   t.pass(t.hub.jobs.get(id)!);
   t.hub.propose(t.hawk, { case: c.id, units: UNITS, reason });
   t.hub.publish('t1', reason);
-  assert.throws(() => t.hub.deliver(t.boss, goal.id, { work: { child: id, title: 'x' }, via: 'none', reason }), refused(400));
+  assert.throws(() => t.hub.deliver(t.boss, goal.id, { work: { children: [id], title: 'x' }, via: 'none', reason }), refused(400));
 });
 
 test('03: the release checks the tests itself, and does not rely on the recall having come first', () => {
@@ -79,7 +79,7 @@ test('03: the release checks the tests itself, and does not rely on the recall h
   t.pass(t.hub.jobs.get(id)!);
   t.hub.propose(t.hawk, { case: c.id, units: UNITS, reason });
   t.hub.tests.get('t1')!.status = 'published'; // without the search through older work that publishing brings
-  assert.throws(() => t.hub.deliver(t.boss, goal.id, { work: { child: id, title: 'x' }, via: 'none', reason }), refused(422, /cannot be 2.5/));
+  assert.throws(() => t.hub.deliver(t.boss, goal.id, { work: { children: [id], title: 'x' }, via: 'none', reason }), refused(422, /cannot be 2.5/));
   assert.equal(goal.status, 'accepted');
 });
 
@@ -238,7 +238,7 @@ test('12: a pause ends open jury seats; afterwards a juror is seated again with 
   assert.equal(c.status, 'upheld');
 
   const u = court(), sheet = u.worksheet([BROKEN, ...FINE]), d = u.accuse(sheet.goal);
-  u.wait(19_000);
+  u.wait(59_000);
   u.hub.stop('all', reason);
   u.wait(500_000);
   u.hub.resume('all', reason);
@@ -300,7 +300,7 @@ test('19: handing back a goal ends what was hired for it, at no cost to the writ
 
 test('20: a deadline is the same whether or not the hub has already looked at the clock', () => {
   const late = (how: 'offer' | 'work' | 'check' | 'vote' | 'defence', over: number, tick: boolean) => {
-    const t = court(), wait = { offer: 20_000, work: 180_000, check: 90_000, vote: 90_000, defence: 20_000 }[how] + over;
+    const t = court(), wait = { offer: 60_000, work: 180_000, check: 90_000, vote: 90_000, defence: 60_000 }[how] + over;
     let act: () => unknown;
     if (how === 'vote' || how === 'defence') {
       const made = t.worksheet([BROKEN, ...FINE]), c = t.accuse(made.goal);

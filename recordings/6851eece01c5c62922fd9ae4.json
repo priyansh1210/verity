@@ -1,0 +1,24 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 3521,
+  "prompt": "I need 3 questions on percentages in a shop and 3 quiz questions about the planets.",
+  "output": {
+    "take": true,
+    "reply": "I've planned a six-question sheet: three percentage questions set in a shop and three multiple-choice questions on the planets. No class was given, so I chose class 7.",
+    "title": "Shop Percentages and Planets Quiz",
+    "level": 7,
+    "parts": [
+      {
+        "topic": "percentages",
+        "subject": "Percentages in a shop: discounts and prices",
+        "count": 3
+      },
+      {
+        "topic": "quiz",
+        "subject": "The planets of our solar system",
+        "count": 3
+      }
+    ]
+  }
+}

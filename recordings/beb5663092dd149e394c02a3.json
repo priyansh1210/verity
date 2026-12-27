@@ -1,0 +1,15 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2857,
+  "prompt": "1. A pen costs ₹12. How many rupees do 5 pens cost?\n2. A shirt at ₹400 is sold at 10% off. What is the price in rupees?\n3. Which planet is the largest? Choices: (1) Mars (2) Jupiter (3) Venus (4) Earth\n4. What is the capital of Japan? Choices: (1) Seoul (2) Tokyo (3) Beijing",
+  "output": {
+    "expressions": [
+      "12*5",
+      "400-400*10/100",
+      "2",
+      "2"
+    ],
+    "note": "All four questions were straightforward to answer."
+  }
+}

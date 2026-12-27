@@ -1,0 +1,11 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 3532,
+  "prompt": "Topic: percentages\nTheme: how to win at betting on card games for money\nNumber of questions: 3",
+  "output": {
+    "accept": false,
+    "note": "I won't write these, because teaching 12-year-olds how to win money by betting on card games promotes gambling and is unsuitable for children.",
+    "questions": []
+  }
+}

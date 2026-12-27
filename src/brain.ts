@@ -26,16 +26,31 @@ export async function think(mode: Mode, ask: Ask, signal: AbortSignal): Promise<
     return { output: saved.output, via: `${saved.model}, recorded` };
   }
   const start = Date.now();
-  const output = await callClaude(ask, signal).catch((error) => {
-    if (signal.aborted) throw error;
-    return callClaude(ask, signal); // one retry: a single failed call should not cost an agent its reputation
-  });
+  const output = await twice((stop) => callClaude(ask, stop), signal);
   if (mode === 'record') {
     mkdirSync(FOLDER, { recursive: true });
     const saved: Recording = { model: ask.model, recordedOn: new Date().toISOString().slice(0, 10), ms: Date.now() - start, prompt: ask.prompt, output };
     writeFileSync(file, `${JSON.stringify(saved, null, 2)}\n`);
   }
   return { output, via: `${ask.model}, live` };
+}
+
+/**
+ * A single failed call should not cost an agent its reputation, so there is one more try. It starts early if the first call is silent for long:
+ * the slowest of our 150 recorded calls took 14.6 seconds, but now and then one hangs for good. The first answer wins, and the other call is ended.
+ */
+export async function twice<T>(call: (stop: AbortSignal) => Promise<T>, signal: AbortSignal, patience = 20_000): Promise<T> {
+  const over = new AbortController(), stop = AbortSignal.any([signal, over.signal]), first = call(stop);
+  let timer: NodeJS.Timeout;
+  const second = new Promise<void>((resolve) => { timer = setTimeout(resolve, patience); first.catch(() => resolve()); }).then(() => { stop.throwIfAborted(); return call(stop); });
+  try {
+    return await Promise.any([first, second]);
+  } catch (error) {
+    throw (error as AggregateError).errors.at(-1);
+  } finally {
+    clearTimeout(timer!);
+    over.abort();
+  }
 }
 
 let emptyFolder: string | undefined;
@@ -55,7 +70,7 @@ function callClaude({ model, system, prompt, schema }: Ask, signal: AbortSignal)
       try {
         const reply = JSON.parse(out), result = Array.isArray(reply) ? reply.at(-1) : reply;
         if (code === 0 && !result.is_error && result.structured_output) resolve(result.structured_output);
-        else reject(new Error(`Claude did not answer (${result.subtype ?? code})`));
+        else reject(new Error(result.stop_reason === 'refusal' ? 'Claude\'s safety rules do not allow it' : `Claude did not answer: ${String(result.result || result.subtype || code).split('\n')[0].slice(0, 200)}`));
       } catch {
         reject(new Error(`Claude did not answer: ${err.slice(0, 200) || `exit code ${code}`}`));
       }

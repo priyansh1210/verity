@@ -1,0 +1,24 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 5715,
+  "prompt": "Topic: percentages\nTheme: a school fair\nNumber of questions: 3\nDo not use this one, its answer was wrong: At a school fair, 240 tickets were printed for the puppet show, and 35% of them were sold in the morning. How many tickets were sold in the morning? Give your answer as a number of tickets.",
+  "output": {
+    "accept": true,
+    "note": "I'm taking this on because percentages at a school fair are a suitable, familiar subject for Class 7 students.",
+    "questions": [
+      {
+        "text": "A food stall at a school fair prepared 360 samosas and sold 65% of them. How many samosas did the stall sell? Give your answer as a number of samosas.",
+        "answer": 239
+      },
+      {
+        "text": "At a school fair, a ride on the giant wheel cost ₹80 last year. This year the price is 15% higher. What is the price of one ride this year? Give your answer in rupees.",
+        "answer": 92
+      },
+      {
+        "text": "Meena's class ran a ring toss stall at the school fair. Of the 150 people who played, 48 won a prize. What percentage of the players did not win a prize? Give your answer as a percentage.",
+        "answer": 68
+      }
+    ]
+  }
+}

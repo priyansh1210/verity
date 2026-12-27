@@ -1,0 +1,16 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-27",
+  "ms": 2717,
+  "prompt": "1. What is the chemical formula of water? Choices: (1) CO2 (2) O2 (3) NaCl (4) H2O\n2. Which of these animals is a mammal? Choices: (1) Whale (2) Shark (3) Crocodile (4) Frog\n3. What is the young one of a frog called? Choices: (1) Cub (2) Calf (3) Caterpillar (4) Tadpole\n4. In which year did the Second World War end? Choices: (1) 1945 (2) 1918 (3) 1939 (4) 1963\n5. Which is the largest living land animal? Choices: (1) Indian rhinoceros (2) African elephant (3) Giraffe (4) Hippopotamus",
+  "output": {
+    "expressions": [
+      "4",
+      "1",
+      "4",
+      "1",
+      "2"
+    ],
+    "note": "All five were straightforward general-knowledge multiple-choice questions."
+  }
+}

@@ -65,7 +65,7 @@ test('a made-up quote is exposed by the receipt and halves the accuser; the accu
 test('a false quote is caught even if the accused never answers, and does not shield the work from a real case', () => {
   const t = court(), made = t.worksheet([BROKEN, ...FINE]);
   const friend = t.trust(t.join('friend', ['solve']), 'solve', 60), c = t.accuse(made.goal, 1, { answer: 1.5 }, friend);
-  t.wait(20_001);
+  t.wait(60_001);
   t.hub.tick();
   assert.equal(c.status, 'dismissed');
   assert.equal(t.uphold(made).status, 'upheld');
@@ -148,6 +148,37 @@ test('vouching: a stake moves a newcomer up the list, pays when it does well and
   t.uphold(made);
   assert.equal(vet.trust[skill]!.toFixed(6), (55 - STAKE).toFixed(6));
   assert.deepEqual([...t.hub.vouches.values()].map((v) => v.status), ['lost', 'open']);
+});
+
+test('a worksheet by two writers: a mistake is brought home to the one who made it, and the other keeps its work and trust', () => {
+  const t = court(), ann = t.trust(t.join('ann', [skill]), skill, 50), goal = t.hub.jobs.get(t.hub.postGoal('two parts').id)!;
+  t.hub.answer(t.boss, goal.id, { accept: true, reason });
+  const jobs = ([[t.pen, FINE], [ann, [BROKEN, { text: 'How many bells rang?', answer: 7 }]]] as const).map(([worker, questions]) => {
+    const { id } = t.hub.hire(t.boss, { worker: worker.id, skill, count: questions.length + 1, theme: 'x', parent: goal.id, reason });
+    t.hub.answer(worker, id, { accept: true, reason });
+    t.deliver(worker, id, [...questions, { text: `Spare question of ${worker.card.name}?`, answer: 1 }]);
+    t.pass(t.hub.jobs.get(id)!);
+    return t.hub.jobs.get(id)!;
+  });
+  t.hub.deliver(t.boss, goal.id, { work: { children: jobs.map((j) => j.id), title: 'x' }, via: 'none', reason });
+  const c = t.accuse(goal, FINE.length + 1);
+  assert.deepEqual([c.accused, c.job], [ann.id, jobs[1].id]);
+  t.hub.tick();
+  t.wait(60_001);
+  t.hub.tick();
+  t.vote(c, true);
+  t.vote(c, true);
+  assert.deepEqual([goal.status, ...jobs.map((j) => j.status), t.hub.trustOf(t.pen, skill), t.hub.trustOf(ann, skill)], ['recalled', 'verified', 'recalled', 50, 25]);
+});
+
+test('vouching: an agent may say no; it is not asked again, and the next one is', () => {
+  const t = court(), vet = t.trust(t.join('vet', [skill]), skill, 50), asked = (a: typeof vet) => t.hub.inbox(a).newcomers.map((x) => x.agent);
+  for (const [writer, trust] of [[vet, 60], [t.pen, 55]] as const) { t.worksheet(FINE, writer); t.trust(writer, skill, trust); }
+  const nova = t.trust(t.join('nova', [skill]), skill, 45);
+  assert.deepEqual([asked(vet), asked(t.pen)], [[nova.id], []]);
+  t.hub.vouch(vet, { agent: nova.id, skill, back: false, reason });
+  assert.deepEqual([asked(vet), asked(t.pen), t.hub.vouches.size, Math.round(vet.trust[skill]!)], [[], [nova.id], 0, 60]);
+  assert.throws(() => t.hub.vouch(vet, { agent: nova.id, skill, reason }), refused(409, /already decided/));
 });
 
 test('vouching: a failed blind check loses the stake too', () => {
