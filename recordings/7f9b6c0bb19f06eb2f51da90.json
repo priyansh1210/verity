@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2963,
+  "prompt": "Please make 4 ratio questions for Class 7 about cooking for a festival.",
+  "output": {
+    "take": true,
+    "reply": "I've planned 4 ratio questions for Class 7, all set around cooking food for a festival.",
+    "title": "Festival Cooking Ratios",
+    "level": 7,
+    "parts": [
+      {
+        "topic": "ratios",
+        "subject": "Cooking food for a festival",
+        "count": 4
+      }
+    ]
+  }
+}

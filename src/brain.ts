@@ -22,7 +22,7 @@ export async function think(mode: Mode, ask: Ask, signal: AbortSignal): Promise<
   if (mode === 'recorded' || (mode === 'record' && existsSync(file))) {
     if (!existsSync(file)) throw new Error('no recorded AI answer for this request; run with --live to ask the real model');
     const saved: Recording = JSON.parse(readFileSync(file, 'utf8'));
-    if (!process.env.VOUCH_FAST) await sleep(Math.min(saved.ms, 500), undefined, { signal }); // slow enough to watch
+    if (!process.env.VERITY_FAST) await sleep(Math.min(saved.ms, 500), undefined, { signal }); // slow enough to watch
     return { output: saved.output, via: `${saved.model}, recorded` };
   }
   const start = Date.now();
@@ -30,7 +30,12 @@ export async function think(mode: Mode, ask: Ask, signal: AbortSignal): Promise<
   if (mode === 'record') {
     mkdirSync(FOLDER, { recursive: true });
     const saved: Recording = { model: ask.model, recordedOn: new Date().toISOString().slice(0, 10), ms: Date.now() - start, prompt: ask.prompt, output };
-    writeFileSync(file, `${JSON.stringify(saved, null, 2)}\n`);
+    try {
+      writeFileSync(file, `${JSON.stringify(saved, null, 2)}\n`, { flag: 'wx' });
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
+      return { output: JSON.parse(readFileSync(file, 'utf8')).output, via: `${ask.model}, live` }; // another agent asked the same and was first, and a replay will only know that answer
+    }
   }
   return { output, via: `${ask.model}, live` };
 }
@@ -58,7 +63,7 @@ let emptyFolder: string | undefined;
 /** The agent gets no tools, no files and none of the user's settings: it can only read the prompt and answer. */
 function callClaude({ model, system, prompt, schema }: Ask, signal: AbortSignal): Promise<any> {
   const args = ['-p', '--model', model, '--safe-mode', '--tools', '', '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json', '--json-schema', JSON.stringify(schema), '--system-prompt', system];
-  emptyFolder ??= mkdtempSync(join(tmpdir(), 'vouch-')); // Windows looks for programs in the working folder first, so it must hold nothing
+  emptyFolder ??= mkdtempSync(join(tmpdir(), 'verity-')); // Windows looks for programs in the working folder first, so it must hold nothing
   return new Promise((resolve, reject) => {
     const child = spawn('claude', args, { cwd: emptyFolder, signal, timeout: 60_000, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
     let out = '', err = '';

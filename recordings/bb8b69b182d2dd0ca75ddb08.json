@@ -1,0 +1,10 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-28",
+  "ms": 3723,
+  "prompt": "1. What is molten rock called after it reaches the Earth's surface? Choices: (1) Lava (2) Sediment (3) Granite (4) Magma\nAnswer: 1\n2. What is the bowl-shaped hollow at the top of a volcano called? Choices: (1) Plateau (2) Crater (3) Delta (4) Glacier\nAnswer: 2\n3. Barren Island, which has an active volcano, belongs to which part of India? Choices: (1) Lakshadweep (2) Andaman and Nicobar Islands (3) Goa (4) Sikkim\nAnswer: 2\n4. Which of these is a famous volcano in Japan? Choices: (1) Mount Fuji (2) Mount Kilimanjaro (3) Mount Everest (4) Mount Vesuvius\nAnswer: 1\n5. The rainfall recorded in a village over one week was: Monday 12 mm, Tuesday 8 mm, Wednesday 0 mm, Thursday 15.5 mm, Friday 5 mm, Saturday 10 mm and Sunday 9 mm. Find the average daily rainfall for the week. Give your answer in millimetres (mm).\nAnswer: 8.5\n6. The average rainfall for the first six days of a week was 7 mm per day. How many millimetres (mm) of rain must fall on Sunday so that the average for all seven days becomes 9 mm per day?\nAnswer: 21\n7. In Week 1 of a month, the average rainfall was 6.5 mm per day. In Week 2, the average rainfall was 9.25 mm per day. Each week has 7 days. What was the total rainfall over the two weeks combined? Give your answer in millimetres (mm).\nAnswer: 110.25",
+  "output": {
+    "impossible": [],
+    "note": "A clear, sensible sheet on volcanoes and rainfall, with rainfall amounts that are all believable in real life."
+  }
+}

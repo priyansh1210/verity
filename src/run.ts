@@ -56,7 +56,7 @@ if (!PLAYS[wanted] && !SCENARIOS[wanted]) {
   console.error(`Unknown scenario "${wanted}". Choose: ${[...Object.keys(PLAYS), ...Object.keys(SCENARIOS)].join(', ')}`);
   process.exit(2);
 }
-if (flags.fast) process.env.VOUCH_FAST = '1'; // the agent processes inherit this
+if (flags.fast) process.env.VERITY_FAST = '1'; // the agent processes inherit this
 const mode: Mode = flags.record ? 'record' : flags.live ? 'live' : 'recorded';
 if (mode !== 'recorded') {
   const { error, stdout } = spawnSync('claude', ['auth', 'status'], { windowsHide: true, encoding: 'utf8' });
@@ -67,7 +67,7 @@ if (mode !== 'recorded') {
 }
 
 mkdirSync('data', { recursive: true });
-// Recordings only match if the hidden questions repeat, so recorded runs use a public seed. Live runs use a private one.
+// Recordings only match if the hidden questions repeat, so recorded runs use a public seed (from before the project was renamed: a new one means recording again). Live runs use a private one.
 const seed = mode === 'live' ? randomBytes(16).toString('hex') : 'vouch-demo';
 const hub = new RecallHub({ seed, file: newLog('data') });
 const humanToken = randomBytes(24).toString('base64url');

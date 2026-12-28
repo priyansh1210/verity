@@ -1,0 +1,16 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 3023,
+  "prompt": "1. A tailor has a roll of cotton cloth 40 m long. She uses 35% of it to stitch school uniforms. How much cloth is left on the roll? Give your answer in metres.\n2. A tailor charges ₹450 to stitch a blouse. Before the festival season, he increases this stitching charge by 12%. What is the new stitching charge for one blouse? Give your answer in rupees.\n3. The stitching charge for a sherwani is ₹2,400. A tailor offers a 15% discount on this charge to a regular customer. How much does the customer pay? Give your answer in rupees.\n4. To make a dress, a tailor spends ₹600 on cloth and ₹200 on buttons, thread and lace. He sells the finished dress for ₹1,000. What is his profit percentage on the total amount he spent? Give your answer as a percentage (write only the number).\n5. It costs a tailor ₹500 to make a kurta. She marks its price 40% above this cost and then gives a 10% discount on the marked price. What is her profit percentage on the cost? Give your answer as a percentage (write only the number).",
+  "output": {
+    "expressions": [
+      "40-40*35/100",
+      "450+450*12/100",
+      "2400-2400*15/100",
+      "(1000-(600+200))/(600+200)*100",
+      "(500*(1+40/100)*(1-10/100)-500)/500*100"
+    ],
+    "note": "All five were straightforward percentage problems, each turned into a single expression."
+  }
+}

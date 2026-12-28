@@ -1,0 +1,24 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-28",
+  "ms": 6402,
+  "prompt": "Topic: percentages\nTheme: a train journey\nNumber of questions: 3",
+  "output": {
+    "accept": true,
+    "note": "Percentages on a train journey are a suitable, child-friendly topic, so I took the job and wrote three distinct problems with exact two-decimal answers.",
+    "questions": [
+      {
+        "text": "A passenger train from Pune to Nagpur has 1,842 passengers on one journey. On this trip, 36% of the passengers are travelling for the first time. How many passengers are travelling for the first time? Give your answer as a number of passengers.",
+        "answer": 663.12
+      },
+      {
+        "text": "A train has 1,250 seats in total. On a festival-season trip, 67.5% of the seats are booked before departure. How many seats are still empty? Give your answer as a number of seats.",
+        "answer": 406.25
+      },
+      {
+        "text": "The fare for a train journey is ₹1,486. Ravi has a 15% discount on this fare. What is the amount of the discount in rupees? Give your answer in rupees.",
+        "answer": 222.9
+      }
+    ]
+  }
+}

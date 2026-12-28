@@ -1,0 +1,15 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-28",
+  "ms": 4373,
+  "prompt": "1. A cricket stadium in Pune has 46,850 seats. For a one-day match, 68% of the seats were sold. How many seats were sold? Give your answer as a number of seats.\nAnswer: 31858\n2. Of the 1,842 fans who entered through Gate 3, 36% bought food from the stalls. How many fans bought food? Give your answer as a number of fans.\nAnswer: 663.12\n3. A ticket for a T20 match costs Rs 850. The price is increased by 12.5% for the final match of the series. What is the new price of the ticket in rupees?\nAnswer: 956.25\n4. A stadium has 38,400 seats. After the gates opened, 17.5% of the seats were filled. How many seats were still empty? Give your answer as a number of seats.\nAnswer: 31680\n5. A stadium drew 52,000 spectators in total across its matches last year. This year, the total attendance rose by 6.5%. How many spectators came this year? Give your answer as a number of spectators.\nAnswer: 55380",
+  "output": {
+    "impossible": [
+      {
+        "question": 2,
+        "why": "Fans are whole people, so 663.12 of them cannot have bought food."
+      }
+    ],
+    "note": "A clear, realistic cricket-themed percentages sheet, with only question 2 needing new numbers so that its answer is a whole number of fans."
+  }
+}

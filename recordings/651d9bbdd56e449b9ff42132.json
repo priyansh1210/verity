@@ -1,0 +1,16 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-28",
+  "ms": 4089,
+  "prompt": "1. The canteen at Sunrise Public School served 1,842 students in one week. On Monday, 36% of these students bought a samosa. How many students bought a samosa on Monday? Give your answer in students.\n2. A bag priced at ₹280 is sold at a 20% discount. What is the sale price in rupees?\n3. A club had 480 members and grew by 50%. How many members does it have now?\n4. A school canteen prepared 236 glasses of lemon juice for a hot afternoon. By the end of the day, 17.5% of the glasses had been sold after 1 pm. How many glasses of lemon juice were sold after 1 pm? Give your answer in glasses.\n5. A canteen had 412 packets of biscuits in stock at the start of the morning break. In the first hour, 13.5% of these packets were sold. How many packets of biscuits were still unsold after the first hour? Give your answer in packets.",
+  "output": {
+    "expressions": [
+      "1842 * 36 / 100",
+      "280 * (100 - 20) / 100",
+      "480 * (100 + 50) / 100",
+      "236 * 17.5 / 100",
+      "412 * (100 - 13.5) / 100"
+    ],
+    "note": "All five were simple percentage problems, though the figures in questions 1, 4 and 5 don't lead to whole-number counts, so those questions may contain faulty numbers."
+  }
+}

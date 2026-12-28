@@ -1,0 +1,10 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-28",
+  "ms": 3400,
+  "prompt": "1. Ravi scored 45, 60, 12 and 83 runs in four innings. What was his average number of runs per innings? Give your answer in runs.\nAnswer: 50\n2. In four matches, Meena took 2, 5, 1 and 4 wickets. What was her average number of wickets per match? Give your answer in wickets.\nAnswer: 3\n3. A team scored 186 runs in a 30-over innings. Find the average number of runs scored per over. Give your answer in runs per over.\nAnswer: 6.2\n4. A team of five batsmen has an average score of 38 runs. Four of them scored 25, 41, 52 and 30 runs. How many runs did the fifth batsman score? Give your answer in runs.\nAnswer: 42",
+  "output": {
+    "impossible": [],
+    "note": "A clear, consistent cricket averages sheet with realistic scores, wickets and run rates throughout."
+  }
+}

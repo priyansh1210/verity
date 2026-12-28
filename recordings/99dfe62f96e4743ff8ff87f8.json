@@ -1,0 +1,10 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-28",
+  "ms": 2773,
+  "prompt": "1. At a book sale, a storybook has a marked price of ₹250. The shop gives a discount of 12% on the marked price. How much does Meena pay for the book, in rupees?\nAnswer: 220\n2. A stall had 480 books at the start of a book sale. It sold 35% of them on the first day. How many books were left unsold at the end of the first day? Give your answer as a number of books.\nAnswer: 312\n3. During a book sale, Arjun paid ₹272 for an atlas after getting a discount of 15% on its marked price. What was the marked price of the atlas, in rupees?\nAnswer: 320\n4. A bookshop sold 120 books on Saturday and 150 books on Sunday. By what percentage did the number of books sold increase from Saturday to Sunday? Give your answer in per cent.\nAnswer: 25",
+  "output": {
+    "impossible": [],
+    "note": "A tidy percentages sheet with a consistent book-sale theme, realistic prices and whole-number book counts throughout."
+  }
+}

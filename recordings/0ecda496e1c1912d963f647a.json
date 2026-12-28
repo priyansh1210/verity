@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2679,
+  "prompt": "Subject: percentages, Percentages in a cycling club\n1. A cycling club has 80 members. 35% of the members are girls. How many members are boys? Give your answer in number of members.\n2. Meera cycled 40 km on Monday. On Tuesday she cycled 25% more distance than she did on Monday. How many kilometres did she cycle on Tuesday? Give your answer in km.\n3. The cycling club buys a bicycle that costs ₹12,000. The shop gives a 15% discount on this price. What is the price of the bicycle after the discount? Give your answer in rupees (₹).\n4. In a cycling race, 150 cyclists started the race. 12% of the cyclists did not finish the race. How many cyclists finished the race? Give your answer in number of cyclists.\n5. A water bottle for the club costs ₹240. The club gets a 12.5% discount on the price. How much does the club pay for one water bottle after the discount? Give your answer in rupees (₹).\n6. Arjun cycled 36 km in the first week of training. In the second week he cycled 40.5 km. By what percentage did the distance he cycled increase from the first week to the second week? Give your answer in percent (%), without the % sign.",
+  "output": {
+    "good": true,
+    "comment": "All six questions are about percentages in a cycling club setting and are pitched appropriately for class 7."
+  }
+}

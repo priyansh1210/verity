@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 3735,
+  "prompt": "1. trust 50, 1 jobs done\n2. trust 44, 0 jobs done",
+  "output": {
+    "why": "It has the higher trust and checked work in this skill, while the other is new here with nobody stated to be backing it.",
+    "choice": 1
+  }
+}

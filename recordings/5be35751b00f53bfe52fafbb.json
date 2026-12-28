@@ -1,0 +1,32 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 6622,
+  "prompt": "Topic: averages\nTheme: Averages using rainfall data\nNumber of questions: 5",
+  "output": {
+    "accept": true,
+    "note": "I'm taking this on because rainfall data is a child-friendly, familiar setting for practising averages.",
+    "questions": [
+      {
+        "text": "A weather station in Pune recorded the following rainfall on the seven days of one week: 12 mm, 0 mm, 8 mm, 15 mm, 5 mm, 9 mm and 7 mm. What was the average daily rainfall for the week, in mm?",
+        "answer": 8
+      },
+      {
+        "text": "A town received 180 mm of rain in June, 320 mm in July, 285 mm in August and 155 mm in September. What was the average monthly rainfall for these four months, in mm?",
+        "answer": 235
+      },
+      {
+        "text": "The average daily rainfall in a village over six days was 14.5 mm. The rainfall on five of these days was 10 mm, 18 mm, 12.5 mm, 16 mm and 9.5 mm. How much rain fell on the sixth day, in mm?",
+        "answer": 21
+      },
+      {
+        "text": "In Kochi, the average daily rainfall was 22 mm for the first 4 days of a period and 17 mm for the next 6 days. What was the average daily rainfall for all 10 days, in mm?",
+        "answer": 19
+      },
+      {
+        "text": "The average annual rainfall of a district over 5 years was 84 cm. After the rainfall of the sixth year was included, the average for all 6 years became 86 cm. What was the rainfall in the sixth year, in cm?",
+        "answer": 96
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 5473,
+  "prompt": "Topic: averages\nTheme: a school canteen\nNumber of questions: 3",
+  "output": {
+    "accept": true,
+    "note": "A school canteen is a friendly, familiar setting for practising averages, so I am happy to write these.",
+    "questions": [
+      {
+        "text": "A school canteen sold 42 samosas on Monday, 38 on Tuesday, 51 on Wednesday, 45 on Thursday and 49 on Friday. What was the average number of samosas sold per day over these five days? Give your answer as a number of samosas.",
+        "answer": 45
+      },
+      {
+        "text": "The school canteen earned an average of ₹850 per day from Monday to Saturday. It earned ₹780 on Monday, ₹920 on Tuesday, ₹810 on Wednesday, ₹880 on Thursday and ₹760 on Friday. How much did it earn on Saturday? Give your answer in rupees.",
+        "answer": 950
+      },
+      {
+        "text": "At the school canteen, a group of 12 students from Class 7A spent an average of ₹35 each, and a group of 8 students from Class 7B spent an average of ₹45 each. What was the average amount spent per student for all these students taken together? Give your answer in rupees.",
+        "answer": 39
+      }
+    ]
+  }
+}

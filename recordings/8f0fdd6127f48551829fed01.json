@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2717,
+  "prompt": "Subject: averages, Averages using rainfall data\n1. The rainfall recorded in a village on five consecutive days was 10 mm, 14 mm, 6 mm, 0 mm and 15 mm. Find the average daily rainfall for these five days. Give your answer in mm.\n2. The monthly rainfall in a town during June, July, August and September was recorded. The average rainfall for these four months was 210 mm. The rainfall was 180 mm in June, 250 mm in July and 230 mm in August. Find the rainfall in September. Give your answer in mm.\n3. In a town, the average rainfall per day over a period of 12 days was 3.75 mm. Find the total rainfall recorded during these 12 days. Give your answer in mm.\n4. Town A recorded an average monthly rainfall of 120 mm over 3 months. Town B recorded an average monthly rainfall of 90 mm over 2 months. Find the average monthly rainfall over all 5 months combined, taking both towns together. Give your answer in mm.\n5. The average rainfall over 4 days in a district was 6.5 mm. On the fifth day, 14 mm of rain fell. Find the new average rainfall over these 5 days. Give your answer in mm.",
+  "output": {
+    "good": true,
+    "comment": "All five questions are about averages using rainfall data and are suitably pitched for class 7, ranging from simple means to missing values and combined averages."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2886,
+  "prompt": "1. Riya scored 45, 62, 18, 71 and 34 runs in five cricket matches. What was her average score, in runs per match?\n2. A school cricket team's bowler took 3, 1, 4, 0, 2, 5, 1 and 4 wickets in eight matches. What was the average number of wickets he took per match?\n3. Anika scored 20, 20 and 40 in three quizzes. What is the average score, to two decimals?\n4. Arjun's average score over 6 innings was 38 runs per innings. He scored 66 runs in his 7th innings. What is his average score over all 7 innings, in runs per innings?\n5. The average score of the 11 players of a cricket team in a match was 24 runs. Without the captain's score, the average of the other 10 players was 21 runs. How many runs did the captain score?\n6. Meera has an average of 32 runs per innings after 9 innings. How many runs must she score in her 10th innings to raise her average to exactly 35 runs per innings?\n7. The average of 6 numbers is 30. One more number, 42, is added. What is the total of all 7 numbers?",
+  "output": {
+    "expressions": [
+      "(45+62+18+71+34)/5",
+      "(3+1+4+0+2+5+1+4)/8",
+      "(20+20+40)/3",
+      "(38*6+66)/7",
+      "24*11-21*10",
+      "35*10-32*9",
+      "30*6+42"
+    ],
+    "note": "All seven questions were straightforward average problems and each was turned into a single expression."
+  }
+}

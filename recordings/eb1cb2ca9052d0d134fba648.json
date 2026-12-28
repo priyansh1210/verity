@@ -1,0 +1,10 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-28",
+  "ms": 3545,
+  "prompt": "1. There were 1250 passengers at a railway station. Of them, 36% boarded an express train and the rest stayed at the station. How many passengers stayed at the station? Give your answer as a number of passengers.\nAnswer: 800\n2. The fare from one station to another rose from ₹240 to ₹276. By what percentage did the fare increase? Give your answer in per cent.\nAnswer: 15\n3. On Sunday, 80 trains arrived at a railway station, and 85% of them arrived on time. How many trains did not arrive on time? Give your answer as a number of trains.\nAnswer: 12\n4. The full fare for a train journey is ₹450. Meena gets a discount of 40% on the full fare. How much does Meena pay for her ticket? Give your answer in rupees.\nAnswer: 270\n5. A tea stall on a platform sold 350 cups of tea on Monday. On Tuesday it sold 20% more cups than on Monday, and on Wednesday it sold 10% fewer cups than on Tuesday. How many cups did it sell on Wednesday? Give your answer as a number of cups.\nAnswer: 378\n6. In a train coach, 63 seats are occupied. These are 87.5% of all the seats in the coach. How many seats does the coach have altogether? Give your answer as a number of seats.\nAnswer: 72",
+  "output": {
+    "impossible": [],
+    "note": "A clear, consistent percentages sheet with a railway theme, and every answer is believable in real life."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-28",
+  "ms": 9323,
+  "prompt": "Topic: percentages\nTheme: Buying and selling at a flower market\nNumber of questions: 6",
+  "output": {
+    "accept": true,
+    "note": "Percentage word problems about a flower market are suitable for Class 7 students, so I wrote six distinct questions.",
+    "questions": [
+      {
+        "text": "Ravi buys 30 marigold garlands for a total of ₹400. He sells all of them at a profit of 25% on his cost. What is his total selling price? Give your answer in rupees.",
+        "answer": 500
+      },
+      {
+        "text": "A jasmine bundle costs the seller ₹80 to prepare. The seller adds 15% of the cost to set the selling price. What is the selling price of one bundle? Give your answer in rupees.",
+        "answer": 92
+      },
+      {
+        "text": "A rose bouquet is marked at ₹250. During a festival, the shop gives a discount of 12% on the marked price. What is the amount of discount? Give your answer in rupees.",
+        "answer": 30
+      },
+      {
+        "text": "A seller buys 400 roses at the flower market. Before she can sell them, 12.5% of the roses wilt and cannot be sold. How many roses wilt? Give your answer in number of roses.",
+        "answer": 50
+      },
+      {
+        "text": "The price of a dozen lilies rose from ₹300 to ₹360 over one month. Find the percentage increase in the price. Give your answer in percent.",
+        "answer": 20
+      },
+      {
+        "text": "A flower vendor earns a commission of 8% on her total sales. One day her total sales are ₹15,000. What is her commission for that day? Give your answer in rupees.",
+        "answer": 1200
+      }
+    ]
+  }
+}

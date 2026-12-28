@@ -1,0 +1,14 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2698,
+  "prompt": "1. A bus drives at 20 km per hour for 2.5 hours. How many kilometres does it travel?\n2. Which planet is the largest in our solar system? Choices: (1) Saturn (2) Jupiter (3) Neptune (4) Earth\n3. Ishaan scored 70% in a test marked out of 800. How many marks did they get?",
+  "output": {
+    "expressions": [
+      "20*2.5",
+      "2",
+      "800*70/100"
+    ],
+    "note": "All three questions were straightforward to answer."
+  }
+}

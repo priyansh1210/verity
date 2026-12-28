@@ -1,0 +1,16 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-28",
+  "ms": 2964,
+  "prompt": "1. At a kite festival in Ahmedabad, 1,250 people came to watch the flying. 36% of these visitors flew a kite of their own. How many visitors flew their own kite? Answer in people.\n2. A kite shop had 480 kites in stock on the first day of the festival. On that day, 17.5% of the kites were sold. How many kites were sold on the first day? Answer in kites.\n3. A club had 300 members and grew by 50%. How many members does it have now?\n4. A colourful kite is labelled at 85 rupees. During the festival, the shopkeeper gives a 15% discount on this kite. What is the price of the kite after the discount? Answer in rupees.\n5. Arjun scored 50% in a test marked out of 900. How many marks did they get?",
+  "output": {
+    "expressions": [
+      "1250 * 36 / 100",
+      "480 * 17.5 / 100",
+      "300 * (100 + 50) / 100",
+      "85 * (100 - 15) / 100",
+      "900 * 50 / 100"
+    ],
+    "note": "All five were straightforward percentage questions, and each one had a clear expression."
+  }
+}

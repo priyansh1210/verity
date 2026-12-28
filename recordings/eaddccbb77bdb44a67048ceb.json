@@ -1,0 +1,24 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 5356,
+  "prompt": "Topic: averages\nTheme: a village fair\nNumber of questions: 3",
+  "output": {
+    "accept": true,
+    "note": "Averages at a village fair is a child-friendly topic that suits Class 7 well.",
+    "questions": [
+      {
+        "text": "At a village fair, Meena's sugarcane juice stall earned ₹850, ₹920, ₹780, ₹1010 and ₹940 over five days. What were the average daily earnings of the stall, in rupees?",
+        "answer": 900
+      },
+      {
+        "text": "The average number of tickets sold per day at a village fair over 4 days was 365. On the first three days, 320, 410 and 345 tickets were sold. How many tickets were sold on the fourth day? Give your answer as a number of tickets.",
+        "answer": 385
+      },
+      {
+        "text": "At a village fair, 12 children and 8 adults are riding the giant wheel. The average age of the children is 11 years and the average age of the adults is 31 years. What is the average age of all 20 riders, in years?",
+        "answer": 19
+      }
+    ]
+  }
+}

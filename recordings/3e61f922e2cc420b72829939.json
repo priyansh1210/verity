@@ -1,0 +1,16 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2870,
+  "prompt": "1. A school canteen sells samosas at ₹12 each and glasses of lemonade at ₹15 each. During the lunch break it sold 45 samosas and 32 glasses of lemonade. How much money, in rupees, did the canteen collect from these sales?\n2. The canteen cook uses 3/4 kg of flour to make one batch of 20 puris. All puris are of the same size. How many kilograms of flour are needed to make 140 puris?\n3. Zoya thinks of a number, multiplies it by 9 and adds 40. The result is 121. What is the number?\n4. A vegetable sandwich in the school canteen costs ₹40. On Friday the canteen gives a discount of 15% on each sandwich. Meera buys 3 sandwiches on Friday and pays with a ₹200 note. How much change, in rupees, should she get back?\n5. A triangle has a base of 4 cm and a height of 3 cm. What is its area in square centimetres?",
+  "output": {
+    "expressions": [
+      "45*12+32*15",
+      "140/20*3/4",
+      "(121-40)/9",
+      "200-3*40*(100-15)/100",
+      "4*3/2"
+    ],
+    "note": "All five questions were straightforward to turn into expressions."
+  }
+}

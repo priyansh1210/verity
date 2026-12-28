@@ -1,0 +1,9 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-28",
+  "ms": 3937,
+  "prompt": "Of the 1,842 fans who entered through Gate 3, 36% bought food from the stalls. How many fans bought food? Give your answer as a number of fans.\nYour answer: 663.12",
+  "output": {
+    "statement": "You're right: 663.12 can't be a count of fans, since people come in whole numbers. 36% of 1,842 is exactly 663.12, so the closest whole-fan answer is 663 (663 is approximate because the 36% figure is rounded)."
+  }
+}

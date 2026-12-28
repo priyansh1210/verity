@@ -1,0 +1,14 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-28",
+  "ms": 2228,
+  "prompt": "1. At a kite festival in Ahmedabad, 1,250 people came to watch the flying. 36% of these visitors flew a kite of their own. How many visitors flew their own kite? Answer in people.\n2. A kite shop had 480 kites in stock on the first day of the festival. On that day, 17.5% of the kites were sold. How many kites were sold on the first day? Answer in kites.\n3. A colourful kite is labelled at 85 rupees. During the festival, the shopkeeper gives a 15% discount on this kite. What is the price of the kite after the discount? Answer in rupees.",
+  "output": {
+    "expressions": [
+      "1250 * 36 / 100",
+      "480 * 17.5 / 100",
+      "85 * (1 - 15 / 100)"
+    ],
+    "note": "Wrote one expression for each of the three word problems and returned them in order."
+  }
+}

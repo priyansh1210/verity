@@ -1,0 +1,10 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-28",
+  "ms": 3455,
+  "prompt": "The newcomer passed 2 of the 2 tests it took and has 44 trust. You have 50 trust, and need 40 to be hired.",
+  "output": {
+    "back": true,
+    "reason": "The newcomer passed both of its tests and already holds 44 trust, so its record supports the risk of staking 10 of my own trust."
+  }
+}

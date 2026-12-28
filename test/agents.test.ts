@@ -4,9 +4,9 @@ import { ownMistakes, planner, withinLimits, writer } from '../src/agents.ts';
 import { twice } from '../src/brain.ts';
 import { CallFailed, type Call } from '../src/client.ts';
 
-// Everything Claude says in these tests is a recording of a real answer. After changing a prompt, run them once with VOUCH_RECORD=1.
-const mode = process.env.VOUCH_RECORD ? 'record' : 'recorded', signal = () => AbortSignal.timeout(process.env.VOUCH_RECORD ? 170_000 : 8_000);
-process.env.VOUCH_FAST = '1';
+// Everything Claude says in these tests is a recording of a real answer. After changing a prompt, run them once with VERITY_RECORD=1.
+const mode = process.env.VERITY_RECORD ? 'record' : 'recorded', signal = () => AbortSignal.timeout(process.env.VERITY_RECORD ? 170_000 : 8_000);
+process.env.VERITY_FAST = '1';
 
 test('a writer finds the wrong answers in its own work, in maths and in a quiz', async () => {
   const work = [{ text: 'A pen costs ₹12. How many rupees do 5 pens cost?', answer: 60 }, { text: 'A shirt at ₹400 is sold at 10% off. What is the price in rupees?', answer: 361 },

@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 3303,
+  "prompt": "1. trust 44, 0 jobs done\n2. trust 44, 0 jobs done",
+  "output": {
+    "why": "Both options look identical (trust above the bar, no jobs yet, no backing mentioned), so I pick it as a coin-flip choice to give a newcomer a chance, with the blind check protecting quality.",
+    "choice": 1
+  }
+}

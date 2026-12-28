@@ -1,0 +1,14 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-28",
+  "ms": 2224,
+  "prompt": "1. At a village fair, 1,842 visitors walked through the gate in one day. The organisers found that 36% of these visitors bought a sweet from the halwai's stall. How many visitors bought a sweet? Give your answer in number of visitors.\n2. A Ferris wheel at the village fair sold 1,046 tickets in the evening. Of these, 12.5% were tickets for children. How many child tickets were sold? Give your answer in number of tickets.\n3. On Saturday, a jalebi stall at the village fair sold 764 jalebis. On Sunday, the stall sold 15.5% more jalebis than it did on Saturday. How many jalebis did the stall sell on Sunday? Give your answer in number of jalebis.",
+  "output": {
+    "expressions": [
+      "1842 * 36 / 100",
+      "1046 * 12.5 / 100",
+      "764 * (1 + 15.5 / 100)"
+    ],
+    "note": "Wrote one expression for each of the three percentage problems, without evaluating them."
+  }
+}

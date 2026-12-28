@@ -268,7 +268,7 @@ test('stop reaches the court: a stopped agent or a paused network can do none of
 });
 
 test('the log alone rebuilds cases, tests, vouches and scores', () => {
-  const file = joinPath(mkdtempSync(joinPath(tmpdir(), 'vouch-')), 'log.jsonl'), t = court(undefined, file);
+  const file = joinPath(mkdtempSync(joinPath(tmpdir(), 'verity-')), 'log.jsonl'), t = court(undefined, file);
   const nova = t.trust(t.join('nova', [skill]), skill, 45);
   t.hub.vouch(t.pen, { agent: nova.id, skill, reason });
   const c = t.uphold(t.worksheet([BROKEN, ...FINE], nova));
@@ -279,4 +279,22 @@ test('the log alone rebuilds cases, tests, vouches and scores', () => {
   const rebuilt = new RecallHub({ seed: 'test', file }).restore();
   assert.deepEqual(JSON.parse(JSON.stringify(rebuilt.view())), JSON.parse(JSON.stringify(t.hub.view())));
   assert.deepEqual(scores(rebuilt), scores(t.hub));
+});
+
+test('an auditor is not asked to read a sheet if its owner wrote any part of it, even one of several', () => {
+  const t = court(), { hub, boss, pen } = t, over = { ownerKeys: newKeys(), owner: 'Both Sides' };
+  const mate = t.trust(t.join('mate', [skill], over), skill, 50), biased = t.checker('biased', over), neutral = t.pool[0];
+  const goal = hub.jobs.get(hub.postGoal('two parts').id)!;
+  hub.answer(boss, goal.id, { accept: true, reason });
+  const children = [pen, mate].map((writer, i) => {
+    const questions = [...FINE.map((q) => ({ ...q, text: `${q.text} Part ${i}.` })), { text: `Spare ${i}?`, answer: 1 }];
+    const { id } = hub.hire(boss, { worker: writer.id, skill, count: questions.length, theme: 'x', parent: goal.id, reason });
+    hub.answer(writer, id, { accept: true, reason });
+    t.deliver(writer, id, questions);
+    t.pass(hub.jobs.get(id)!);
+    return id;
+  });
+  hub.deliver(boss, goal.id, { work: { children, title: 'Two parts' }, via: 'none', reason });
+  const asked = (a: Agent) => (hub.inbox(a) as any).audits.map((x: any) => x.job);
+  assert.deepEqual([asked(neutral), asked(biased)], [[goal.id], []]);
 });

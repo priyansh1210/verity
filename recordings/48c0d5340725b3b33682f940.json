@@ -1,0 +1,18 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2790,
+  "prompt": "1. Ravi scored 45, 60, 12 and 83 runs in four innings. What was his average number of runs per innings? Give your answer in runs.\n2. In four matches, Meena took 2, 5, 1 and 4 wickets. What was her average number of wickets per match? Give your answer in wickets.\n3. A team scored 186 runs in a 30-over innings. Find the average number of runs scored per over. Give your answer in runs per over.\n4. A team of five batsmen has an average score of 38 runs. Four of them scored 25, 41, 52 and 30 runs. How many runs did the fifth batsman score? Give your answer in runs.\n5. A cricketer's average score over 8 innings is 37.5 runs. Find his total runs scored in those 8 innings. Give your answer in runs.\n6. The average weight of 3 parcels is 70 kg. What is their total weight in kg?\n7. The average weight of 3 parcels is 60 kg. What is their total weight in kg?",
+  "output": {
+    "expressions": [
+      "(45+60+12+83)/4",
+      "(2+5+1+4)/4",
+      "186/30",
+      "38*5-(25+41+52+30)",
+      "37.5*8",
+      "70*3",
+      "60*3"
+    ],
+    "note": "All seven were straightforward average and total problems, each turned into a single expression."
+  }
+}

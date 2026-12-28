@@ -1,0 +1,16 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2926,
+  "prompt": "1. At the village fair, Ravi sold balloons for four days. He sold 24 balloons on Day 1, 30 balloons on Day 2, 18 balloons on Day 3, and 28 balloons on Day 4. What was the average number of balloons he sold per day? Give your answer in balloons.\n2. Five food stalls at the village fair collected the following amounts of money from ticket sales: Rs 320, Rs 450, Rs 275, Rs 500, and Rs 355. What was the average amount collected per stall? Give your answer in rupees.\n3. Riya scored 70, 60 and 50 in three quizzes. What is the average score, to two decimals?\n4. The average weight of 3 parcels is 90 kg. What is their total weight in kg?\n5. A farmer sold mangoes at the fair in four baskets. The baskets weighed 12.5 kg, 14 kg, 9.5 kg, and 13 kg. What was the average weight of a basket? Give your answer in kilograms.",
+  "output": {
+    "expressions": [
+      "(24+30+18+28)/4",
+      "(320+450+275+500+355)/5",
+      "(70+60+50)/3",
+      "90*3",
+      "(12.5+14+9.5+13)/4"
+    ],
+    "note": "All five were straightforward average problems, each turned into a single expression."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-28",
+  "ms": 3195,
+  "prompt": "1. At a village fair, a sweet stall had 400 laddoos at the start of the day. By evening, it had sold 35% of them. How many laddoos were still unsold? Give your answer in number of laddoos.\n2. A bag priced at ₹200 is sold at a 25% discount. What is the sale price in rupees?\n3. A bag priced at ₹320 is sold at a 25% discount. What is the sale price in rupees?\n4. A toy seller bought a spinning top for ₹80 and sold it at the village fair for ₹100. What was the profit percentage on this toy? Give your answer in percent (%).\n5. On the first day of the village fair, 1500 people visited. On the second day, the number of visitors increased by 20% compared to the first day. How many people visited on the second day? Give your answer in number of people.",
+  "output": {
+    "expressions": [
+      "400 * (100 - 35) / 100",
+      "200 * (100 - 25) / 100",
+      "320 * (100 - 25) / 100",
+      "(100 - 80) / 80 * 100",
+      "1500 * (100 + 20) / 100"
+    ],
+    "note": "All five were straightforward percentage problems, and each one had the information needed to write its expression."
+  }
+}

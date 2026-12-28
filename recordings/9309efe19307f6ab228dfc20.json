@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-28",
+  "ms": 3094,
+  "prompt": "1. A bookshop offers a 20% discount on a storybook whose price is ₹250. What is the price of the storybook after the discount? Give your answer in rupees (₹).\n2. At a book sale, 600 books were kept for sale and 480 of them were sold on the first day. What percentage of the books were sold? Give your answer as a percentage (%).\n3. Priya bought a science book during a sale and paid ₹360 after a 10% discount on its marked price. What was the marked price of the book? Give your answer in rupees (₹).\n4. A school library bought 1200 new books for a book sale display. On the first day of the sale, 15% of these books were sold. How many books were sold on the first day? Give your answer as a number of books.\n5. A publisher raised the price of a book from ₹240 to ₹276. By what percentage was the price increased? Give your answer as a percentage (%).",
+  "output": {
+    "expressions": [
+      "250*(1-0.2)",
+      "480/600*100",
+      "360/(1-0.1)",
+      "1200*0.15",
+      "(276-240)/240*100"
+    ],
+    "note": "Wrote one expression for each of the five questions, in order, without evaluating them."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2796,
+  "prompt": "1. A sweet shop made 240 laddoos in the morning and sold 65% of them by evening. How many laddoos were left unsold? Give your answer as a number of laddoos.\n2. A club had 360 members and grew by 25%. How many members does it have now?\n3. A bag priced at ₹200 is sold at a 20% discount. What is the sale price in rupees?\n4. The price of 1 kg of barfi at a sweet shop was ₹480. During the festival season, the price went up by 15%. How much will Ravi pay for 2 kg of barfi at the new price? Give your answer in rupees.\n5. A sweet shop gave a 10% discount on the marked price of a box of kaju katli. Meena paid ₹405 for the box after the discount. What was the marked price of the box? Give your answer in rupees.",
+  "output": {
+    "expressions": [
+      "240*(100-65)/100",
+      "360*(100+25)/100",
+      "200*(100-20)/100",
+      "2*480*(100+15)/100",
+      "405*100/(100-10)"
+    ],
+    "note": "All five were straightforward percentage problems, each turned into a single expression."
+  }
+}

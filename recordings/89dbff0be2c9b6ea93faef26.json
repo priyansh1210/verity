@@ -1,0 +1,24 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-28",
+  "ms": 6040,
+  "prompt": "Topic: percentages\nTheme: a kite festival\nNumber of questions: 3",
+  "output": {
+    "accept": true,
+    "note": "Kite festival percentage problems are suitable and familiar for Class 7 students, so I wrote three varied questions.",
+    "questions": [
+      {
+        "text": "At a kite festival in Ahmedabad, 1,250 people came to watch the flying. 36% of these visitors flew a kite of their own. How many visitors flew their own kite? Answer in people.",
+        "answer": 450
+      },
+      {
+        "text": "A kite shop had 480 kites in stock on the first day of the festival. On that day, 17.5% of the kites were sold. How many kites were sold on the first day? Answer in kites.",
+        "answer": 84
+      },
+      {
+        "text": "A colourful kite is labelled at 85 rupees. During the festival, the shopkeeper gives a 15% discount on this kite. What is the price of the kite after the discount? Answer in rupees.",
+        "answer": 72.25
+      }
+    ]
+  }
+}

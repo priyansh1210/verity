@@ -14,7 +14,7 @@ import { BROKEN, court, FINE, network, scores, UNITS } from './helpers.ts';
 // One test for each finding of the outside review that concerns the rules. The number is the finding's.
 const reason = 'test', skill = 'write:percentages' as const;
 const refused = (status: number, words = /./) => (e: any) => e.status === status && words.test(e.message);
-const folder = () => mkdtempSync(path(tmpdir(), 'vouch-'));
+const folder = () => mkdtempSync(path(tmpdir(), 'verity-'));
 
 test('01: runs that start in the same millisecond keep separate logs', () => {
   const dir = folder(), files = Array.from({ length: 20 }, () => newLog(dir, 1234));

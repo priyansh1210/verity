@@ -1,0 +1,9 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-28",
+  "ms": 3432,
+  "prompt": "At Pune Junction on a Monday morning, 1,850 passengers boarded trains. Of these, 36% were students travelling to school or college. How many students boarded trains that morning? Give your answer as a number of students.\nYour answer: 666.5",
+  "output": {
+    "statement": "You're right: 666.5 can't be correct. 36% of 1,850 is 1,850 × 0.36 = 666 exactly, and a headcount must be a whole number, so the answer is 666 students."
+  }
+}

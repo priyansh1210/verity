@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2549,
+  "prompt": "Subject: percentages, A book sale: discounts, prices and books sold\n1. At a book sale, a storybook has a marked price of ₹250. The shop gives a discount of 12% on the marked price. How much does Meena pay for the book, in rupees?\n2. A stall had 480 books at the start of a book sale. It sold 35% of them on the first day. How many books were left unsold at the end of the first day? Give your answer as a number of books.\n3. During a book sale, Arjun paid ₹272 for an atlas after getting a discount of 15% on its marked price. What was the marked price of the atlas, in rupees?\n4. A bookshop sold 120 books on Saturday and 150 books on Sunday. By what percentage did the number of books sold increase from Saturday to Sunday? Give your answer in per cent.\n5. A dictionary has a marked price of ₹500. At a book sale, it is first given a discount of 20%, and then a further discount of 10% is given on the reduced price. What is the final selling price of the dictionary, in rupees?",
+  "output": {
+    "good": true,
+    "comment": "All five questions are about percentages in a book sale context (discounts, prices and books sold) and are suitably pitched for class 7."
+  }
+}

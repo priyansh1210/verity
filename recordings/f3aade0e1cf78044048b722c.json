@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2813,
+  "prompt": "1. trust 44, 0 jobs done, backed\n2. trust 56, 2 jobs done\n3. trust 53, 1 jobs done",
+  "output": {
+    "why": "It is backed and already above the hiring bar, so giving it a first job is a worthwhile way to grow the pool of good writers, and blind solving protects quality.",
+    "choice": 1
+  }
+}

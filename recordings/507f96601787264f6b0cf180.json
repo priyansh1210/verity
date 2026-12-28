@@ -1,0 +1,14 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-28",
+  "ms": 2707,
+  "prompt": "1. A rectangular garden is 50 m long and 2 m wide. How many metres of fence go all the way around it?\n2. Which organ pumps blood around the human body? Choices: (1) The liver (2) The lungs (3) The heart (4) The stomach\n3. A club had 120 members and grew by 10%. How many members does it have now?",
+  "output": {
+    "expressions": [
+      "2 * (50 + 2)",
+      "3",
+      "120 * (1 + 10 / 100)"
+    ],
+    "note": "All three questions were clear and straightforward to answer."
+  }
+}

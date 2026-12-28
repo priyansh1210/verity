@@ -1,0 +1,18 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 3120,
+  "prompt": "1. At a book sale, a storybook has a marked price of ₹250. The shop gives a discount of 12% on the marked price. How much does Meena pay for the book, in rupees?\n2. Dev scored 50% in a test marked out of 500. How many marks did they get?\n3. Ishaan scored 40% in a test marked out of 700. How many marks did they get?\n4. A stall had 480 books at the start of a book sale. It sold 35% of them on the first day. How many books were left unsold at the end of the first day? Give your answer as a number of books.\n5. During a book sale, Arjun paid ₹272 for an atlas after getting a discount of 15% on its marked price. What was the marked price of the atlas, in rupees?\n6. A bookshop sold 120 books on Saturday and 150 books on Sunday. By what percentage did the number of books sold increase from Saturday to Sunday? Give your answer in per cent.\n7. A dictionary has a marked price of ₹500. At a book sale, it is first given a discount of 20%, and then a further discount of 10% is given on the reduced price. What is the final selling price of the dictionary, in rupees?",
+  "output": {
+    "expressions": [
+      "250*(100-12)/100",
+      "500*50/100",
+      "700*40/100",
+      "480*(100-35)/100",
+      "272*100/(100-15)",
+      "(150-120)*100/120",
+      "500*(100-20)/100*(100-10)/100"
+    ],
+    "note": "All seven questions were straightforward percentage problems, each turned into a single expression."
+  }
+}

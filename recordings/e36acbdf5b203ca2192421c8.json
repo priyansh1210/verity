@@ -1,0 +1,16 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2705,
+  "prompt": "1. At a village fair, Meena's stall had 250 balloons in the morning. By evening, she had sold 68% of them. How many balloons were left unsold?\n2. Ishaan scored 40% in a test marked out of 300. How many marks did they get?\n3. A ride on the giant wheel at the village fair cost ₹40 last year. This year it costs ₹46. By what per cent has the price of a ride increased? Give your answer as a percentage.\n4. Of all the people who visited a village fair on Sunday, 45% were women, 35% were men and the rest were children. If 240 children visited the fair, how many people visited it altogether?\n5. A bag priced at ₹360 is sold at a 20% discount. What is the sale price in rupees?",
+  "output": {
+    "expressions": [
+      "250*(100-68)/100",
+      "300*40/100",
+      "(46-40)/40*100",
+      "240/((100-45-35)/100)",
+      "360*(100-20)/100"
+    ],
+    "note": "All five were straightforward percentage problems, each turned into a single expression."
+  }
+}

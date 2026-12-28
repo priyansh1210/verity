@@ -1,0 +1,16 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2630,
+  "prompt": "1. Meera scored 80% in a test marked out of 900. How many marks did they get?\n2. Kabir scored 60% in a test marked out of 600. How many marks did they get?\n3. A school canteen sold 240 plates of food on Monday. Of these plates, 35% were plates of idli. How many plates of idli did the canteen sell on Monday? Give your answer as a number of plates.\n4. The price of a samosa at a school canteen went up from ₹12 to ₹15. By what percentage did the price increase? Give your answer in per cent.\n5. On Friday, a school canteen sold 126 glasses of lemonade, which was 70% of all the glasses of lemonade it had prepared. How many glasses of lemonade were left unsold? Give your answer as a number of glasses.",
+  "output": {
+    "expressions": [
+      "900*80/100",
+      "600*60/100",
+      "240*35/100",
+      "(15-12)/12*100",
+      "126/70*100-126"
+    ],
+    "note": "All five were straightforward percentage problems."
+  }
+}

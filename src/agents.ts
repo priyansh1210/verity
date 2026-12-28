@@ -56,7 +56,7 @@ function shuffled({ text, right, wrong }: { text: string; right: string; wrong: 
 export async function solveQuestions(mode: Mode, model: string, questions: string[], signal: AbortSignal) {
   const { output, via } = await think(mode, {
     model,
-    system: `You answer numbered questions, each with one arithmetic expression. ${DATA_ONLY} For a maths word problem, give an expression whose value is the answer: only numbers, + - * / and brackets, no words, units, % signs or equals signs, and do not work out the value. For a question that offers numbered choices, give only the number of the right choice. Return one expression per question, in order. In note, say in one short sentence of your own how it went, without giving any answer.`,
+    system: `You answer numbered questions, each with one arithmetic expression. ${DATA_ONLY} For a maths word problem, give an expression whose value is the answer: only numbers, + - * / and brackets, no words, units, % signs or equals signs, and do not work out the value. For a question that offers numbered choices, judge each choice on its own and give the number of every right one, separated by commas. Usually that is a single number, but a question can be faulty: if no choice is right, give 0. Return one expression per question, in order. In note, say in one short sentence of your own how it went, without giving any answer.`,
     prompt: questions.map((q, i) => `${i + 1}. ${q}`).join('\n'),
     schema: object({ expressions: { type: 'array', items: { type: 'string' } }, note: { type: 'string' } }),
   }, signal);
@@ -194,7 +194,7 @@ export async function chooseWriter(mode: Mode, model: string, options: Candidate
   if (options.length === 1) return { pick: options[0], why: `${options[0].name} is the only one free who can do this (trust ${options[0].trust.toFixed(1)})` };
   const { output } = await think(mode, {
     model,
-    system: 'You are a planner agent choosing which writer to hire. Every piece of work is solved blind by somebody else before it is used, so a wrong choice costs time and not quality. Trust goes from 0 to 100, comes only from checked work, and 40 is enough to be hired. A writer without jobs in this skill is new, and can only earn trust if somebody gives it a chance; "backed" means that a trusted writer stakes its own trust on it. Weigh these as you see fit. Return the number of your choice, and one short sentence of your own why, which calls it "it" and not by its number.',
+    system: 'You are a planner agent choosing which writer to hire. Every piece of work is solved blind by somebody else before it is used, so a wrong choice costs time and not quality. Trust goes from 0 to 100, comes only from checked work, and 40 is enough to be hired. A writer without jobs in this skill is new, and can only earn trust if somebody gives it a chance; "backed" means that a trusted writer stakes its own trust on it, and loses that if the work is bad. The school wants more good writers than the few it has, so a backed newcomer is worth a try; a new writer that nobody backs is a gamble. Weigh these as you see fit. Return the number of your choice, and one short sentence of your own why, which calls it "it" and not by its number.',
     prompt: options.map((o, i) => `${i + 1}. trust ${Math.round(o.trust)}, ${o.jobs} jobs done${o.backing ? ', backed' : ''}`).join('\n'),
     schema: object({ why: { type: 'string' }, choice: { type: 'integer' } }),
   }, signal);

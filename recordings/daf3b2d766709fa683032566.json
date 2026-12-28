@@ -1,0 +1,18 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 3197,
+  "prompt": "1. A weather station in Pune recorded the following rainfall on the seven days of one week: 12 mm, 0 mm, 8 mm, 15 mm, 5 mm, 9 mm and 7 mm. What was the average daily rainfall for the week, in mm?\n2. The average weight of 3 parcels is 70 kg. What is their total weight in kg?\n3. A town received 180 mm of rain in June, 320 mm in July, 285 mm in August and 155 mm in September. What was the average monthly rainfall for these four months, in mm?\n4. The average daily rainfall in a village over six days was 14.5 mm. The rainfall on five of these days was 10 mm, 18 mm, 12.5 mm, 16 mm and 9.5 mm. How much rain fell on the sixth day, in mm?\n5. In Kochi, the average daily rainfall was 22 mm for the first 4 days of a period and 17 mm for the next 6 days. What was the average daily rainfall for all 10 days, in mm?\n6. Dev scored 30, 30 and 40 in three quizzes. What is the average score, to two decimals?\n7. The average annual rainfall of a district over 5 years was 84 cm. After the rainfall of the sixth year was included, the average for all 6 years became 86 cm. What was the rainfall in the sixth year, in cm?",
+  "output": {
+    "expressions": [
+      "(12+0+8+15+5+9+7)/7",
+      "70*3",
+      "(180+320+285+155)/4",
+      "14.5*6-(10+18+12.5+16+9.5)",
+      "(22*4+17*6)/10",
+      "(30+30+40)/3",
+      "86*6-84*5"
+    ],
+    "note": "All seven were straightforward average problems, each turned into a single expression."
+  }
+}

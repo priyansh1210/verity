@@ -1,0 +1,16 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2784,
+  "prompt": "1. A samosa in the school canteen usually costs ₹20. During exam week, the canteen gives a 15% discount on every samosa. What is the discounted price of one samosa in rupees?\n2. Anika scored 80% in a test marked out of 300. How many marks did they get?\n3. On a particular day, 150 students bought lunch from the school canteen. Of these students, 36% chose vegetable pulao. How many students chose vegetable pulao? Give your answer as a number of students.\n4. The canteen buys the ingredients for one glass of lemon juice for ₹32 and sells the glass for ₹40. What is the profit as a percentage of the cost price? Give your answer in percent.\n5. A bag priced at ₹80 is sold at a 25% discount. What is the sale price in rupees?",
+  "output": {
+    "expressions": [
+      "20*(100-15)/100",
+      "300*80/100",
+      "150*36/100",
+      "(40-32)/32*100",
+      "80*(100-25)/100"
+    ],
+    "note": "All five were straightforward percentage problems, each written as a single expression."
+  }
+}

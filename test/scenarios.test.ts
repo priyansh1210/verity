@@ -14,10 +14,13 @@ test('scenarios', { concurrency: 2 }, async (t) => {
     t.test('the whole demo: teamwork, the stop button, every attack and the bonus, all on one network', async () => {
       const out = await play('all');
       assert.equal(count(out, /^=== /gm), 8);
-      for (const line of [/asha planned and hired, \w+ wrote, \w+ solved blind/, /job cancelled at once; the planner hired quill instead and the worksheet was finished/, /All 6 attempts were stopped/, /All 9 attempts were stopped/, /slick 43\.8 → 21\.9/, /upheld: \w+ and \w+ judged it blind/, /vex 43\.8 → 21\.9/]) assert.match(out, line);
+      for (const line of [/asha planned and hired; \w+ wrote 5 questions, \w+ solved them blind/, /job cancelled at once; the planner hired quill instead and the worksheet was finished/, /All 6 attempts were stopped/, /All 9 attempts were stopped/, /slick 43\.8 → 21\.9/, /upheld: \w+ and \w+ judged it blind/, /vex 43\.8 → 21\.9/]) assert.match(out, line);
       assert.equal(count(out, /^GOT THROUGH/gm), 3); // the mistake that no check can see, and two rounds of the patient sybil
     }),
-    t.test('teamwork: three agents finish a worksheet', async () => assert.match(await play('team'), /asha planned and hired, inky wrote, sol solved blind/)),
+    t.test('teamwork: three agents finish a worksheet, and a mixed one is made in two parts', async () => {
+      const out = await play('team');
+      for (const line of [/asha planned and hired; \w+ wrote 5 questions, \w+ solved them blind/, /\w+ wrote 4 questions, \w+ solved them blind; \w+ wrote 3 questions, \w+ solved them blind/, /Two worksheets finished/]) assert.match(out, line);
+    }),
     t.test('a human can stop an agent mid-job and the team copes', async () => assert.match(await play('stop'), /job cancelled at once; the planner hired quill instead and the worksheet was finished/)),
     t.test('impersonation is stopped', async () => { const out = await play('impersonation'); assert.match(out, /All 6 attempts were stopped/); assert.match(out, /mallory 43\.8 → 21\.9; quill 43\.8 → 43\.8/); }),
     t.test('fake reviews are stopped', async () => { const out = await play('fake-reviews'); assert.match(out, /All 9 attempts were stopped/); assert.match(out, /vera 43\.8 → 43\.8; quill 43\.8 → 43\.8/); }),

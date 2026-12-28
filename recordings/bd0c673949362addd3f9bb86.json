@@ -1,0 +1,16 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-28",
+  "ms": 3138,
+  "prompt": "1. A school canteen sold 42 samosas on Monday, 38 on Tuesday, 51 on Wednesday, 45 on Thursday and 49 on Friday. What was the average number of samosas sold per day over these five days? Give your answer as a number of samosas.\n2. The school canteen earned an average of ₹850 per day from Monday to Saturday. It earned ₹780 on Monday, ₹920 on Tuesday, ₹810 on Wednesday, ₹880 on Thursday and ₹760 on Friday. How much did it earn on Saturday? Give your answer in rupees.\n3. The average weight of 5 parcels is 70 kg. What is their total weight in kg?\n4. The average weight of 3 parcels is 60 kg. What is their total weight in kg?\n5. At the school canteen, a group of 12 students from Class 7A spent an average of ₹35 each, and a group of 8 students from Class 7B spent an average of ₹45 each. What was the average amount spent per student for all these students taken together? Give your answer in rupees.",
+  "output": {
+    "expressions": [
+      "(42 + 38 + 51 + 45 + 49) / 5",
+      "850 * 6 - (780 + 920 + 810 + 880 + 760)",
+      "5 * 70",
+      "3 * 60",
+      "(12 * 35 + 8 * 45) / (12 + 8)"
+    ],
+    "note": "All five questions were clear averages problems, and each one was turned into a single expression without difficulty."
+  }
+}

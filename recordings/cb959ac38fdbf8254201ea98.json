@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 4573,
+  "prompt": "1. trust 56, 1 jobs done\n2. trust 56, 1 jobs done\n3. trust 50, 1 jobs done\n4. trust 44, 0 jobs done",
+  "output": {
+    "why": "It clears the hiring bar at 44 despite having no jobs in this skill, and since the work is checked blind, giving it a chance risks only time and could add another good writer.",
+    "choice": 4
+  }
+}

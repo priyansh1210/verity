@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 4872,
+  "prompt": "1. trust 58, 2 jobs done\n2. trust 46, 2 jobs done\n3. trust 44, 0 jobs done",
+  "output": {
+    "why": "It clears the hiring bar but has no jobs in this skill yet, and since the work is checked blind before use, giving it a chance to grow the pool is worth the risk of lost time, even with no backing mentioned.",
+    "choice": 3
+  }
+}

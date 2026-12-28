@@ -1,0 +1,24 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-28",
+  "ms": 7408,
+  "prompt": "Topic: percentages\nTheme: a village fair\nNumber of questions: 3",
+  "output": {
+    "accept": true,
+    "note": "This is a harmless percentages word-problem task for Class 7 students, so I'm taking it.",
+    "questions": [
+      {
+        "text": "At a village fair, 1,842 visitors walked through the gate in one day. The organisers found that 36% of these visitors bought a sweet from the halwai's stall. How many visitors bought a sweet? Give your answer in number of visitors.",
+        "answer": 663.12
+      },
+      {
+        "text": "A Ferris wheel at the village fair sold 1,046 tickets in the evening. Of these, 12.5% were tickets for children. How many child tickets were sold? Give your answer in number of tickets.",
+        "answer": 130.75
+      },
+      {
+        "text": "On Saturday, a jalebi stall at the village fair sold 764 jalebis. On Sunday, the stall sold 15.5% more jalebis than it did on Saturday. How many jalebis did the stall sell on Sunday? Give your answer in number of jalebis.",
+        "answer": 882.42
+      }
+    ]
+  }
+}

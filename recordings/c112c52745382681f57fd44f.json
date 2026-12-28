@@ -1,0 +1,14 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-28",
+  "ms": 2298,
+  "prompt": "1. The canteen at Sunrise Public School served 1,842 students in one week. On Monday, 36% of these students bought a samosa. How many students bought a samosa on Monday? Give your answer in students.\n2. A school canteen prepared 236 glasses of lemon juice for a hot afternoon. By the end of the day, 17.5% of the glasses had been sold after 1 pm. How many glasses of lemon juice were sold after 1 pm? Give your answer in glasses.\n3. A canteen had 412 packets of biscuits in stock at the start of the morning break. In the first hour, 13.5% of these packets were sold. How many packets of biscuits were still unsold after the first hour? Give your answer in packets.",
+  "output": {
+    "expressions": [
+      "1842 * 36 / 100",
+      "236 * 17.5 / 100",
+      "412 * (1 - 13.5 / 100)"
+    ],
+    "note": "Turned each of the three word problems into a percentage expression without evaluating them."
+  }
+}

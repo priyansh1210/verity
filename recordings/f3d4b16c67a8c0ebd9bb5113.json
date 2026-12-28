@@ -1,0 +1,32 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 6492,
+  "prompt": "Topic: averages\nTheme: A cricket team: runs, wickets and scores\nNumber of questions: 5",
+  "output": {
+    "accept": true,
+    "note": "I took this on because cricket scores are a child-friendly and natural way to practise averages.",
+    "questions": [
+      {
+        "text": "Riya scored 45, 62, 18, 71 and 34 runs in five cricket matches. What was her average score, in runs per match?",
+        "answer": 46
+      },
+      {
+        "text": "A school cricket team's bowler took 3, 1, 4, 0, 2, 5, 1 and 4 wickets in eight matches. What was the average number of wickets he took per match?",
+        "answer": 2.5
+      },
+      {
+        "text": "Arjun's average score over 6 innings was 38 runs per innings. He scored 66 runs in his 7th innings. What is his average score over all 7 innings, in runs per innings?",
+        "answer": 42
+      },
+      {
+        "text": "The average score of the 11 players of a cricket team in a match was 24 runs. Without the captain's score, the average of the other 10 players was 21 runs. How many runs did the captain score?",
+        "answer": 54
+      },
+      {
+        "text": "Meera has an average of 32 runs per innings after 9 innings. How many runs must she score in her 10th innings to raise her average to exactly 35 runs per innings?",
+        "answer": 62
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2633,
+  "prompt": "1. What is molten rock called after it reaches the Earth's surface? Choices: (1) Lava (2) Sediment (3) Granite (4) Magma\n2. What is the bowl-shaped hollow at the top of a volcano called? Choices: (1) Plateau (2) Crater (3) Delta (4) Glacier\n3. Barren Island, which has an active volcano, belongs to which part of India? Choices: (1) Lakshadweep (2) Andaman and Nicobar Islands (3) Goa (4) Sikkim\n4. Which of these is a famous volcano in Japan? Choices: (1) Mount Fuji (2) Mount Kilimanjaro (3) Mount Everest (4) Mount Vesuvius\n5. What is a volcano called if it has not erupted for a long time but may erupt again? Choices: (1) Extinct (2) Active (3) Erupting (4) Dormant\n6. Which is the tallest mountain above sea level? Choices: (1) Mount Everest (2) Mont Blanc (3) Kilimanjaro (4) Mount Fuji\n7. In which city is the Taj Mahal? Choices: (1) Agra (2) Jaipur (3) Delhi (4) Lucknow",
+  "output": {
+    "expressions": [
+      "1",
+      "2",
+      "2",
+      "1",
+      "4",
+      "1",
+      "1"
+    ],
+    "note": "All seven questions were straightforward, each with a single correct choice."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2543,
+  "prompt": "1. Two angles of a triangle are 40° and 45°. How many degrees is the third angle?\n2. How many legs does a spider have? Choices: (1) Six (2) Eight (3) Ten (4) Four\n3. A bag priced at ₹320 is sold at a 50% discount. What is the sale price in rupees?",
+  "output": {
+    "expressions": [
+      "180-40-45",
+      "2",
+      "320*(100-50)/100"
+    ],
+    "note": "All three questions were straightforward to set up."
+  }
+}

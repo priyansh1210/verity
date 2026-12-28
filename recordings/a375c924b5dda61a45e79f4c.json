@@ -1,0 +1,16 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-28",
+  "ms": 2949,
+  "prompt": "1. A bag priced at ₹280 is sold at a 10% discount. What is the sale price in rupees?\n2. A club had 480 members and grew by 50%. How many members does it have now?\n3. A train leaving Pune has 1,840 passengers on board. 35% of them are students travelling to college. How many students are on board? Give your answer as a number of people.\n4. A express train has 1,375 passengers in total. 24% of these passengers booked their tickets through a mobile app. How many passengers booked through the app? Give your answer as a number of people.\n5. A train journey covers a total distance of 486.4 km. The train has completed 37.5% of this journey so far. How many kilometres has the train covered up to now? Give your answer in kilometres.",
+  "output": {
+    "expressions": [
+      "280 * (1 - 10 / 100)",
+      "480 * (1 + 50 / 100)",
+      "1840 * 35 / 100",
+      "1375 * 24 / 100",
+      "486.4 * 37.5 / 100"
+    ],
+    "note": "All five were straightforward percentage problems, and each was clear enough to turn into a single expression."
+  }
+}

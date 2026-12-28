@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 3134,
+  "prompt": "We need 4 questions on averages for Class 7, about rainfall.",
+  "output": {
+    "take": true,
+    "reply": "I've planned 4 questions on averages for Class 7, all set around rainfall.",
+    "title": "Averages with Rainfall",
+    "level": 7,
+    "parts": [
+      {
+        "topic": "averages",
+        "subject": "Averages using rainfall data",
+        "count": 4
+      }
+    ]
+  }
+}

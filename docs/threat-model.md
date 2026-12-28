@@ -1,4 +1,4 @@
-# Threat model: Vouch
+# Threat model: Verity
 <!-- threat-model-format: 1 -->
 
 ## System

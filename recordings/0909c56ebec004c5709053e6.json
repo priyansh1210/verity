@@ -1,0 +1,18 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-28",
+  "ms": 3287,
+  "prompt": "1. At Pune Junction on a Monday morning, 1,850 passengers boarded trains. Of these, 36% were students travelling to school or college. How many students boarded trains that morning? Give your answer as a number of students.\n2. A railway booking counter sold 2,400 tickets in one day. 12.5% of these tickets were for the air-conditioned class. How many tickets were sold for the air-conditioned class? Give your answer as a number of tickets.\n3. A train has 1,250 passengers on board. 18% of them are senior citizens. How many senior citizens are on the train? Give your answer as a number of people.\n4. Last year a railway station handled 4,000 passengers per day. This year, the number of passengers per day rose by 7.5%. How many passengers per day does the station handle this year? Give your answer as a number of passengers.\n5. A monthly railway pass normally costs ₹480. During the festival season, the railway reduces the price of the pass by 15%. What is the reduced price of the pass, in rupees?\n6. A goods wagon carries 3,640 kg of parcels. 17.5% of the parcels are marked fragile. How many kilograms of fragile parcels are in the wagon? Give your answer in kg.\n7. A railway station has 376 staff members. 47 of them work as ticket checkers. What percentage of the 376 staff members are ticket checkers? Give your answer in percent.",
+  "output": {
+    "expressions": [
+      "1850*36/100",
+      "2400*12.5/100",
+      "1250*18/100",
+      "4000*(1+7.5/100)",
+      "480*(1-15/100)",
+      "3640*17.5/100",
+      "47/376*100"
+    ],
+    "note": "All seven percentage problems were converted into expressions, with no values worked out."
+  }
+}

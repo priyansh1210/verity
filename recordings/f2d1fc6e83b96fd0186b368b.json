@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 5047,
+  "prompt": "The newcomer passed 2 of the 2 tests it took and has 44 trust. You have 56 trust, and need 40 to be hired.",
+  "output": {
+    "reason": "Two passes out of two is promising but too thin for me to risk 10 points to gain about 2, since that only pays off if its first job succeeds more than about 83% of the time.",
+    "back": false
+  }
+}

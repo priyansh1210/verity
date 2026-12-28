@@ -1,0 +1,17 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-28",
+  "ms": 2989,
+  "prompt": "1. Ravi buys 30 marigold garlands for a total of ₹400. He sells all of them at a profit of 25% on his cost. What is his total selling price? Give your answer in rupees.\n2. A jasmine bundle costs the seller ₹80 to prepare. The seller adds 15% of the cost to set the selling price. What is the selling price of one bundle? Give your answer in rupees.\n3. A rose bouquet is marked at ₹250. During a festival, the shop gives a discount of 12% on the marked price. What is the amount of discount? Give your answer in rupees.\n4. A seller buys 400 roses at the flower market. Before she can sell them, 12.5% of the roses wilt and cannot be sold. How many roses wilt? Give your answer in number of roses.\n5. The price of a dozen lilies rose from ₹300 to ₹360 over one month. Find the percentage increase in the price. Give your answer in percent.\n6. A flower vendor earns a commission of 8% on her total sales. One day her total sales are ₹15,000. What is her commission for that day? Give your answer in rupees.",
+  "output": {
+    "expressions": [
+      "400*(1+25/100)",
+      "80*(1+15/100)",
+      "250*12/100",
+      "400*12.5/100",
+      "(360-300)/300*100",
+      "15000*8/100"
+    ],
+    "note": "Wrote one expression for each of the six questions, in order, without evaluating them."
+  }
+}

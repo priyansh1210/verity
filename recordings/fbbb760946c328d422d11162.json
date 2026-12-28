@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 3252,
+  "prompt": "Please make 6 percentage questions for Class 7 about a railway station.",
+  "output": {
+    "take": true,
+    "reply": "I've planned 6 percentage questions for Class 7, all set around a railway station.",
+    "title": "Percentages at the Railway Station",
+    "level": 7,
+    "parts": [
+      {
+        "topic": "percentages",
+        "subject": "Percentage problems set at a railway station",
+        "count": 6
+      }
+    ]
+  }
+}

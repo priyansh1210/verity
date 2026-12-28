@@ -1,0 +1,14 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2804,
+  "prompt": "1. At a school fair, a food stall prepared 360 samosas and sold 85% of them. How many samosas were left unsold? Give your answer as a number of samosas.\n2. The price of one ride on the giant wheel at a school fair was raised from ₹40 last year to ₹46 this year. By what percentage did the price increase? Give your answer as a percentage.\n3. A class ran a game stall at a school fair. It spent 30% of the money collected on prizes and decorations, and had ₹1750 left. How much money did the stall collect in total? Give your answer in rupees.",
+  "output": {
+    "expressions": [
+      "360*(100-85)/100",
+      "(46-40)/40*100",
+      "1750/(1-30/100)"
+    ],
+    "note": "All three were straightforward percentage problems."
+  }
+}

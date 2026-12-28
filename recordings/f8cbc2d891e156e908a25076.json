@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 3254,
+  "prompt": "We need 5 percentage questions for Class 7 about a cricket stadium.",
+  "output": {
+    "take": true,
+    "reply": "I've planned 5 Class 7 percentage questions, all set around a cricket stadium, such as seating, ticket sales and crowd attendance.",
+    "title": "Percentages at the Cricket Stadium",
+    "level": 7,
+    "parts": [
+      {
+        "topic": "percentages",
+        "subject": "Cricket stadium: seats, tickets and crowd",
+        "count": 5
+      }
+    ]
+  }
+}

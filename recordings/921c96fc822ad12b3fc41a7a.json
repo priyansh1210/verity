@@ -1,0 +1,16 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 3675,
+  "prompt": "1. A school had 260 pencils on Monday and used 15% of them by Friday. How many pencils is that?\n2. Of the 1,842 fans who entered through Gate 3, 36% bought food from the stalls. How many fans bought food? Give your answer as a number of fans.\n3. A farm had 220 metres on Monday and used 15% of them by Friday. How many metres is that?\n4. A farm had 260 hours on Monday and used 12% of them by Friday. How many hours is that?\n5. A farm had 220 tickets on Monday and used 45% of them by Friday. How many tickets is that?",
+  "output": {
+    "whole": [
+      true,
+      true,
+      false,
+      false,
+      true
+    ],
+    "note": "I marked true where the question counts discrete people or things (pencils, fans, tickets) and false where it asks for a measure (metres, hours)."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 3210,
+  "prompt": "We need 5 percentage questions for Class 7 about a flower market.",
+  "output": {
+    "take": true,
+    "reply": "I've planned 5 percentage questions for Class 7, all set in a flower market.",
+    "title": "Percentages at the Flower Market",
+    "level": 7,
+    "parts": [
+      {
+        "topic": "percentages",
+        "subject": "Buying and selling at a flower market",
+        "count": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-28",
+  "ms": 3337,
+  "prompt": "1. A cricket stadium has 40,000 seats. For a match, 65% of the seats are filled, with one person in each filled seat. Of the people seated, 30% are students. How many students are seated in the stadium? Give your answer as a number of students.\nAnswer: 7800\n2. A cricket stadium has 30,000 seats. During a match, 22,500 seats are occupied. What percentage of the seats are empty? Give your answer in per cent.\nAnswer: 25\n3. A ticket for a cricket match cost ₹800 last year. This year its price is 15% higher. What is the price of the ticket this year? Give your answer in rupees.\nAnswer: 920\n4. On Saturday, 25,000 people watched a match at a cricket stadium. On Sunday, 31,000 people watched a match there. By what percentage was Sunday's crowd larger than Saturday's crowd? Give your answer in per cent.\nAnswer: 24\n5. At a cricket match, 12,600 seats are filled, and this is 70% of all the seats in the stadium. How many seats does the stadium have altogether? Give your answer as a number of seats.\nAnswer: 18000",
+  "output": {
+    "impossible": [],
+    "note": "A clear, consistent set of cricket-themed percentage questions with realistic crowd sizes, stadium capacities and ticket prices."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2398,
+  "prompt": "1. What is frozen water called? Choices: (1) Steam (2) Sand (3) Ice (4) Smoke\n2. What is the capital of Japan? Choices: (1) Kyoto (2) Tokyo (3) Osaka (4) Hiroshima\n3. Which city is the capital of Australia? Choices: (1) Perth (2) Sydney (3) Canberra (4) Melbourne\n4. What is the capital of the Indian state of Rajasthan? Choices: (1) Jaipur (2) Udaipur (3) Kota (4) Jodhpur\n5. On which continent is Egypt? Choices: (1) Europe (2) South America (3) Africa (4) Australia",
+  "output": {
+    "expressions": [
+      "3",
+      "2",
+      "3",
+      "1",
+      "3"
+    ],
+    "note": "All five questions were straightforward, each with one clearly correct choice."
+  }
+}

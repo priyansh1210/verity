@@ -1,0 +1,32 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 6306,
+  "prompt": "Topic: percentages\nTheme: A tailor: cloth, stitching charges, discounts and profit\nNumber of questions: 5",
+  "output": {
+    "accept": true,
+    "note": "I'm taking this on because tailoring is a friendly, everyday setting for practising percentages.",
+    "questions": [
+      {
+        "text": "A tailor has a roll of cotton cloth 40 m long. She uses 35% of it to stitch school uniforms. How much cloth is left on the roll? Give your answer in metres.",
+        "answer": 26
+      },
+      {
+        "text": "A tailor charges ₹450 to stitch a blouse. Before the festival season, he increases this stitching charge by 12%. What is the new stitching charge for one blouse? Give your answer in rupees.",
+        "answer": 504
+      },
+      {
+        "text": "The stitching charge for a sherwani is ₹2,400. A tailor offers a 15% discount on this charge to a regular customer. How much does the customer pay? Give your answer in rupees.",
+        "answer": 2040
+      },
+      {
+        "text": "To make a dress, a tailor spends ₹600 on cloth and ₹200 on buttons, thread and lace. He sells the finished dress for ₹1,000. What is his profit percentage on the total amount he spent? Give your answer as a percentage (write only the number).",
+        "answer": 25
+      },
+      {
+        "text": "It costs a tailor ₹500 to make a kurta. She marks its price 40% above this cost and then gives a 10% discount on the marked price. What is her profit percentage on the cost? Give your answer as a percentage (write only the number).",
+        "answer": 26
+      }
+    ]
+  }
+}

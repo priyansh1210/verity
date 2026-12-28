@@ -1,0 +1,40 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-28",
+  "ms": 11477,
+  "prompt": "Topic: percentages\nTheme: Percentage problems set at a railway station\nNumber of questions: 7",
+  "output": {
+    "accept": true,
+    "note": "Railway station percentage problems are a safe, school-appropriate theme, so I wrote seven varied questions with whole-number counts wherever people or objects are counted.",
+    "questions": [
+      {
+        "text": "At Pune Junction on a Monday morning, 1,850 passengers boarded trains. Of these, 36% were students travelling to school or college. How many students boarded trains that morning? Give your answer as a number of students.",
+        "answer": 666
+      },
+      {
+        "text": "A railway booking counter sold 2,400 tickets in one day. 12.5% of these tickets were for the air-conditioned class. How many tickets were sold for the air-conditioned class? Give your answer as a number of tickets.",
+        "answer": 300
+      },
+      {
+        "text": "A train has 1,250 passengers on board. 18% of them are senior citizens. How many senior citizens are on the train? Give your answer as a number of people.",
+        "answer": 225
+      },
+      {
+        "text": "Last year a railway station handled 4,000 passengers per day. This year, the number of passengers per day rose by 7.5%. How many passengers per day does the station handle this year? Give your answer as a number of passengers.",
+        "answer": 4300
+      },
+      {
+        "text": "A monthly railway pass normally costs ₹480. During the festival season, the railway reduces the price of the pass by 15%. What is the reduced price of the pass, in rupees?",
+        "answer": 408
+      },
+      {
+        "text": "A goods wagon carries 3,640 kg of parcels. 17.5% of the parcels are marked fragile. How many kilograms of fragile parcels are in the wagon? Give your answer in kg.",
+        "answer": 637
+      },
+      {
+        "text": "A railway station has 376 staff members. 47 of them work as ticket checkers. What percentage of the 376 staff members are ticket checkers? Give your answer in percent.",
+        "answer": 12.5
+      }
+    ]
+  }
+}

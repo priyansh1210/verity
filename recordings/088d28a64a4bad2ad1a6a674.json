@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 3052,
+  "prompt": "Make a 4-question worksheet on averages for Class 7, about a cricket team.",
+  "output": {
+    "take": true,
+    "reply": "I've planned a 4-question averages worksheet for Class 7, with all the questions set around a cricket team.",
+    "title": "Cricket Team Averages",
+    "level": 7,
+    "parts": [
+      {
+        "topic": "averages",
+        "subject": "A cricket team: runs, wickets and scores",
+        "count": 4
+      }
+    ]
+  }
+}

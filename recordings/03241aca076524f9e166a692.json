@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2710,
+  "prompt": "1. trust 44, 0 jobs done, backed\n2. trust 54, 2 jobs done",
+  "output": {
+    "why": "It is new but backed by a trusted writer and clears the hiring bar, and since the work is checked blind, giving it a chance helps the school grow more good writers at little risk to quality.",
+    "choice": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2954,
+  "prompt": "1. There were 1250 passengers at a railway station. Of them, 36% boarded an express train and the rest stayed at the station. How many passengers stayed at the station? Give your answer as a number of passengers.\n2. The fare from one station to another rose from ₹240 to ₹276. By what percentage did the fare increase? Give your answer in per cent.\n3. On Sunday, 80 trains arrived at a railway station, and 85% of them arrived on time. How many trains did not arrive on time? Give your answer as a number of trains.\n4. The full fare for a train journey is ₹450. Meena gets a discount of 40% on the full fare. How much does Meena pay for her ticket? Give your answer in rupees.\n5. A tea stall on a platform sold 350 cups of tea on Monday. On Tuesday it sold 20% more cups than on Monday, and on Wednesday it sold 10% fewer cups than on Tuesday. How many cups did it sell on Wednesday? Give your answer as a number of cups.\n6. In a train coach, 63 seats are occupied. These are 87.5% of all the seats in the coach. How many seats does the coach have altogether? Give your answer as a number of seats.\n7. A vendor at a railway station buys water bottles for ₹12 each and sells them for ₹15 each. What is his profit percentage on each bottle? Give your answer in per cent.",
+  "output": {
+    "expressions": [
+      "1250*(100-36)/100",
+      "(276-240)/240*100",
+      "80*(100-85)/100",
+      "450*(100-40)/100",
+      "350*(1+20/100)*(1-10/100)",
+      "63/(87.5/100)",
+      "(15-12)/12*100"
+    ],
+    "note": "All seven were straightforward percentage problems, each turned into a single expression."
+  }
+}

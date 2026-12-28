@@ -1,0 +1,9 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 3337,
+  "prompt": "There were 1250 passengers at a railway station. Of them, 36% boarded an express train and the rest stayed at the station. How many passengers stayed at the station? Give your answer as a number of passengers.\nYour answer: 800.5",
+  "output": {
+    "statement": "They are right: my answer of 800.5 is wrong, since passengers must be a whole number. 36% of 1250 is 450, so 1250 − 450 = 800 passengers stayed at the station."
+  }
+}

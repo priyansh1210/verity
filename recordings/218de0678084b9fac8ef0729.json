@@ -1,0 +1,32 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 8155,
+  "prompt": "Topic: ratios\nTheme: Cooking food for a festival\nNumber of questions: 5",
+  "output": {
+    "accept": true,
+    "note": "I'm taking this on because festival cooking is a friendly, familiar setting for practising ratios.",
+    "questions": [
+      {
+        "text": "For Diwali, Meena makes ladoos using besan and sugar in the ratio 4 : 3 by weight. If she uses 6 kg of besan, how much sugar does she need? Give your answer in kilograms.",
+        "answer": 4.5
+      },
+      {
+        "text": "Ravi is making dough for festival sweets by mixing only flour and ghee in the ratio 5 : 1 by weight. If the dough weighs 3 kg altogether, how much ghee is in it? Give your answer in kilograms.",
+        "answer": 0.5
+      },
+      {
+        "text": "For Holi, Asha, Bela and Charu make gujiyas in the ratio 3 : 4 : 5. Charu makes 40 more gujiyas than Asha. How many gujiyas do the three of them make altogether? Give your answer as a number of gujiyas.",
+        "answer": 240
+      },
+      {
+        "text": "A pot holds 15 litres of festival sherbet made of only syrup and water in the ratio 1 : 4. How much more syrup must be added so that the ratio of syrup to water becomes 1 : 3? Give your answer in litres.",
+        "answer": 1
+      },
+      {
+        "text": "For a Pongal feast, a cook uses rice and dal in the ratio 3 : 2 by weight. He uses 900 g of rice to serve 12 people. At the same amount per person and in the same ratio, what is the total weight of rice and dal needed to serve 40 people? Give your answer in kilograms.",
+        "answer": 5
+      }
+    ]
+  }
+}

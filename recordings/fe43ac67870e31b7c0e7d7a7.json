@@ -1,0 +1,36 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-28",
+  "ms": 9120,
+  "prompt": "Topic: percentages\nTheme: Cricket stadium: seats, tickets and crowd\nNumber of questions: 6",
+  "output": {
+    "accept": true,
+    "note": "Cricket stadium crowd and ticket percentages suit Class 7 students, so I am taking the job.",
+    "questions": [
+      {
+        "text": "A cricket stadium in Pune has 46,850 seats. For a one-day match, 68% of the seats were sold. How many seats were sold? Give your answer as a number of seats.",
+        "answer": 31858
+      },
+      {
+        "text": "Of the 1,842 fans who entered through Gate 3, 36% bought food from the stalls. How many fans bought food? Give your answer as a number of fans.",
+        "answer": 663.12
+      },
+      {
+        "text": "A ticket for a T20 match costs Rs 850. The price is increased by 12.5% for the final match of the series. What is the new price of the ticket in rupees?",
+        "answer": 956.25
+      },
+      {
+        "text": "A stadium has 38,400 seats. After the gates opened, 17.5% of the seats were filled. How many seats were still empty? Give your answer as a number of seats.",
+        "answer": 31680
+      },
+      {
+        "text": "A stadium drew 52,000 spectators in total across its matches last year. This year, the total attendance rose by 6.5%. How many spectators came this year? Give your answer as a number of spectators.",
+        "answer": 55380
+      },
+      {
+        "text": "At a practice match, the crowd was 4,360 people. 23.5% of the crowd were children under 12. How many children were in the crowd? Give your answer as a number of children.",
+        "answer": 1024.6
+      }
+    ]
+  }
+}

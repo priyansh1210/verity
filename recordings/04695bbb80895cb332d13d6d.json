@@ -1,0 +1,16 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2654,
+  "prompt": "1. A school canteen sold 240 plates of food on Monday. Of these plates, 35% were plates of idli. How many plates of idli did the canteen sell on Monday? Give your answer as a number of plates.\n2. A bag priced at ₹280 is sold at a 25% discount. What is the sale price in rupees?\n3. Anika scored 60% in a test marked out of 500. How many marks did they get?\n4. The price of a samosa at a school canteen went up from ₹12 to ₹15. By what percentage did the price increase? Give your answer in per cent.\n5. On Friday, a school canteen sold 126 glasses of lemonade, which was 70% of all the glasses of lemonade it had prepared. How many glasses of lemonade were left unsold? Give your answer as a number of glasses.",
+  "output": {
+    "expressions": [
+      "240*35/100",
+      "280*(100-25)/100",
+      "500*60/100",
+      "(15-12)/12*100",
+      "126*100/70-126"
+    ],
+    "note": "All five were straightforward percentage problems, each turned into a single expression."
+  }
+}

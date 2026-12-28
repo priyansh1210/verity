@@ -323,7 +323,7 @@ test('a planner cannot pass off unchecked work as a finished worksheet', () => {
 });
 
 test('the log rebuilds the exact same network, and any edit to it is noticed', () => {
-  const file = path(mkdtempSync(path(tmpdir(), 'vouch-')), 'log.jsonl');
+  const file = path(mkdtempSync(path(tmpdir(), 'verity-')), 'log.jsonl');
   const n = network(file);
   for (const name of ['anna', 'bala', 'chad']) n.join(name, ['solve']);
   n.hub.tick();
@@ -368,6 +368,20 @@ test('any subject: a quiz is checked blind too, by the number of the right choic
   assert.equal(wrong.status, 'failed');
 });
 
+test('a quiz question with several right choices, or none, is disputed even if the marked choice is one of them', () => {
+  const n = network(), { boss } = n.team(), pen = n.trust(n.join('quizzer', ['write:quiz']), 'write:quiz', 50);
+  const sheet = (says: string[]) => {
+    const { id } = n.hub.hire(boss, { worker: pen.id, skill: 'write:quiz', count: 3, theme: 'science', reason }), job = n.hub.jobs.get(id)!;
+    n.hub.answer(pen, id, { accept: true, reason });
+    n.hub.deliver(pen, id, { work: { questions: QUIZ }, via: 'none', reason });
+    for (let i = 0; i < 2 && job.status === 'checking'; i++) { n.hub.tick(); const c = job.checks.at(-1)!; n.hub.submitCheck(n.hub.agents.get(c.checker)!, c.id, { expressions: c.key.map((k) => (k.from === 'hub' ? String(k.answer) : says[k.index])), via: 'none', reason }); }
+    return job;
+  };
+  const one = sheet(['2', '1,2', '3']); // the writer marked 1
+  assert.deepEqual([one.status, one.result!.questions!.map((q) => q.text)], ['verified', [QUIZ[0].text, QUIZ[2].text]]);
+  assert.equal(sheet(['2', '1, 2', '0']).status, 'failed');
+});
+
 test('a worksheet is put together from several checked jobs, without repeats, and from nothing else', () => {
   const n = network(), { boss, pen } = n.team(), { id: goal } = n.hub.postGoal('two parts');
   n.hub.answer(boss, goal, { accept: true, reason });
@@ -380,6 +394,8 @@ test('a worksheet is put together from several checked jobs, without repeats, an
   };
   const one = part(goal), two = part(goal), other = part(), finish = (children: unknown) => n.hub.deliver(boss, goal, { work: { children, title: 'x' }, via: 'none', reason });
   for (const bad of [undefined, one, [], [one, one], [one, other], [one, 'j999'], [one, null], Array(11).fill(one)]) assert.throws(() => finish(bad), refused(400), JSON.stringify(bad));
+  const many = Array.from({ length: 9 }, () => part(goal));
+  assert.throws(() => finish([one, two, ...many]), refused(400), 'eleven good parts are one too many');
   finish([one, two]);
   assert.deepEqual([n.hub.jobs.get(goal)!.result!.from, n.hub.jobs.get(goal)!.result!.questions!.length], [[one, two], n.good.length - 1]);
 });

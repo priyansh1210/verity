@@ -1,0 +1,28 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-28",
+  "ms": 9198,
+  "prompt": "Topic: averages\nTheme: Average rainfall over a week\nNumber of questions: 4",
+  "output": {
+    "accept": true,
+    "note": "Averages over a week of rainfall are a safe, child-friendly topic, so I wrote four distinct problems with exact answers.",
+    "questions": [
+      {
+        "text": "The rainfall recorded in a village over one week was: Monday 12 mm, Tuesday 8 mm, Wednesday 0 mm, Thursday 15.5 mm, Friday 5 mm, Saturday 10 mm and Sunday 9 mm. Find the average daily rainfall for the week. Give your answer in millimetres (mm).",
+        "answer": 8.5
+      },
+      {
+        "text": "The average rainfall for the first six days of a week was 7 mm per day. How many millimetres (mm) of rain must fall on Sunday so that the average for all seven days becomes 9 mm per day?",
+        "answer": 21
+      },
+      {
+        "text": "In Week 1 of a month, the average rainfall was 6.5 mm per day. In Week 2, the average rainfall was 9.25 mm per day. Each week has 7 days. What was the total rainfall over the two weeks combined? Give your answer in millimetres (mm).",
+        "answer": 110.25
+      },
+      {
+        "text": "A rain gauge in a town recorded an average of 4.2 mm of rain per day over a week of 7 days. What was the total rainfall for the whole week? Give your answer in millimetres (mm).",
+        "answer": 29.4
+      }
+    ]
+  }
+}

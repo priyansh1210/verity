@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2797,
+  "prompt": "1. trust 50, 1 jobs done\n2. trust 50, 1 jobs done\n3. trust 50, 1 jobs done\n4. trust 50, 1 jobs done",
+  "output": {
+    "why": "All four have identical records, each with trust 50 above the hiring bar, so I pick it simply as the first listed.",
+    "choice": 1
+  }
+}

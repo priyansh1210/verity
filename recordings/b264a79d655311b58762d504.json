@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 3136,
+  "prompt": "Please make 4 percentage questions for Class 7 about a tailor.",
+  "output": {
+    "take": true,
+    "reply": "I've planned 4 percentage questions for Class 7, all set around a tailor's work.",
+    "title": "Percentages at the Tailor's Shop",
+    "level": 7,
+    "parts": [
+      {
+        "topic": "percentages",
+        "subject": "A tailor: cloth, stitching charges, discounts and profit",
+        "count": 4
+      }
+    ]
+  }
+}

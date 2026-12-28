@@ -1,0 +1,16 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-28",
+  "ms": 2752,
+  "prompt": "1. A shop had 120 eggs on Monday and used 45% of them by Friday. How many eggs is that?\n2. A school had 220 hours on Monday and used 35% of them by Friday. How many hours is that?\n3. Of the 1,842 fans who entered through Gate 3, 36% bought food from the stalls. How many fans bought food? Give your answer as a number of fans.\n4. A club had 220 metres on Monday and used 35% of them by Friday. How many metres is that?\n5. A school had 180 balls on Monday and used 12% of them by Friday. How many balls is that?",
+  "output": {
+    "whole": [
+      true,
+      false,
+      true,
+      false,
+      true
+    ],
+    "note": "I marked problems asking for a count of eggs, fans or balls as true, and those asking for hours or metres as false because they are measures."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 2750,
+  "prompt": "Subject: percentages, Buying and selling at a flower market\n1. Meena buys 40 kg of marigolds at ₹60 per kg from a flower market. She sells all of them at a profit of 25%. What is the total amount, in rupees, that she receives?\n2. Ravi buys a bunch of roses for ₹80 and sells it for ₹92. What is his profit percentage? Give your answer in per cent.\n3. Lakshmi buys 35 kg of jasmine flowers. By evening, 12% of the flowers by weight have wilted and cannot be sold. How many kilograms of jasmine can she still sell?\n4. Imran sells a basket of lotus flowers for ₹540 and makes a loss of 10%. What was the cost price of the basket, in rupees?\n5. A flower garland at a market stall has a marked price of ₹150. The seller gives a discount of 12% on the marked price. How much, in rupees, does a customer pay for the garland?\n6. Gopal buys 200 tuberose stems at ₹5 each. He sells 150 stems at ₹7 each and the remaining stems at ₹4 each. What is his overall profit percentage? Give your answer in per cent.",
+  "output": {
+    "good": true,
+    "comment": "All six questions apply percentages to buying and selling at a flower market (including wilted stock) and are suitably pitched for class 7."
+  }
+}

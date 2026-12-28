@@ -1,0 +1,24 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 4926,
+  "prompt": "Topic: percentages\nTheme: a book fair\nNumber of questions: 3",
+  "output": {
+    "accept": true,
+    "note": "I'm happy to take this on, as a book fair is a friendly, familiar setting for practising percentages.",
+    "questions": [
+      {
+        "text": "At a book fair, Priya buys a storybook with a marked price of ₹240. The stall gives a 15% discount on the marked price. How much does Priya pay, in rupees?",
+        "answer": 204
+      },
+      {
+        "text": "A stall at a book fair starts with 800 books. It sells 35% of them on Saturday. On Sunday, it sells 20% of the books that were left after Saturday. No books are added to the stall. How many books are still unsold at the end of Sunday?",
+        "answer": 416
+      },
+      {
+        "text": "A book fair had 450 visitors on Friday and 576 visitors on Saturday. By what percentage did the number of visitors increase from Friday to Saturday? Give your answer in per cent.",
+        "answer": 28
+      }
+    ]
+  }
+}

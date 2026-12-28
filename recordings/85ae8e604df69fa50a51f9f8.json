@@ -1,0 +1,16 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-28",
+  "ms": 2993,
+  "prompt": "1. 5 notebooks cost ₹90. How many rupees do 20 notebooks cost at the same rate?\n2. On Monday, a school canteen sold samosas and idlis in the ratio 5 : 3. If it sold 120 samosas, how many idlis did it sell? Give your answer as a number of idlis.\n3. Arjun and a friend share 66 stickers in the ratio 2:9. How many stickers are in the larger share?\n4. The canteen makes lemonade by mixing lemon syrup and water in the ratio 2 : 7. How many litres of water are there in 4.5 litres of this lemonade? Give your answer in litres.\n5. At a school canteen, the prices of a sandwich and a glass of juice are in the ratio 5 : 3. A sandwich costs 16 rupees more than a glass of juice. What is the price of one sandwich? Give your answer in rupees.",
+  "output": {
+    "expressions": [
+      "90 / 5 * 20",
+      "120 / 5 * 3",
+      "66 / (2 + 9) * 9",
+      "4.5 / (2 + 7) * 7",
+      "16 / (5 - 3) * 5"
+    ],
+    "note": "All five were straightforward ratio and unit-rate problems, and each one translated cleanly into a single expression."
+  }
+}

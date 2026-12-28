@@ -1,0 +1,10 @@
+{
+  "model": "haiku",
+  "recordedOn": "2026-12-28",
+  "ms": 2853,
+  "prompt": "The newcomer passed 2 of the 2 tests it took and has 44 trust. You have 54 trust, and need 40 to be hired.",
+  "output": {
+    "back": true,
+    "reason": "The newcomer passed both of its tests, so backing it with 10 of my 54 trust is a reasonable risk that leaves me above the 40 hiring threshold."
+  }
+}

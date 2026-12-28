@@ -1,0 +1,24 @@
+{
+  "model": "sonnet",
+  "recordedOn": "2026-12-28",
+  "ms": 4935,
+  "prompt": "Topic: percentages\nTheme: a sweet shop\nNumber of questions: 3",
+  "output": {
+    "accept": true,
+    "note": "I took this on because a sweet shop is a child-friendly, familiar setting for practising percentages.",
+    "questions": [
+      {
+        "text": "A sweet shop made 240 laddoos in the morning and sold 65% of them by evening. How many laddoos were left unsold? Give your answer as a number of laddoos.",
+        "answer": 84
+      },
+      {
+        "text": "The price of 1 kg of barfi at a sweet shop was ₹480. During the festival season, the price went up by 15%. How much will Ravi pay for 2 kg of barfi at the new price? Give your answer in rupees.",
+        "answer": 1104
+      },
+      {
+        "text": "A sweet shop gave a 10% discount on the marked price of a box of kaju katli. Meena paid ₹405 for the box after the discount. What was the marked price of the box? Give your answer in rupees.",
+        "answer": 450
+      }
+    ]
+  }
+}

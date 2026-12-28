@@ -1,0 +1,16 @@
+{
+  "model": "opus",
+  "recordedOn": "2026-12-28",
+  "ms": 2987,
+  "prompt": "1. At a village fair, the ratio of children to adults is 5 : 3. There are 640 visitors in all, each of them either a child or an adult. How many children are at the fair? Give your answer as a number of children.\n2. A sweet seller at the village fair makes a mixture using flour and sugar in the ratio 8 : 5 by mass. If he uses 12 kg of flour, how much sugar does he need? Give your answer in kilograms.\n3. A drink mixes syrup and water in the ratio 3:5. How many cups of water go with 12 cups of syrup?\n4. 6 notebooks cost ₹108. How many rupees do 30 notebooks cost at the same rate?\n5. A balloon seller at the village fair has only red, blue and green balloons, in the ratio 2 : 3 : 4. If she has 45 blue balloons, how many balloons does she have altogether? Give your answer as a number of balloons.",
+  "output": {
+    "expressions": [
+      "640 * 5 / (5 + 3)",
+      "12 * 5 / 8",
+      "12 * 5 / 3",
+      "108 / 6 * 30",
+      "45 / 3 * (2 + 3 + 4)"
+    ],
+    "note": "All five were straightforward ratio or unit-rate problems, and each one was clear enough to set up without any assumptions."
+  }
+}
