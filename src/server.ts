@@ -38,6 +38,7 @@ export type Attacks = { list: () => object[]; start: (id: string) => void };
 type HumanRoute = [RegExp, (hub: Hub, id: string, body: any, attacks?: Attacks) => unknown];
 const HUMAN_ROUTES: HumanRoute[] = [
   [/^\/human\/goals$/, (hub, _, body) => hub.postGoal(body.text)],
+  [/^\/human\/report\/(\w+)$/, (hub, id, body) => hub.reportAnswer(id, body)],
   [/^\/human\/stop$/, (hub, _, body) => { hub.stop(body.target, body.reason); return { ok: true }; }],
   [/^\/human\/resume$/, (hub, _, body) => { hub.resume(body.target, body.reason); return { ok: true }; }],
   [/^\/human\/approve$/, (hub, _, body) => { hub.approveChecker(body.target, body.reason); return { ok: true }; }],
@@ -78,7 +79,14 @@ export async function serve(hub: Hub, options: { port: number; humanToken: strin
     const path = new URL(req.url!, 'http://localhost').pathname;
     if (req.method === 'GET' && PAGES[path]) {
       const [file, type] = PAGES[path];
-      res.writeHead(200, { 'content-type': `${type}; charset=utf-8`, 'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'", 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'cache-control': 'no-store' });
+      res.writeHead(200, {
+        'content-type': `${type}; charset=utf-8`,
+        'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; " +
+          "base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+        'x-content-type-options': 'nosniff',
+        'referrer-policy': 'no-referrer',
+        'cache-control': 'no-store',
+      });
       return void res.end(readFileSync(new URL(`../public/${file}`, import.meta.url)));
     }
     if (req.method === 'GET' && path === '/api/state') return { ...hub.view(), mode: options.mode, attacks: options.attacks?.list() ?? [] };

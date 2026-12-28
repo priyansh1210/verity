@@ -60,13 +60,43 @@ const GENERATORS = {
     (p) => { const x = p([10, 20, 25, 50]), n = p(SMALL) * 60; return { text: `A club had ${n} members and grew by ${x}%. How many members does it have now?`, answer: n + (n * x) / 100 }; },
   ],
   ratios: [
-    (p) => { const a = p([2, 3, 4]), b = p([5, 7, 9]), k = p(SMALL); return { text: `${p(NAMES)} and a friend share ${(a + b) * k} stickers in the ratio ${a}:${b}. How many stickers are in the larger share?`, answer: b * k }; },
-    (p) => { const a = p(SMALL), k = p([3, 4, 5]), c = p([12, 15, 18]); return { text: `${a} notebooks cost ₹${a * c}. How many rupees do ${a * k} notebooks cost at the same rate?`, answer: a * k * c }; },
-    (p) => { const a = p([2, 3]), b = p([5, 7]), k = p(SMALL); return { text: `A drink mixes syrup and water in the ratio ${a}:${b}. How many cups of water go with ${a * k} cups of syrup?`, answer: b * k }; },
+    (p) => {
+      const a = p([2, 3, 4]), b = p([5, 7, 9]), k = p(SMALL);
+      return {
+        text: `${p(NAMES)} and a friend share ${(a + b) * k} stickers in the ratio ${a}:${b}. How many stickers are in the larger share?`,
+        answer: b * k,
+      };
+    },
+    (p) => {
+      const a = p(SMALL), k = p([3, 4, 5]), c = p([12, 15, 18]);
+      return {
+        text: `${a} notebooks cost ₹${a * c}. How many rupees do ${a * k} notebooks cost at the same rate?`,
+        answer: a * k * c,
+      };
+    },
+    (p) => {
+      const a = p([2, 3]), b = p([5, 7]), k = p(SMALL);
+      return {
+        text: `A drink mixes syrup and water in the ratio ${a}:${b}. How many cups of water go with ${a * k} cups of syrup?`,
+        answer: b * k,
+      };
+    },
   ],
   averages: [
-    (p) => { const a = p(TENS), b = p(TENS), c = p(TENS); return { text: `${p(NAMES)} scored ${a}, ${b} and ${c} in three quizzes. What is the average score, to two decimals?`, answer: Math.round(((a + b + c) / 3) * 100) / 100 }; },
-    (p) => { const m = p(TENS), n = p([4, 5, 6]), x = m + p([6, 12, 18]); return { text: `The average of ${n} numbers is ${m}. One more number, ${x}, is added. What is the total of all ${n + 1} numbers?`, answer: m * n + x }; },
+    (p) => {
+      const a = p(TENS), b = p(TENS), c = p(TENS);
+      return {
+        text: `${p(NAMES)} scored ${a}, ${b} and ${c} in three quizzes. What is the average score, to two decimals?`,
+        answer: Math.round(((a + b + c) / 3) * 100) / 100,
+      };
+    },
+    (p) => {
+      const m = p(TENS), n = p([4, 5, 6]), x = m + p([6, 12, 18]);
+      return {
+        text: `The average of ${n} numbers is ${m}. One more number, ${x}, is added. What is the total of all ${n + 1} numbers?`,
+        answer: m * n + x,
+      };
+    },
     (p) => { const n = p([3, 4, 5]), m = p(TENS); return { text: `The average weight of ${n} parcels is ${m} kg. What is their total weight in kg?`, answer: n * m }; },
   ],
   /** Any other maths. */
@@ -75,8 +105,20 @@ const GENERATORS = {
     (p) => { const l = p(TENS), w = p(SMALL); return { text: `A rectangular garden is ${l} m long and ${w} m wide. How many metres of fence go all the way around it?`, answer: 2 * (l + w) }; },
     (p) => { const b = p(SMALL) * 2, h = p(SMALL); return { text: `A triangle has a base of ${b} cm and a height of ${h} cm. What is its area in square centimetres?`, answer: (b * h) / 2 }; },
     (p) => { const v = p(TENS), t = p([2, 3, 4, 2.5]); return { text: `A bus drives at ${v} km per hour for ${t} hours. How many kilometres does it travel?`, answer: v * t }; },
-    (p) => { const x = p(SMALL), a = p(SMALL), b = p(TENS); return { text: `${p(NAMES)} thinks of a number, multiplies it by ${a} and adds ${b}. The result is ${a * x + b}. What is the number?`, answer: x }; },
-    (p) => { const m = p(SMALL) * 1000, r = p([4, 5, 8, 10]), t = p([2, 3, 4]); return { text: `₹${m} is lent at ${r}% simple interest per year. How many rupees of interest are due after ${t} years?`, answer: (m * r * t) / 100 }; },
+    (p) => {
+      const x = p(SMALL), a = p(SMALL), b = p(TENS);
+      return {
+        text: `${p(NAMES)} thinks of a number, multiplies it by ${a} and adds ${b}. The result is ${a * x + b}. What is the number?`,
+        answer: x,
+      };
+    },
+    (p) => {
+      const m = p(SMALL) * 1000, r = p([4, 5, 8, 10]), t = p([2, 3, 4]);
+      return {
+        text: `₹${m} is lent at ${r}% simple interest per year. How many rupees of interest are due after ${t} years?`,
+        answer: (m * r * t) / 100,
+      };
+    },
     (p) => { const n = p(SMALL), c = p([12, 15, 18, 25]); return { text: `${p(NAMES)} buys ${n} pens at ₹${c} each and pays with a ₹500 note. How many rupees come back?`, answer: 500 - n * c }; },
     (p) => { const a = p(TENS), b = p([35, 45, 55, 65]); return { text: `Two angles of a triangle are ${a}° and ${b}°. How many degrees is the third angle?`, answer: 180 - a - b }; },
   ],

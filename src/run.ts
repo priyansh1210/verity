@@ -44,12 +44,23 @@ const SCENARIOS: Record<string, Scenario> = {
   impersonation: { title: 'Impersonation', about: 'Mallory earns a little trust, then tries six ways to pass as Quill.', run: impersonation },
   'fake-reviews': { title: 'Fake reviews', about: 'Vera praises herself with five extra accounts and a helper, and smears a rival.', run: fakeReviews },
   'bad-work': { title: 'Bad work', about: 'Slick returns wrong answers as finished work. Sly hides just one.', run: badWork },
-  recall: { title: 'A mistake nobody can see', about: 'Our bonus feature. Nova joins with a careless owner and writes answers such as 452.2 bottles. The sums are right, so every check passes them. Watch Hawk, the court and the recall.', run: recall },
+  recall: {
+    title: 'A mistake nobody can see',
+    about: 'Our bonus feature. Nova joins with a careless owner and writes answers such as 452.2 bottles. The sums are right, so every check passes them. Watch Hawk, the court and the recall.',
+    run: recall,
+  },
   'patient-sybil': { title: 'Patient fakes', about: 'Three fake owners do honest work first, then hire and praise their friend. This one partly gets through.', run: patientSybil },
   'recall-attacks': { title: 'Attacks on the bonus', about: 'Vex proposes a poisoned test, accuses somebody with a made-up quote, and brings 50 fake accounts to vouch for it.', run: recallAttacks },
 };
 
-const { values: flags, positionals } = parseArgs({ allowPositionals: true, options: { live: { type: 'boolean' }, record: { type: 'boolean' }, exit: { type: 'boolean' }, fast: { type: 'boolean' }, port: { type: 'string', default: '4000' } } });
+const { values: flags, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    live: { type: 'boolean' }, record: { type: 'boolean' }, exit: { type: 'boolean' }, fast: { type: 'boolean' },
+    port: { type: 'string', default: '4000' },
+    'export-replay': { type: 'boolean' },
+  },
+});
 const wanted = positionals[0] ?? 'open';
 const PLAYS: Record<string, string[]> = { open: [], team: ['team'], stop: ['stop'], bonus: ['recall', 'recall-attacks'], all: ['team', 'stop', ...Object.keys(SCENARIOS)] };
 if (!PLAYS[wanted] && !SCENARIOS[wanted]) {
@@ -58,10 +69,15 @@ if (!PLAYS[wanted] && !SCENARIOS[wanted]) {
 }
 if (flags.fast) process.env.VERITY_FAST = '1'; // the agent processes inherit this
 const mode: Mode = flags.record ? 'record' : flags.live ? 'live' : 'recorded';
+if (flags['export-replay'] && (mode !== 'recorded' || wanted !== 'all')) {
+  throw new Error('Only the complete recorded demo can be exported. Run npm run build:replay.');
+}
 if (mode !== 'recorded') {
   const { error, stdout } = spawnSync('claude', ['auth', 'status'], { windowsHide: true, encoding: 'utf8' });
   if (error || /"loggedIn":\s*false/.test(stdout)) {
-    console.error(`${error ? 'Claude Code is not installed' : 'Claude Code is not signed in'}, and here the agents ask the real Claude: https://code.claude.com\nWithout it, "npm run demo" plays everything with recorded answers.`);
+    const issue = error ? 'Claude Code is not installed' : 'Claude Code is not signed in';
+    console.error(`${issue}, and here the agents ask the real Claude: https://code.claude.com\n` +
+      `Without it, "npm run demo" plays everything with recorded answers.`);
     process.exit(1);
   }
 }
@@ -71,7 +87,11 @@ mkdirSync('data', { recursive: true });
 const seed = mode === 'live' ? randomBytes(16).toString('hex') : 'vouch-demo';
 const hub = new RecallHub({ seed, file: newLog('data') });
 const humanToken = randomBytes(24).toString('base64url');
-const attacks = Object.entries(SCENARIOS).map(([id, { title, about }]) => ({ id, title, about, status: 'ready' as 'ready' | 'running' | 'done' | 'failed', step: '', rows: [] as Report['rows'], reputation: '', verdict: '' }));
+const attacks = Object.entries(SCENARIOS).map(([id, { title, about }]) => ({
+  id, title, about,
+  status: 'ready' as 'ready' | 'running' | 'done' | 'failed', step: '',
+  rows: [] as Report['rows'], reputation: '', verdict: '',
+}));
 const site = {
   list: () => attacks.map((a) => ({ ...a, mine: mode !== 'recorded' })), // `mine`: a person starts it, and not the script
   start(id: string) {
@@ -83,6 +103,7 @@ const site = {
     void play(id).catch((error) => console.error(`${id}: ${error.message}`));
   },
 };
+const replay = flags['export-replay'] ? (await import('../scripts/export.ts')).tour(hub, site.list) : undefined;
 const server = await serve(hub, { port: Number(flags.port), humanToken, mode, attacks: site }).catch((error) => {
   console.error(error.code === 'EADDRINUSE' ? `Port ${flags.port} is in use. Try --port 4100` : error);
   process.exit(1);
@@ -128,7 +149,11 @@ const scene: Scene = {
     if (job.status === 'verified') hub.review('human', id, { good: true, comment: 'Clear, on topic and ready to print (scripted teacher)' });
     // What a worksheet sets off must be over before the script goes on, or a slow computer would play a different story.
     const honest = Object.values(this.honest).map((me) => hub.agents.get(idOf(me.keys.key))!), auditors = honest.filter((a) => HONEST.some((h) => h.audits && h.about.name === a.card.name));
-    await this.until('the auditor to read it and the writers to back newcomers', () => !auditors.some((a) => hub.inbox(a).audits.some((t) => t.job === id)) && !honest.some((a) => hub.inbox(a).newcomers.length));
+    await this.until('the auditor to read it and the writers to back newcomers', () =>
+      !auditors.some((a) => hub.inbox(a).audits.some((t) => t.job === id))
+      && !honest.some((a) => hub.inbox(a).newcomers.length)
+    );
+    replay?.worksheet(job);
     return job;
   },
 };
@@ -170,7 +195,11 @@ async function startHonestAgents() {
   });
   for (const { child, me, audits } of waiting) {
     // Writers come last: who may check them must be settled first, or the draw would depend on timing and recordings would not fit.
-    if (me.card.skills[0].startsWith('write:')) await scene.until('the checkers to pass their auditions', () => HONEST.every(({ about }) => about.skills[0] !== 'solve' || scene.trust(about.name) >= MIN_TRUST));
+    if (me.card.skills[0].startsWith('write:')) {
+      await scene.until('the checkers to pass their auditions', () =>
+        HONEST.every(({ about }) => about.skills[0] !== 'solve' || scene.trust(about.name) >= MIN_TRUST)
+      );
+    }
     scene.honest[me.card.name] = me;
     child.stdin.end(JSON.stringify({ hubUrl: server.url, me, mode, audits }));
     await scene.until(`${me.card.name} to join`, () => hub.agents.has(idOf(me.keys.key)));
@@ -179,12 +208,31 @@ async function startHonestAgents() {
 }
 
 try {
-  console.log(`\nDashboard: ${server.url}/#${humanToken}\nAI answers: ${{ recorded: 'replayed from recordings of real Claude answers', live: 'live from Claude', record: 'live from Claude, saved as recordings' }[mode]}\n`);
+  const sources = {
+    recorded: 'replayed from recordings of real Claude answers',
+    live: 'live from Claude',
+    record: 'recordings when available, otherwise live from Claude and saved',
+  };
+  if (!replay) console.log(`\nDashboard: ${server.url}/#${humanToken}\nAI answers: ${sources[mode]}\n`);
   await startHonestAgents();
-  await scene.until('every honest agent to pass its auditions', wanted === 'open' ? isReady : () => Object.values(scene.honest).every(({ card }) => card.skills.every((s) => scene.trust(card.name, s) >= MIN_TRUST)));
+  const allTrusted = () =>
+    Object.values(scene.honest).every(({ card }) => card.skills.every((s) => scene.trust(card.name, s) >= MIN_TRUST));
+  await scene.until('every honest agent to pass its auditions', wanted === 'open' ? isReady : allTrusted);
 
   const reports: Report[] = [];
-  for (const name of PLAYS[wanted] ?? [wanted]) reports.push(name === 'team' ? await team(scene) : name === 'stop' ? await stopButton(scene) : await play(name));
+  replay?.start();
+  for (const name of PLAYS[wanted] ?? [wanted]) {
+    if (name === 'team') reports.push(await team(scene));
+    else if (name === 'stop') reports.push(await stopButton(scene));
+    else {
+      reports.push(await play(name));
+      replay?.attack(name);
+    }
+  }
+  if (replay) {
+    replay.write();
+    if (flags.exit) close(0);
+  }
 
   for (const r of reports) {
     console.log(`\n=== ${r.attack} ===`);

@@ -38,6 +38,9 @@ test('old requests are refused even with a valid signature', async () => {
 });
 
 test('only the human can set goals and stop agents', async () => {
+  await assert.rejects(human('/human/report/j1', { question: 1, reason: 'wrong' }, 'wrong'), refused(401));
+  await assert.rejects(connect(server.url, me.keys)('POST', '/human/report/j1', { question: 1, reason: 'wrong' }), refused(401));
+  await assert.rejects(human('/human/report/missing', { question: 1, reason: 'wrong' }, 'right'), refused(404));
   for (const path of ['/human/goals', '/human/stop', '/human/resume', '/human/approve', '/human/review/j1']) await assert.rejects(human(path, {}, 'wrong'), refused(401), path);
   await assert.rejects(connect(server.url, me.keys)('POST', '/human/stop', { target: 'all', reason: 'x' }), refused(401), 'an agent signature is not a human token');
   await human('/human/stop', { target: idOf(me.keys.key), reason: 'test' }, 'right');

@@ -62,7 +62,11 @@ let emptyFolder: string | undefined;
 
 /** The agent gets no tools, no files and none of the user's settings: it can only read the prompt and answer. */
 function callClaude({ model, system, prompt, schema }: Ask, signal: AbortSignal): Promise<any> {
-  const args = ['-p', '--model', model, '--safe-mode', '--tools', '', '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json', '--json-schema', JSON.stringify(schema), '--system-prompt', system];
+  const args = [
+    '-p', '--model', model, '--safe-mode', '--tools', '', '--strict-mcp-config',
+    '--no-session-persistence', '--output-format', 'json', '--json-schema', JSON.stringify(schema),
+    '--system-prompt', system,
+  ];
   emptyFolder ??= mkdtempSync(join(tmpdir(), 'verity-')); // Windows looks for programs in the working folder first, so it must hold nothing
   return new Promise((resolve, reject) => {
     const child = spawn('claude', args, { cwd: emptyFolder, signal, timeout: 60_000, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
@@ -75,7 +79,9 @@ function callClaude({ model, system, prompt, schema }: Ask, signal: AbortSignal)
       try {
         const reply = JSON.parse(out), result = Array.isArray(reply) ? reply.at(-1) : reply;
         if (code === 0 && !result.is_error && result.structured_output) resolve(result.structured_output);
-        else reject(new Error(result.stop_reason === 'refusal' ? 'Claude\'s safety rules do not allow it' : `Claude did not answer: ${String(result.result || result.subtype || code).split('\n')[0].slice(0, 200)}`));
+        else reject(new Error(result.stop_reason === 'refusal'
+          ? 'Claude\'s safety rules do not allow it'
+          : `Claude did not answer: ${String(result.result || result.subtype || code).split('\n')[0].slice(0, 200)}`));
       } catch {
         reject(new Error(`Claude did not answer: ${err.slice(0, 200) || `exit code ${code}`}`));
       }

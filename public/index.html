@@ -23,7 +23,11 @@
     <div id="bar">
       <span class="logo"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-tick"/></svg></span><strong>Verity</strong>
       <p id="mode"></p>
-      <button id="stop-all" class="danger bracket">Stop all agents</button>
+      <button id="stop-all" class="danger bracket" hidden>Stop all agents</button>
+      <div id="player" hidden>
+        <button id="play">Play</button>
+        <select id="chapter" aria-label="Recorded demo chapter"></select>
+      </div>
     </div>
     <nav id="views" aria-label="Views">
       <button data-view="agents" aria-current="true"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-robot"/></svg>Agents</button>
@@ -78,6 +82,20 @@
     </section>
   </div>
   <p id="notice" role="status" hidden></p>
+  <dialog id="report-dialog" aria-labelledby="report-title">
+    <form id="report-form">
+      <h2 id="report-title">Withdraw this worksheet?</h2>
+      <blockquote id="report-question"></blockquote>
+      <p>This withdraws the whole worksheet and the writer’s part, recalculates trust and requests a replacement. You can undo this in Court.</p>
+      <label for="report-reason">Why is the answer wrong?</label>
+      <textarea id="report-reason" rows="3" maxlength="300" required placeholder="Your reason will appear in Court and Activity."></textarea>
+      <p id="report-error" role="alert"></p>
+      <div class="row">
+        <button id="report-cancel" type="button">Cancel</button>
+        <button id="report-submit" class="danger">Withdraw worksheet</button>
+      </div>
+    </form>
+  </dialog>
   <!-- Pictures: i- are pixel icons, f- are the parts of an agent's portrait. -->
   <svg hidden>
     <symbol id="i-robot" viewBox="0 0 16 16"><path d="M7 1h2v1h-2zM7 2h2v1h-2zM3 3h10v1h-10zM2 4h12v1h-12zM2 5h2v1h-2zM6 5h4v1h-4zM12 5h2v1h-2zM0 6h4v1h-4zM6 6h4v1h-4zM12 6h4v1h-4zM0 7h4v1h-4zM6 7h4v1h-4zM12 7h4v1h-4zM2 8h12v1h-12zM2 9h3v1h-3zM11 9h3v1h-3zM2 10h12v1h-12zM3 11h10v1h-10zM5 12h2v1h-2zM9 12h2v1h-2zM4 13h3v1h-3zM9 13h3v1h-3z"/></symbol>

@@ -14,18 +14,44 @@ const svg = (className, size, parts) => {
 const icon = (name) => svg('icon', 16, [`i-${name}`]);
 
 // The human's token arrives in the link's # part, which browsers never send to a server.
-if (location.hash.length > 1) {
+const replay = document.body.dataset?.replay === 'true';
+if (!replay && location.hash.length > 1) {
   sessionStorage.setItem('token', location.hash.slice(1));
   history.replaceState(null, '', location.pathname);
 }
-const token = sessionStorage.getItem('token');
+const token = replay ? null : sessionStorage.getItem('token');
 
 const notice = (text) => { $('notice').textContent = text; $('notice').hidden = !text; };
 
 async function human(path, body) {
+  if (replay) return false;
   const res = await fetch(`/human/${path}`, { method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
   notice(res?.ok ? '' : res ? (await res.json()).error : 'The network is not running.');
   return Boolean(res?.ok);
+}
+
+function reportAnswer(job, question, answer) {
+  const dialog = $('report-dialog'), form = $('report-form'), reason = $('report-reason');
+  $('report-question').textContent = `${job.id} · Question ${question}. ${job.result.questions[question - 1].text} Answer: ${answer}`;
+  $('report-error').textContent = '';
+  reason.value = '';
+  $('report-cancel').onclick = () => dialog.close();
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    if (!reason.value.trim()) {
+      $('report-error').textContent = 'Please give a reason.';
+      return;
+    }
+    $('report-submit').disabled = true;
+    try {
+      if (await human(`report/${job.id}`, { question, reason: reason.value })) {
+        dialog.close();
+        refresh();
+      } else $('report-error').textContent = $('notice').textContent;
+    } finally { $('report-submit').disabled = false; }
+  };
+  dialog.showModal();
+  reason.focus();
 }
 
 const THRESHOLD = 40;
@@ -67,19 +93,29 @@ function agentCard(agent) {
     el('div', { className: 'body' },
       label('Trust'), ...card.skills.map((s) => meter(s, agent.trust[s] ?? 0)),
       label('Allowed to'), el('ul', { className: 'powers' }, ...powers),
-      canCheck ? el('p', { className: 'hint', textContent: agent.approvedToCheck ? 'A person approved it as a checker.' : 'Cannot check until a person approves it.' }) : null, approve,
+      canCheck ? el('p', { className: 'hint', textContent: agent.approvedToCheck ? 'A person approved it as a checker.' : 'Cannot check until a person approves it.' }) : null, token ? approve : null,
       label('Identity'), el('p', { className: 'hint', textContent: `Owned by ${card.owner} (owner key ${card.ownerKey.slice(0, 8)}) · agent key ${agent.id.slice(0, 8)} · model ${card.model} · up to ${card.maxJobs} jobs at once` }),
       history.length ? el('details', {}, el('summary', { textContent: `Why this score (${agent.history.length} changes)` }), el('ul', {}, ...history)) : null),
-    stop);
+    token ? stop : null);
 }
 
-const PROGRESS = { offered: 'A planner is reading it', accepted: 'Agents are working', verified: 'Finished and checked', cancelled: 'Not completed', failed: 'Not completed', recalled: 'Recalled: do not use, an answer on it cannot be true' };
+const PROGRESS = { offered: 'A planner is reading it', accepted: 'Agents are working', verified: 'Finished and checked', cancelled: 'Not completed', failed: 'Not completed', recalled: 'Recalled · Do not use this worksheet' };
 const CREW = { offered: 'asked to write', accepted: 'writing now', checking: 'being checked', verified: 'wrote it', failed: 'failed the check', unresolved: 'could not be settled', cancelled: 'did not finish', recalled: 'work recalled' };
 const member = (name, did) => el('li', {}, face(name), el('div', {}, el('strong', { textContent: name }), el('span', { textContent: did })));
 function goalCard(job) {
-  const questions = (job.result?.questions ?? []).map((q) => el('li', {}, q.text,
-    q.choices ? el('ul', { className: 'choices' }, ...q.choices.map((c, i) => el('li', { textContent: `(${i + 1}) ${c}` }))) : null, el('span', { className: 'answer', textContent: `Answer: ${q.choices ? `(${q.answer}) ${q.choices[q.answer - 1]}` : q.answer}` })));
-  const review = job.status === 'verified' && !job.reviewed ? el('div', { className: 'row' },
+  const editable = token && job.status === 'verified';
+  const questions = (job.result?.questions ?? []).map((q, i) => {
+    const answer = q.choices ? `(${q.answer}) ${q.choices[q.answer - 1]}` : q.answer;
+    const choices = q.choices?.map((choice, j) => el('li', { textContent: `(${j + 1}) ${choice}` }));
+    const report = editable ? el('button', {
+      className: 'report', textContent: 'This answer is wrong',
+      ariaLabel: `This answer is wrong, question ${i + 1} of ${job.id}`,
+      onclick: () => reportAnswer(job, i + 1, answer),
+    }) : null;
+    return el('li', {}, q.text, choices ? el('ul', { className: 'choices' }, ...choices) : null,
+      el('div', { className: 'row' }, el('span', { className: 'answer', textContent: `Answer: ${answer}` }), report));
+  });
+  const review = editable && !job.reviewed ? el('div', { className: 'row' },
     el('button', { textContent: 'Good, credit the planner', onclick: () => human(`review/${job.id}`, { good: true, comment: 'approved on the dashboard' }) }),
     el('button', { textContent: 'Not what I wanted', onclick: () => human(`review/${job.id}`, { good: false, comment: 'turned down on the dashboard' }) })) : null;
   const linked = job.status === 'recalled' ? (job.replacedBy ? `The agents make it again as ${job.replacedBy}.` : 'Waiting for a free planner to make it again.')
@@ -95,7 +131,9 @@ function goalCard(job) {
 }
 
 // Vouches, cases and tests: the bonus feature.
-const button = (label, path, target, reason) => el('button', { textContent: label, ariaLabel: `${label}, ${target}`, onclick: () => human(path, { target, reason }) });
+const button = (label, path, target, reason) => token ? el('button', {
+  textContent: label, ariaLabel: `${label}, ${target}`, onclick: () => human(path, { target, reason }),
+}) : null;
 const CASE = { defence: 'Waiting for the defence', jury: 'A jury is deciding', upheld: 'Upheld: the work was recalled', dismissed: 'Dismissed: the accuser lost trust', unresolved: 'No verdict, nobody is blamed', overruled: 'Overruled by a person' };
 const TEST = { waiting: 'Passed all known cases, waiting for a person', published: 'Published: guards every delivery', rejected: 'Rejected', withdrawn: 'Withdrawn' };
 const VOUCH = { open: 'still open', kept: 'given back', lost: 'lost, because its work was bad' };
@@ -103,8 +141,17 @@ const courtCard = (kind, title, names, ...lines) => el('article', { className: `
   el('div', { className: 'title' }, el('div', { className: 'faces' }, ...names.map(face)), el('h3', { textContent: title })),
   el('div', { className: 'body' }, ...lines.map((l) => (typeof l === 'string' ? el('p', { textContent: l }) : l))));
 const vouchCard = (v) => courtCard('vouch', `${v.id}: ${v.backer} vouched for ${v.newcomer}`, [v.backer, v.newcomer], `Stake of 10 points: ${VOUCH[v.status]}`);
-const caseCard = (c) => courtCard('case', `${c.id}: ${c.accuser} accuses ${c.accused}`, [c.accuser, c.accused], el('blockquote', { textContent: `"${c.quote.text}" Answer quoted: ${c.quote.answer}` }), `${CASE[c.status]}.${c.jurors.length ? ` Judged blind by ${c.jurors.join(' and ')}.` : ''}`,
-  ['upheld', 'dismissed'].includes(c.status) ? button('Overrule this verdict', 'overrule', c.id, 'overruled on the dashboard') : null);
+function caseCard(c) {
+  const teacher = c.by === 'human', { text, answer, choices } = c.quote;
+  const title = teacher ? `Teacher report on ${c.goal}, question ${c.question}` : `${c.accuser} accuses ${c.accused}`;
+  const decision = teacher ? (c.status === 'overruled' ? 'Report reversed' : 'Worksheet withdrawn') : CASE[c.status];
+  return courtCard('case', `${c.id}: ${title}`, [c.accuser, c.accused],
+    el('blockquote', { textContent: `"${text}" Answer quoted: ${choices ? choices[answer - 1] : answer}` }),
+    teacher ? `Written by ${c.accused}. Teacher’s reason: ${c.reason}` : null,
+    `${decision}.${c.jurors.length ? ` Judged blind by ${c.jurors.join(' and ')}.` : ''}`,
+    ['upheld', 'dismissed'].includes(c.status)
+      ? button(teacher ? 'Undo withdrawal' : 'Overrule this verdict', 'overrule', c.id, 'overruled on the dashboard') : null);
+}
 const testCard = (t) => courtCard('test', `${t.id}: a test from ${t.case}, proposed by ${t.by}`, [t.by], `${TEST[t.status]}.`, 'It turns down any "How many ..." answer that is not a whole number, except for units.', el('details', {}, el('summary', { textContent: `Units it knows (${t.units.length})` }), el('ul', { className: 'units' }, ...t.units.map((u) => el('li', { textContent: u })))),
   ...(t.status === 'waiting' ? [button(`Publish it (recalls ${t.recalls} older pieces of work)`, 'publish', t.id, 'published on the dashboard'), button('Turn it down', 'turn-down', t.id, 'turned down on the dashboard')] : []));
 
@@ -118,6 +165,7 @@ const attackCard = (a) => el('article', { className: `goal attack ${a.status}` }
 
 const KIND = { blocked: 'blocked', trust: 'trust' };
 const SAYS = {
+  'answer-reported': (d) => `reported question ${d.question} of ${d.goal} as wrong (${d.id})`,
   joined: () => 'joined the network', offered: (d) => `offered ${d.workerName} a job: ${skillName(d.skill)}`, accepted: (d) => `accepted ${d.job}`,
   'handed-back': (d) => `handed back ${d.job}`, delivered: (d) => `delivered ${d.job}`, cancelled: (d) => `cancelled ${d.job}`,
   searched: (d) => `searched for: ${skillName(d.skill)}`, 'check-asked': (d) => `sent ${d.job} for a blind check`, 'check-lapsed': (d) => `gave up on a check of ${d.job}`,
@@ -171,7 +219,8 @@ function draw(state) {
   $('mode').textContent = { recorded: 'AI answers: recorded from real Claude runs', record: 'AI answers: live from Claude, or replayed if already saved' }[state.mode] ?? 'AI answers: live from Claude';
   $('stop-all').textContent = paused ? 'Resume all agents' : 'Stop all agents';
   $('stop-all').classList.toggle('danger', !paused);
-  $('goal-row').hidden = state.mode === 'recorded';
+  $('stop-all').hidden = !token;
+  $('goal-row').hidden = !token || state.mode === 'recorded';
   $('goal-hint').textContent = state.mode === 'recorded' ? 'This run replays recorded AI answers. To ask for your own worksheet, stop it and run: npm start' : 'Any subject that has right answers, from fractions to film history. Up to 100 questions. What you leave out, the planner decides.';
 
   const agents = state.agents.map((a, i) => ({ ...a, number: i + 1 }));
@@ -187,7 +236,9 @@ function draw(state) {
   const maker = new Map(court.map(([item, make]) => [item.id, make]));
   drawCards($('court'), court.map(([item]) => item), (item) => maker.get(item.id)(item));
   $('court-empty').hidden = court.length > 0;
-  drawCards($('attacks'), state.attacks, attackCard);
+  const attacks = replay ? [...state.attacks.filter((a) => a.status === 'done').reverse(),
+    ...state.attacks.filter((a) => a.status !== 'done')] : state.attacks;
+  drawCards($('attacks'), attacks, attackCard);
   show('c-work', goals.length); show('c-court', court.length);
 
   $('n-agents').textContent = agents.length;
@@ -234,9 +285,20 @@ $('filters').onclick = ({ target }) => {
   for (const b of $('filters').children) b.setAttribute('aria-pressed', String(b === target));
   $('feed').dataset.show = target.dataset.show;
 };
-if (!token) notice(VIEW_ONLY);
-const changes = new EventSource('/api/changes');
-changes.onmessage = refresh;
-changes.onopen = refresh; // also after a lost connection, because a quiet network sends nothing
-changes.onerror = () => notice(LOST);
-refresh();
+if (replay) {
+  import('./replay.js').then(({ play }) => play((state) => {
+    for (const { node } of drawn.values()) node.remove();
+    drawn.clear();
+    roles.clear();
+    $('feed').replaceChildren();
+    lastEvent = 0;
+    draw(state);
+  })).catch(() => notice('Could not load the recorded demo. Please reload the page.'));
+} else {
+  if (!token) notice(VIEW_ONLY);
+  const changes = new EventSource('/api/changes');
+  changes.onmessage = refresh;
+  changes.onopen = refresh; // also after a lost connection, because a quiet network sends nothing
+  changes.onerror = () => notice(LOST);
+  refresh();
+}

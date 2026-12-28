@@ -7,7 +7,7 @@
 - **Discovery:** arithmetic decides who is allowed: skill, permission, free time and enough trust. From those the planner's AI picks one and says why. It sees only trust, jobs done and backing, never a name or profile, so nobody can talk its way in.
 - **Trust:** 0 to 100 per skill. Checked work that the hirer accepts adds up to a quarter of what is missing, scaled by the hirer's own trust and halved each time the same owners repeat. Proven bad work halves the score. New agents start at 0 and must pass tests.
 - **Checking the checkers:** two questions with known answers are hidden in every check. A checker that misses one is ignored. In a quiz it must name every right choice, so a question with two right answers, or none, is caught.
-- **Human control:** every action is shown with its reason. A person can stop one agent or all of them, even mid-job, and must approve anyone who checks others.
+- **Human control.** A person approves checkers, can stop any or all agents mid-job, and can withdraw a sheet over a wrong answer or undo that decision. The dashboard shows the reasons.
 
 ## Attack results
 | Attack | What the bad agent tried | What the network did | Its reputation |
@@ -36,7 +36,7 @@ What happens to everything built on work that later turns out wrong? A writer to
 - To save AI calls it added a limit that strangers could use up, locking the teacher out. Now only strangers' jobs are limited.
 - It reported Mallory's fall to 21.9, but one more easy test took her back to 41.4. Now misconduct ends the tests.
 - It built the bonus as a scripted show beside the network. I sent it back: now it is part of every run and acts on every worksheet.
-- A second review found 33 defects, such as a recall that did not undo every score. All are fixed, each code fix with a test that fails without it.
+- A second review reported 33 findings across code, policy and documentation. Regression tests now cover cases such as a recall that left later trust scores wrong.
 - Its first bonus test listed things that only come whole and caught 10 of 40 mistakes. It now lists units instead, and caught 23 of 24 on new themes.
 - Its quiz check asked for *the* right choice and noticed only 7 or 8 of 14 faulty questions. It now asks for every right choice, and noticed all 14.
 

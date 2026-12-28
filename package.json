@@ -8,6 +8,8 @@
   "scripts": {
     "start": "node src/run.ts --live",
     "demo": "node src/run.ts all",
+    "build:replay": "node src/run.ts all --export-replay --fast --exit --port 0",
+    "replay": "node scripts/preview.mjs",
     "team": "node src/run.ts team",
     "stop": "node src/run.ts stop",
     "attack:impersonation": "node src/run.ts impersonation",

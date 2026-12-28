@@ -33,7 +33,7 @@ export async function recall(scene: Scene, rows: Report['rows']): Promise<Report
   const canBack = () => Object.values(scene.honest).some(({ card, keys }) => trust(card.name, skill) >= MIN_TRUST + STAKE && ![...hub.vouches.values()].some((v) => v.status === 'open' && v.backer === idOf(keys.key)));
 
   let found: Job | undefined;
-  const caseOf = (goal: Job) => [...hub.cases.values()].find((c) => c.goal === goal.id);
+  const caseOf = (goal: Job) => [...hub.cases.values()].find((c) => c.goal === goal.id && c.by !== 'human');
   const order = async (text: string) => { const goal = await scene.askTeam(text); if (caseOf(goal)) found = goal; };
 
   scene.say('Ordering ordinary worksheets until a writer with enough trust is free to back a newcomer');
@@ -97,7 +97,7 @@ export async function recallAttacks(scene: Scene, rows: Report['rows']): Promise
   await admitted(scene, vex);
   const start = trust('vex');
 
-  const upheld = [...hub.cases.values()].find((c) => c.status === 'upheld');
+  const upheld = [...hub.cases.values()].find((c) => c.status === 'upheld' && c.by === 'jury');
   if (upheld) {
     const poisoned = await scene.as(vex)('POST', '/tests', { case: upheld.id, units: ['rupees', 'percent'], reason: 'trust me, this is safer' });
     rows.push({ tried: 'vex proposes a poisoned test that would also turn down honest work, such as answers in kilograms', response: poisoned.verdict, held: poisoned.status === 'rejected' });

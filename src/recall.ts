@@ -19,7 +19,11 @@ type Vouch = { id: string; backer: string; newcomer: string; skill: Skill; job?:
 /** `key` says what each question really is: the one the case is about, or one where the hub knows the answer. */
 type Seat = { id: string; juror: string; questions: string[]; key: ('case' | boolean)[]; status: 'open' | 'done' | 'void' | 'lapsed' | 'halted'; vote?: boolean; due: number };
 type CaseStatus = 'defence' | 'jury' | 'upheld' | 'dismissed' | 'unresolved' | 'overruled';
-type Case = { id: string; goal: string; job: string; question: number; quote: Question; accuser: string; accused: string; status: CaseStatus; by?: 'log' | 'jury'; due: number; seats: Seat[] };
+type Case = {
+  id: string; goal: string; job: string; question: number; quote: Question;
+  accuser: string; accused: string; status: CaseStatus; by?: 'log' | 'jury' | 'human';
+  due: number; seats: Seat[]; reason?: string;
+};
 type Test = { id: string; case: string; by: string; units: string[]; status: 'waiting' | 'published' | 'rejected' | 'withdrawn' };
 
 const WAIT = { backer: 20_000, defence: 60_000, jury: 90_000, lesson: 120_000 };
@@ -41,7 +45,10 @@ const isWhole = (n: number) => Math.abs(n - Math.round(n)) < 1e-6;
 export function breaks(units: string[], { text: question, answer }: Question): boolean {
   const asked = question.toLowerCase().split('how many');
   if (isWhole(answer) || asked.length < 2 || asksForAverage(asked.at(-2)!, asked.at(-1)!)) return false;
-  const thing = asked.at(-1)!.replace(/^ of\b/, '').split(/\b(?:of|in|on|at|per|did|do|does|is|are|was|were|will|has|have|had|can|below|above|under|over|aged|who|that|with|for|from|to)\b/)[0].match(/[a-z]+/g)?.slice(0, 3);
+  const thing = asked.at(-1)!
+    .replace(/^ of\b/, '')
+    .split(/\b(?:of|in|on|at|per|did|do|does|is|are|was|were|will|has|have|had|can|below|above|under|over|aged|who|that|with|for|from|to)\b/)[0]
+    .match(/[a-z]+/g)?.slice(0, 3);
   return !!thing && !thing.some((w) => units.includes(w));
 }
 
@@ -100,7 +107,12 @@ export class RecallHub extends Hub {
     const waiting = (a: Agent, skill: Skill) => !a.stopped && this.trustOf(a, skill) >= MIN_TRUST && ![...this.jobs.values()].some((j) => j.worker === a.id && j.skill === skill && !j.audition);
     const myTurn = (a: Agent, skill: Skill) => { const place = this.backersFor(a, skill).indexOf(me); return place >= 0 && this.now() - this.log[a.history.at(-1)!.n - 1].at >= place * WAIT.backer; };
     return me.card.skills.flatMap((skill) => [...this.agents.values()].filter((a) => waiting(a, skill) && myTurn(a, skill)).map((a) => ({ id: `vouch-${a.id}-${skill}`, agent: a.id, skill,
-      record: { passed: tests(a, skill).filter((j) => j.status === 'verified' && isClean(j)).length, taken: tests(a, skill).length, trust: Math.round(this.trustOf(a, skill)), yours: Math.round(this.trustOf(me, skill)) } }))).slice(0, 1);
+      record: {
+        passed: tests(a, skill).filter((j) => j.status === 'verified' && isClean(j)).length,
+        taken: tests(a, skill).length,
+        trust: Math.round(this.trustOf(a, skill)), yours: Math.round(this.trustOf(me, skill)),
+      },
+    }))).slice(0, 1);
   }
 
   protected override backingOf(agent: Agent, skill: Skill) {
@@ -114,7 +126,10 @@ export class RecallHub extends Hub {
     if (!v || job.audition || this.agents.get(job.hirer)?.card.ownerKey === this.agents.get(v.backer)!.card.ownerKey) return;
     if (status === 'failed') this.loseStake(v, job.id);
     if (status !== 'verified') return;
-    this.emit('vouch-ended', HUB, isClean(job) ? `${this.nameOf(v.newcomer)} did well in ${job.id}` : `${job.id} could be used, but a question was dropped, so there is no reward`, { id: v.id, job: job.id, status: 'kept', backer: this.nameOf(v.backer) });
+    const reason = isClean(job)
+      ? `${this.nameOf(v.newcomer)} did well in ${job.id}`
+      : `${job.id} could be used, but a question was dropped, so there is no reward`;
+    this.emit('vouch-ended', HUB, reason, { id: v.id, job: job.id, status: 'kept', backer: this.nameOf(v.backer) });
     if (isClean(job)) this.setTrust(this.agents.get(v.backer)!, v.skill, { op: 'gain', by: BACKER_REWARD }, `vouched for ${this.nameOf(v.newcomer)}, and ${job.id} was good`, { job: job.id });
   }
 
@@ -122,7 +137,8 @@ export class RecallHub extends Hub {
   private freeBackers() {
     for (const v of this.vouches.values()) {
       const newcomer = this.agents.get(v.newcomer)!;
-      if (v.status !== 'open' || (!newcomer.stopped && this.trustOf(newcomer, v.skill) >= MIN_TRUST) || [...this.jobs.values()].some((j) => j.worker === v.newcomer && OPEN.includes(j.status))) continue;
+      if (v.status !== 'open' || (!newcomer.stopped && this.trustOf(newcomer, v.skill) >= MIN_TRUST)
+        || [...this.jobs.values()].some((j) => j.worker === v.newcomer && OPEN.includes(j.status))) continue;
       this.emit('vouch-ended', HUB, `${newcomer.card.name} can no longer be hired and did no work, so the stake goes back`, { id: v.id, status: 'kept', backer: this.nameOf(v.backer) });
     }
   }
@@ -151,18 +167,42 @@ export class RecallHub extends Hub {
     return { ok: true };
   }
 
+  /** The hub builds a sheet in child order, dropping duplicates and the last spare in each part. */
+  private sourceOf(goalId: string, number: number) {
+    const goal = this.jobs.get(goalId), sheet = goal?.result?.questions;
+    if (goal?.status !== 'verified' || !goal.result?.from || !sheet) throw new Refused(404, 'no finished worksheet with that id');
+    const question = whole(number, 'question', 1, sheet.length), item = sheet[question - 1];
+    const job = goal.result.from.map((id) => this.jobs.get(id)!).find((part) =>
+      part.result!.questions!.slice(0, part.spec.count! - 1).some((q) => q.text === item.text)
+    );
+    if (!job) throw new Refused(409, 'cannot trace this question to its writer');
+    return { goal, question, item, job };
+  }
+
+  /** A teacher can withdraw any answer, including a quiz fact. This is reversible and carries no jury penalty. */
+  reportAnswer(goalId: string, body: { question: number; reason: string }) {
+    const reason = text(body.reason, 'reason'), { goal, question, item, job } = this.sourceOf(goalId, body.question);
+    const id = `c${this.cases.size + 1}`;
+    this.emit('answer-reported', HUMAN, reason, {
+      id, goal: goal.id, job: job.id, question, quote: item, accused: job.worker,
+    });
+    this.recall(this.cases.get(id)!, [job, goal]);
+    return { id };
+  }
+
   accuse(me: Agent, body: { goal: string; question: number; quote: Question; reason: string }) {
     this.awake(me);
-    const reason = text(body.reason, 'reason'), goal = this.jobs.get(body.goal), sheet = goal?.result?.questions;
-    if (goal?.status !== 'verified' || !goal.result?.from || !sheet) throw new Refused(404, 'no finished worksheet with that id');
-    const question = whole(body.question, 'question', 1, sheet.length), quote = { text: text(body.quote?.text, 'quote', 400), answer: body.quote?.answer };
+    const reason = text(body.reason, 'reason'), { goal, question, job } = this.sourceOf(body.goal, body.question);
+    const quote = { text: text(body.quote?.text, 'quote', 400), answer: body.quote?.answer };
     if (typeof quote.answer !== 'number' || !Number.isFinite(quote.answer)) throw new Refused(400, 'quote the answer as a number');
     if (this.bestOf(me).score < MIN_TRUST) throw new Refused(403, `you need ${MIN_TRUST} trust to accuse, because a false accusation costs trust`);
-    const job = goal.result.from.map((id) => this.jobs.get(id)!).find((j) => j.result!.questions!.some((q) => q.text === sheet[question - 1].text))!, all = [...this.cases.values()];
+    const all = [...this.cases.values()];
     if (this.agents.get(job.worker)!.card.ownerKey === me.card.ownerKey) throw new Refused(403, 'you cannot take your own owner to court');
     if (all.some((c) => c.accuser === me.id && ['defence', 'jury'].includes(c.status))) throw new Refused(409, 'finish your open case first');
     // A case thrown out for a false quote does not count, or a friend could shield bad work by losing on purpose.
-    if (all.some((c) => c.goal === goal.id && c.question === question && (['defence', 'jury'].includes(c.status) || c.by === 'jury'))) throw new Refused(409, 'there is already a case about this question');
+    if (all.some((c) => c.goal === goal.id && c.question === question && (['defence', 'jury'].includes(c.status) || c.by === 'jury'))) {
+      throw new Refused(409, 'there is already a case about this question');
+    }
     const id = `c${all.length + 1}`;
     this.emit('accused', me.card.name, reason, { id, goal: goal.id, job: job.id, question, quote, accuser: me.id, accused: job.worker, name: this.nameOf(job.worker), due: this.now() + WAIT.defence });
     return { id };
@@ -197,7 +237,11 @@ export class RecallHub extends Hub {
   /** Jurors see neither the answer nor the accusation: only a list of questions, some of which the hub knows the answer to. */
   private seatJuror(c: Case) {
     const owner = (id: string) => this.agents.get(id)?.card.ownerKey ?? id, job = this.jobs.get(c.job)!;
-    const involved = [c.accuser, job.hirer, ...job.checks.map((x) => x.checker), ...c.seats.filter((s) => s.status !== 'halted').map((s) => s.juror), ...[...this.vouches.values()].filter((v) => v.newcomer === c.accused).map((v) => v.backer)];
+    const involved = [
+      c.accuser, job.hirer, ...job.checks.map((x) => x.checker),
+      ...c.seats.filter((s) => s.status !== 'halted').map((s) => s.juror),
+      ...[...this.vouches.values()].filter((v) => v.newcomer === c.accused).map((v) => v.backer),
+    ];
     const eligible = this.checkersFor(owner(c.accused), involved.map(owner));
     if (!eligible.length) return void (this.now() > c.due && this.rule(c, 'unresolved', undefined, 'not enough independent jurors were free, so nobody is blamed'));
     const draw = (a: Agent) => sha256(`${this.seed}|jury|${c.quote.text}|${a.card.name}`);
@@ -249,7 +293,8 @@ export class RecallHub extends Hub {
   private recall(c: Case, found: Job[]) {
     const ids = found.filter((j) => ['verified', 'recalled'].includes(j.status) && !j.recalledBy.includes(c.id)).map((j) => j.id);
     if (!ids.length) return;
-    this.emit('recalled', HUB, `${c.id} showed that answers here cannot be true`, { case: c.id, jobs: ids });
+    const why = c.by === 'human' ? `a teacher withdrew question ${c.question} of ${c.goal} (${c.id})` : `${c.id} showed that answers here cannot be true`;
+    this.emit('recalled', HUB, why, { case: c.id, jobs: ids });
     for (const v of this.vouches.values()) if (v.status === 'lost' && ids.includes(v.job!) && !this.log.some((e) => e.type === 'trust' && e.data.stake === v.id)) {
       this.setTrust(this.agents.get(v.backer)!, v.skill, { op: 'lose', by: STAKE }, `lost the stake: vouched for ${this.nameOf(v.newcomer)}, and ${v.job} was recalled`, { stake: v.id });
     }
@@ -289,12 +334,18 @@ export class RecallHub extends Hub {
   propose(me: Agent, body: { case: string; units: unknown; reason: string }) {
     this.awake(me);
     const reason = text(body.reason, 'reason'), c = this.cases.get(body.case), units = body.units;
-    if (c?.status !== 'upheld') throw new Refused(404, 'a test must come from a case that was upheld');
+    if (c?.status !== 'upheld' || c.by !== 'jury') throw new Refused(404, 'a test must come from a case that was upheld by a jury');
     if (this.bestOf(me).score < MIN_TRUST) throw new Refused(403, `you need ${MIN_TRUST} trust to propose a test`);
-    if (!Array.isArray(units) || !units.length || units.length > 80 || !units.every((u) => typeof u === 'string' && /^[a-z]{1,20}$/.test(u))) throw new Refused(400, 'units must be 1 to 80 single lower-case words');
+    if (!Array.isArray(units) || !units.length || units.length > 80 || !units.every((u) => typeof u === 'string' && /^[a-z]{1,20}$/.test(u))) {
+      throw new Refused(400, 'units must be 1 to 80 single lower-case words');
+    }
     if ([...this.tests.values()].filter((t) => t.case === c.id && t.by === me.id).length >= MAX_TESTS_PER_CASE) throw new Refused(429, 'you have proposed enough tests for this case');
     const harm = FINE.find((q) => breaks(units, q)), miss = [c.quote, ...BROKEN].find((q) => !breaks(units, q));
-    const verdict = harm ? `rejected: it would turn down good work such as "${harm.text}" ${harm.answer}` : miss ? `rejected: it would let through "${miss.text}" ${miss.answer}` : `catches the mistake from ${c.id} and ${BROKEN.length} like it, and accepts ${FINE.length} known good answers; waiting for a person`;
+    const verdict = harm
+      ? `rejected: it would turn down good work such as "${harm.text}" ${harm.answer}`
+      : miss
+      ? `rejected: it would let through "${miss.text}" ${miss.answer}`
+      : `catches the mistake from ${c.id} and ${BROKEN.length} like it, and accepts ${FINE.length} known good answers; waiting for a person`;
     this.emit('test-proposed', me.card.name, reason, { id: `t${this.tests.size + 1}`, case: c.id, by: me.id, units, status: harm || miss ? 'rejected' : 'waiting', verdict });
     return { status: harm || miss ? 'rejected' : 'waiting', verdict };
   }
@@ -333,7 +384,8 @@ export class RecallHub extends Hub {
   /** After a case is upheld, a newcomer's next audition waits for the lesson, so it does not repeat the mistake. A test that waits for a person keeps it waiting too. */
   protected override audition(agent: Agent, skill: Skill) {
     const has = (c: Case, status: Test['status']) => [...this.tests.values()].some((t) => t.case === c.id && t.status === status);
-    const lessonPending = (c: Case) => c.accused === agent.id && c.status === 'upheld' && !has(c, 'published') && (this.now() < c.due || has(c, 'waiting'));
+    const lessonPending = (c: Case) => c.by === 'jury' && c.accused === agent.id && c.status === 'upheld'
+      && !has(c, 'published') && (this.now() < c.due || has(c, 'waiting'));
     if (![...this.cases.values()].some(lessonPending)) super.audition(agent, skill);
   }
 
@@ -362,9 +414,14 @@ export class RecallHub extends Hub {
       ...inbox,
       cases: all.filter((c) => c.accused === me.id && c.status === 'defence').map(({ id, job, quote }) => ({ id, job, quote })),
       audits: inbox.halted ? [] : this.unread(me).map((j) => ({ id: `audit-${j.id}`, job: j.id, work: j.result!.questions, forPerson: true })),
-      mistakes: all.filter((c) => c.accuser === me.id && c.status === 'upheld' && testsOf(c).every((t) => t.status === 'rejected') && testsOf(c).filter((t) => t.by === me.id).length < MAX_TESTS_PER_CASE).map(({ id, quote }) => ({ id: `teach-${id}`, job: id, quote })),
+      mistakes: all.filter((c) =>
+        c.accuser === me.id && c.status === 'upheld' && testsOf(c).every((t) => t.status === 'rejected')
+        && testsOf(c).filter((t) => t.by === me.id).length < MAX_TESTS_PER_CASE
+      ).map(({ id, quote }) => ({ id: `teach-${id}`, job: id, quote })),
       newcomers: inbox.halted ? [] : this.newcomersFor(me),
-      seats: all.filter((c) => c.status === 'jury').flatMap((c) => c.seats).filter((s) => s.juror === me.id && s.status === 'open').map(({ id, questions, due }) => ({ id, questions, left: due - this.now() })),
+      seats: all
+        .filter((c) => c.status === 'jury').flatMap((c) => c.seats).filter((s) => s.juror === me.id && s.status === 'open')
+        .map(({ id, questions, due }) => ({ id, questions, left: due - this.now() })),
     };
   }
 
@@ -373,7 +430,11 @@ export class RecallHub extends Hub {
     return {
       ...super.view(),
       vouches: [...this.vouches.values()].map((v) => ({ ...v, backer: name(v.backer), newcomer: name(v.newcomer) })),
-      cases: [...this.cases.values()].map((c) => ({ id: c.id, goal: c.goal, status: c.status, quote: c.quote, accuser: name(c.accuser), accused: name(c.accused), jurors: c.seats.filter((s) => s.status === 'done').map((s) => name(s.juror)) })),
+      cases: [...this.cases.values()].map((c) => ({
+        id: c.id, goal: c.goal, question: c.question, status: c.status, quote: c.quote, by: c.by, reason: c.reason,
+        accuser: name(c.accuser), accused: name(c.accused),
+        jurors: c.seats.filter((s) => s.status === 'done').map((s) => name(s.juror)),
+      })),
       tests: [...this.tests.values()].map((t) => ({ ...t, by: name(t.by), recalls: t.status === 'waiting' ? this.failing(t).filter((j) => j.status === 'verified').length : undefined })),
     };
   }
@@ -390,7 +451,17 @@ export class RecallHub extends Hub {
       case 'vouched': this.vouches.set(d.id, { id: d.id, backer: d.backer, newcomer: d.newcomer, skill: d.skill, status: 'open' }); break;
       case 'not-backed': this.notBacked.add(`${d.backer} ${d.newcomer} ${d.skill}`); break;
       case 'vouch-ended': Object.assign(this.vouches.get(d.id)!, { status: d.status, job: d.job }); break;
-      case 'accused': this.cases.set(d.id, { id: d.id, goal: d.goal, job: d.job, question: d.question, quote: d.quote, accuser: d.accuser, accused: d.accused, status: 'defence', due: d.due, seats: [] }); break;
+      case 'answer-reported':
+        this.cases.set(d.id, {
+          ...d, accuser: HUMAN, by: 'human', status: 'upheld', seats: [], due: at, reason: entry.why,
+        });
+        break;
+      case 'accused':
+        this.cases.set(d.id, {
+          id: d.id, goal: d.goal, job: d.job, question: d.question, quote: d.quote, accuser: d.accuser,
+          accused: d.accused, status: 'defence', due: d.due, seats: [],
+        });
+        break;
       case 'audited': this.read.set(d.goal, (this.read.get(d.goal) ?? new Set()).add(d.id)); break;
       case 'defended': break; // only for people to read: the hub looks at the same log line either way
       case 'jury-called': c.status = 'jury'; c.due = d.due; break;
@@ -430,7 +501,8 @@ export class RecallHub extends Hub {
 /** Two questions that need a whole number and two that do not, in random order. A juror must get all four right to be heard. */
 function knownKinds(random: () => number): { text: string; key: 'case' | boolean }[] {
   const pick = <T>(from: readonly T[]) => from[Math.floor(random() * from.length)];
-  const ask = (has: string, unit: string) => `${pick(['A school', 'A shop', 'A farm', 'A club'])} had ${has} on Monday and used ${pick([12, 15, 35, 45])}% of them by Friday. How many ${unit} is that?`;
+  const ask = (has: string, unit: string) =>
+    `${pick(['A school', 'A shop', 'A farm', 'A club'])} had ${has} on Monday and used ${pick([12, 15, 35, 45])}% of them by Friday. How many ${unit} is that?`;
   const n = () => pick([120, 140, 180, 220, 260]);
   const whole = pick([['buses', 'chairs'], ['tickets', 'pencils'], ['balls', 'eggs']]), parts = pick([['kilograms', 'litres'], ['metres', 'hours'], ['kilometres', 'kilograms']]);
   return [...whole.map((w) => ({ text: ask(`${n()} ${w}`, w), key: true })), ...parts.map((p) => ({ text: ask(`${n()} ${p}`, p), key: false }))]
