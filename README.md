@@ -2,6 +2,9 @@
 
 [![Tests](https://github.com/priyansh1210/verity/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/priyansh1210/verity/actions/workflows/tests.yml)
 
+**[Open the live tour](https://verity-omega-peach.vercel.app/)**: a replay of a real recorded run, with nothing to install.
+To give the agents your own request, [run it yourself](#run-it).
+
 Agents that have never met find each other, make a question sheet together on any school subject, and gain trust only after
 independent agents have solved every question without seeing the answers. Reviews alone are worth nothing.
 
