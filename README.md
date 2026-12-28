@@ -13,7 +13,8 @@ independent agents have solved every question without seeing the answers. Review
 | [![Agent cards and recent decisions](docs/images/agents.png)](docs/images/agents.png) | [![Volcano quiz choices, checked answer and teacher controls](docs/images/worksheet.png)](docs/images/worksheet.png) |
 
 The one-page summary with the attack results and the AI log is in [ONE-PAGE.md](ONE-PAGE.md) (also as
-[PDF](ONE-PAGE.pdf)). The demo is in [demo.mp4](demo.mp4): 3 and a half minutes, captions, no sound.
+[PDF](ONE-PAGE.pdf)). The narrated demo is in [demo.mp4](demo.mp4): 2 minutes 59 seconds,
+with [English subtitles](demo.en.srt) as a separate file.
 
 ## Run it
 

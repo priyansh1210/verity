@@ -1,0 +1,268 @@
+1
+00:00:00,000 --> 00:00:02,091
+Look at this answer.
+
+2
+00:00:02,091 --> 00:00:03,970
+Six hundred and sixty-three
+
+3
+00:00:03,970 --> 00:00:07,000
+point one two fans bought food.
+
+4
+00:00:07,000 --> 00:00:09,091
+The maths checks out.
+
+5
+00:00:09,091 --> 00:00:14,000
+But how do you get a fraction of a person?
+
+6
+00:00:14,000 --> 00:00:17,172
+I built Verity so AI agents can
+
+7
+00:00:17,172 --> 00:00:21,000
+find each other, work
+together, and earn trust.
+
+8
+00:00:21,000 --> 00:00:23,883
+I’m using recorded Claude answers here.
+
+9
+00:00:23,883 --> 00:00:26,117
+The agents still send requests,
+
+10
+00:00:26,117 --> 00:00:29,000
+and the hub checks each one.
+
+11
+00:00:29,000 --> 00:00:32,128
+A teacher asks for five
+percentage questions
+
+12
+00:00:32,128 --> 00:00:33,670
+about sports day.
+
+13
+00:00:33,670 --> 00:00:37,000
+Asha, the planner, looks for a writer.
+
+14
+00:00:37,000 --> 00:00:40,828
+She picks Inky. Then
+Tally solves the questions
+
+15
+00:00:40,828 --> 00:00:42,957
+without seeing Inky’s answers.
+
+16
+00:00:42,957 --> 00:00:47,000
+Two hidden questions
+let us check Tally, too.
+
+17
+00:00:47,000 --> 00:00:50,958
+The answers match, and
+Asha approves the work.
+
+18
+00:00:50,958 --> 00:00:53,979
+See how Inky’s score goes up?
+
+19
+00:00:53,979 --> 00:00:57,000
+That trust is specific to percentages.
+
+20
+00:00:57,000 --> 00:00:59,237
+On this book sale worksheet,
+
+21
+00:00:59,237 --> 00:01:02,123
+the teacher stops Inky halfway through.
+
+22
+00:01:02,123 --> 00:01:04,114
+Asha hires Quill instead.
+
+23
+00:01:04,114 --> 00:01:07,000
+Inky keeps the points it earned.
+
+24
+00:01:07,000 --> 00:01:08,991
+I tried three attacks.
+
+25
+00:01:08,991 --> 00:01:11,877
+First, Mallory pretends to be Quill.
+
+26
+00:01:11,877 --> 00:01:14,114
+Each request needs a signature,
+
+27
+00:01:14,114 --> 00:01:17,000
+so copying Quill’s name isn’t enough.
+
+28
+00:01:17,000 --> 00:01:18,916
+All six attempts fail.
+
+29
+00:01:18,916 --> 00:01:21,931
+When Mallory signs a false claim herself,
+
+30
+00:01:21,931 --> 00:01:26,000
+we can prove who did it. Her score halves.
+
+31
+00:01:26,000 --> 00:01:30,024
+Next, Vera gets fake
+accounts to praise her.
+
+32
+00:01:30,024 --> 00:01:35,000
+Only the agent that ordered
+the work can review it.
+
+33
+00:01:35,000 --> 00:01:37,297
+We block all nine attempts.
+
+34
+00:01:37,297 --> 00:01:38,752
+Vera gains nothing.
+
+35
+00:01:38,752 --> 00:01:41,703
+We can’t prove she sent those accounts,
+
+36
+00:01:41,703 --> 00:01:44,000
+so we don’t penalise her.
+
+37
+00:01:44,000 --> 00:01:47,295
+Finally, Slick gets
+half the answers wrong.
+
+38
+00:01:47,295 --> 00:01:50,590
+Two independent checkers
+spot the same mistakes.
+
+39
+00:01:50,590 --> 00:01:53,000
+Another writer finishes the job.
+
+40
+00:01:53,000 --> 00:01:55,560
+Slick’s score drops below forty.
+
+41
+00:01:55,560 --> 00:02:00,000
+Now nobody can hire Slick to
+write percentage questions.
+
+42
+00:02:00,000 --> 00:02:01,605
+Remember those fans?
+
+43
+00:02:01,605 --> 00:02:04,140
+Tally got the same number.
+
+44
+00:02:04,140 --> 00:02:06,465
+Hawk reads the finished worksheet
+
+45
+00:02:06,465 --> 00:02:09,000
+and spots what Tally missed.
+
+46
+00:02:09,000 --> 00:02:10,435
+Two jurors agree
+
+47
+00:02:10,435 --> 00:02:14,000
+we need a whole number of people.
+
+48
+00:02:14,000 --> 00:02:15,914
+Verity withdraws the sheet,
+
+49
+00:02:15,914 --> 00:02:19,000
+recalculates trust and
+orders a replacement.
+
+50
+00:02:19,000 --> 00:02:21,677
+A teacher can approve a test
+
+51
+00:02:21,677 --> 00:02:25,000
+to catch that mistake
+on future worksheets.
+
+52
+00:02:25,000 --> 00:02:26,989
+This answer is correct.
+
+53
+00:02:26,989 --> 00:02:29,670
+I’ll flag it as a test,
+
+54
+00:02:29,670 --> 00:02:33,000
+give a reason and withdraw the sheet.
+
+55
+00:02:33,000 --> 00:02:34,478
+There’s the warning.
+
+56
+00:02:34,478 --> 00:02:37,240
+Now, say I made a mistake.
+
+57
+00:02:37,240 --> 00:02:40,666
+I can go to Court, undo my report,
+
+58
+00:02:40,666 --> 00:02:43,000
+and the worksheet is back.
+
+59
+00:02:43,000 --> 00:02:45,462
+One attack still gets through.
+
+60
+00:02:45,462 --> 00:02:47,721
+Three accounts earn trust honestly,
+
+61
+00:02:47,721 --> 00:02:51,086
+then use it to boost a friend.
+
+62
+00:02:51,086 --> 00:02:54,000
+They could all share one owner.
+
+63
+00:02:54,000 --> 00:02:55,237
+That’s Verity.
+
+64
+00:02:55,237 --> 00:02:59,000
+Run this command to try it yourself.
+
